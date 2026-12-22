@@ -1,10 +1,13 @@
 from functools import partial
 from timeit import repeat
+from typing import Final
 lazy from collections.abc import Callable
 
 import pytest
 
 from year_2019.day_01 import fuel_to_launch, masses_in, total_fuel_to_launch
+
+SUPER_LINEAR_SLOWDOWN: Final = 30
 
 
 def test_an_empty_puzzle_input_has_no_masses() -> None:
@@ -20,7 +23,7 @@ def test_a_puzzle_input_of_many_lines_has_a_mass_for_each_in_order() -> None:
 
 
 def test_time_to_read_lots_of_lines_grows_in_step_with_their_number() -> None:
-    assert slowdown_from_tenfold_input(masses_in, "1969\n") < 30
+    assert slowdown_from_tenfold_input(masses_in, "1969\n") < SUPER_LINEAR_SLOWDOWN
 
 
 @pytest.mark.parametrize(("mass", "expected_fuel"), [(12, 2), (1969, 654)])
@@ -43,7 +46,7 @@ def test_many_modules_require_the_sum_of_their_fuel() -> None:
 
 
 def test_time_for_lots_of_modules_grows_in_step_with_their_number() -> None:
-    assert slowdown_from_tenfold_input(total_fuel_to_launch, [1969]) < 30
+    assert slowdown_from_tenfold_input(total_fuel_to_launch, [1969]) < SUPER_LINEAR_SLOWDOWN
 
 
 def slowdown_from_tenfold_input[Items: (str, list[int])](
