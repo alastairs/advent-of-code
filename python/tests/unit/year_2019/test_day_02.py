@@ -63,3 +63,7 @@ def test_time_to_read_lots_of_numbers_grows_in_step_with_their_number() -> None:
 
 def test_the_output_is_the_value_left_at_position_0() -> None:
     assert output_of([1, 0, 0, 0, 99], noun=0, verb=0) == 2
+
+
+def test_the_noun_and_verb_replace_positions_1_and_2_before_running() -> None:
+    assert output_of([1, 0, 0, 0, 99, 5, 7], noun=5, verb=6) == 5 + 7
