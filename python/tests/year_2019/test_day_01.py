@@ -105,7 +105,6 @@ def test_running_day_1_prints_the_total_fuel_for_its_input(
     assert capsys.readouterr().out.splitlines()[0] == "34239"
 
 
-@pytest.mark.xfail(raises=AssertionError, reason="Part 2 is not finished")
 def test_running_day_1_then_prints_the_total_including_fuel_for_the_fuel(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:

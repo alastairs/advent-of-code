@@ -28,4 +28,6 @@ def total(fuel_rule: Callable[[int], int], masses: list[int]) -> int:
 
 
 if __name__ == "__main__":
-    print(total_fuel_for_modules(masses_in(sys.stdin.read())))  # ruff: ignore[print]
+    module_masses = masses_in(sys.stdin.read())
+    print(total_fuel_for_modules(module_masses))  # ruff: ignore[print]
+    print(total_fuel_to_launch(module_masses))  # ruff: ignore[print]
