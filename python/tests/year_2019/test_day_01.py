@@ -2,7 +2,7 @@ from timeit import repeat
 
 import pytest
 
-from year_2019.day_01 import fuel_to_launch, total_fuel_to_launch
+from year_2019.day_01 import fuel_to_launch, masses_in, total_fuel_to_launch
 
 
 @pytest.mark.parametrize(("mass", "expected_fuel"), [(12, 2), (1969, 654)])
@@ -36,3 +36,7 @@ def fastest_time_to_total(modules: int) -> float:
 
     timings = repeat(total_the_fuel, number=10, repeat=5)
     return min(timings)
+
+
+def test_an_empty_puzzle_input_has_no_masses() -> None:
+    assert masses_in(puzzle_input="") == []
