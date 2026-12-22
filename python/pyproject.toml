@@ -67,6 +67,7 @@ typeCheckingMode = "all"
 include = ["src", "tests"]
 extraPaths = ["src", "tests"]
 failOnWarnings = true
+reportUnusedParameter = false # Ruff reports these
 
 [tool.pytest]
 minversion = "9.0"
