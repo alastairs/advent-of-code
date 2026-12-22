@@ -42,3 +42,5 @@ def noun_and_verb_for(program: list[int], output: int) -> tuple[int, int]:
 if __name__ == "__main__":
     gravity_program = program_in(sys.stdin.read())
     print(output_of(gravity_program, noun=12, verb=2))  # ruff: ignore[print]
+    found_noun, found_verb = noun_and_verb_for(gravity_program, output=19690720)
+    print(100 * found_noun + found_verb)  # ruff: ignore[print]

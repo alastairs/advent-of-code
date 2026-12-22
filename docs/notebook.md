@@ -6,10 +6,7 @@ Behaviours we know we'll need to test. This is a pool, not a queue.
 
 ### 2019 day 2
 
-- The part 1 answer for the real puzzle input is accepted by Advent of Code.
-
-- Running day 2 prints a second line: 100 times the noun plus the verb that output 19690720. Its
-  acceptance test is waiting for the behaviours below.
+- The answers for the real puzzle input are accepted by Advent of Code.
 
 ## Deferred work
 

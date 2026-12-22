@@ -17,7 +17,6 @@ def test_running_day_2_prints_the_output_for_noun_12_and_verb_2(answers: list[st
     assert answers[:1] == ["19685379"]
 
 
-@pytest.mark.xfail(raises=AssertionError, reason="Day 2 part 2 is not finished")
 def test_running_day_2_then_prints_the_noun_and_verb_that_output_19690720(
     answers: list[str],
 ) -> None:
