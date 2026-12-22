@@ -52,3 +52,10 @@ def test_a_puzzle_input_of_many_numbers_is_read_in_order() -> None:
 def test_missing_or_bad_numbers_are_reported(puzzle_input: str, bad_text: str) -> None:
     with pytest.raises(ValueError, match=bad_text):
         _ = program_in(puzzle_input)
+
+
+def test_time_to_read_lots_of_numbers_grows_in_step_with_their_number() -> None:
+    def read_then_halt(numbers: str) -> list[int]:
+        return program_in(f"{numbers}99\n")
+
+    assert slowdown_from_tenfold_input(read_then_halt, "1,") < SUPER_LINEAR_SLOWDOWN
