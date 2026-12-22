@@ -22,3 +22,13 @@ def test_a_wire_going_right_3_passes_through_every_point_on_the_way() -> None:
     o---
     """
     assert points_on("R3") == [(1, 0), (2, 0), (3, 0)]
+
+
+def test_a_wire_can_go_up() -> None:
+    """
+    |
+    |
+    |
+    o
+    """
+    assert points_on("U3") == [(0, 1), (0, 2), (0, 3)]

@@ -7,4 +7,6 @@ def distance_to_closest_intersection(
 
 def points_on(wire: str) -> list[tuple[int, int]]:
     steps = int(wire[1:])
+    if wire[0] == "U":
+        return [(0, y) for y in range(1, steps + 1)]
     return [(x, 0) for x in range(1, steps + 1)]
