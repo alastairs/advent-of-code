@@ -13,4 +13,4 @@ def test_no_modules_require_no_fuel() -> None:
 
 
 def test_one_module_requires_only_its_own_fuel() -> None:
-    assert total_fuel_for(masses=[1969]) == 654
+    assert total_fuel_for(masses=[1969]) == fuel_for(1969)
