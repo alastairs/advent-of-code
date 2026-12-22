@@ -10,7 +10,8 @@ def fuel_for_module(mass: int) -> int:
 
 
 def fuel_to_launch(mass: int) -> int:
-    return max(fuel_for_module(mass), 0)
+    fuel = fuel_for_module(mass)
+    return fuel + fuel_to_launch(fuel) if fuel > 0 else 0
 
 
 def total_fuel_for_modules(masses: list[int]) -> int:
