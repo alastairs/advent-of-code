@@ -1,4 +1,5 @@
 import sys
+lazy from collections.abc import Callable
 
 
 def masses_in(puzzle_input: str) -> list[int]:
@@ -15,11 +16,15 @@ def fuel_to_launch(mass: int) -> int:
 
 
 def total_fuel_for_modules(masses: list[int]) -> int:
-    return sum(fuel_for(mass) for mass in masses)
+    return total(fuel_for, masses)
 
 
 def total_fuel_to_launch(masses: list[int]) -> int:
-    return sum(fuel_to_launch(mass) for mass in masses)
+    return total(fuel_to_launch, masses)
+
+
+def total(fuel_rule: Callable[[int], int], masses: list[int]) -> int:
+    return sum(fuel_rule(mass) for mass in masses)
 
 
 if __name__ == "__main__":
