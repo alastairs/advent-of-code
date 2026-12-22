@@ -5,6 +5,7 @@ from typing import Final
 OPERATIONS: Final = {1: add, 2: mul}
 HALT: Final = 99
 INSTRUCTION_LENGTH: Final = 4
+POSSIBLE_INPUTS: Final = range(100)
 
 
 def program_in(puzzle_input: str) -> list[int]:
@@ -29,11 +30,8 @@ def output_of(program: list[int], noun: int, verb: int) -> int:
     return final_state_of([opcode, noun, verb, *rest])[0]
 
 
-def noun_and_verb_for(
-    program: list[int],  # ruff: ignore[unused-function-parameter]  # pyright: ignore[reportUnusedParameter]
-    output: int,  # ruff: ignore[unused-function-parameter]  # pyright: ignore[reportUnusedParameter]
-) -> tuple[int, int]:
-    return 0, 0
+def noun_and_verb_for(program: list[int], output: int) -> tuple[int, int]:
+    return next((0, verb) for verb in POSSIBLE_INPUTS if output_of(program, 0, verb) == output)
 
 
 if __name__ == "__main__":

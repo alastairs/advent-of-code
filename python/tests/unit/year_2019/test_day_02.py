@@ -75,3 +75,7 @@ def test_the_noun_and_verb_replace_positions_1_and_2_before_running() -> None:
 
 def test_the_search_finds_the_smallest_noun_and_verb() -> None:
     assert noun_and_verb_for(HUNDRED_TIMES_NOUN_PLUS_VERB, output=0) == (0, 0)
+
+
+def test_the_search_tries_every_verb() -> None:
+    assert noun_and_verb_for(HUNDRED_TIMES_NOUN_PLUS_VERB, output=99) == (0, 99)
