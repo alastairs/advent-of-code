@@ -19,7 +19,7 @@ def total_fuel_for_modules(masses: list[int]) -> int:
 
 
 def total_fuel_to_launch(masses: list[int]) -> int:
-    return fuel_to_launch(masses[0]) if masses else 0
+    return sum(fuel_to_launch(mass) for mass in masses)
 
 
 if __name__ == "__main__":
