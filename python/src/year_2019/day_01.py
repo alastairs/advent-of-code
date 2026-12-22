@@ -18,8 +18,8 @@ def total_fuel_for_modules(masses: list[int]) -> int:
     return sum(fuel_for(mass) for mass in masses)
 
 
-def total_fuel_to_launch(masses: list[int]) -> int:  # ruff: ignore[unused-function-parameter]  # pyright: ignore[reportUnusedParameter]
-    return 0
+def total_fuel_to_launch(masses: list[int]) -> int:
+    return fuel_to_launch(masses[0]) if masses else 0
 
 
 if __name__ == "__main__":

@@ -83,6 +83,10 @@ def test_launching_no_modules_requires_no_fuel() -> None:
     assert total_fuel_to_launch(masses=[]) == 0
 
 
+def test_launching_one_module_requires_only_the_fuel_to_launch_it() -> None:
+    assert total_fuel_to_launch(masses=[1969]) == fuel_to_launch(1969)
+
+
 def test_running_day_1_prints_the_total_fuel_for_its_input(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
