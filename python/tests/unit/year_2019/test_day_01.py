@@ -80,6 +80,10 @@ def test_fuel_needs_its_own_fuel_until_none_is_needed() -> None:
     )
 
 
+def test_time_to_launch_lots_of_modules_grows_in_step_with_their_number() -> None:
+    assert slowdown_from_tenfold_input(total_fuel_to_launch, [1969]) < SUPER_LINEAR_SLOWDOWN
+
+
 def slowdown_from_tenfold_input[Items: (str, list[int])](
     process: Callable[[Items], object], one_item: Items
 ) -> float:
