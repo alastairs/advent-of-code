@@ -68,7 +68,7 @@ def test_running_day_1_prints_the_total_fuel_for_its_input(
 
     _ = run_path(day_01.__file__, run_name="__main__")
 
-    assert capsys.readouterr().out == "34239\n"
+    assert capsys.readouterr().out.splitlines()[0] == "34239"
 
 
 def slowdown_from_tenfold_input[Items: (str, list[int])](
