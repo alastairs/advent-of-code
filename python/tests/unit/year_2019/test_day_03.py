@@ -15,3 +15,10 @@ def test_a_wire_going_right_1_reaches_the_next_point() -> None:
     o-
     """
     assert points_on("R1") == [(1, 0)]
+
+
+def test_a_wire_going_right_3_passes_through_every_point_on_the_way() -> None:
+    """
+    o---
+    """
+    assert points_on("R3") == [(1, 0), (2, 0), (3, 0)]

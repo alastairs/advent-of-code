@@ -5,5 +5,5 @@ def distance_to_closest_intersection(
     return 2
 
 
-def points_on(wire: str) -> list[tuple[int, int]]:  # ruff: ignore[unused-function-parameter]
-    return [(1, 0)]
+def points_on(wire: str) -> list[tuple[int, int]]:
+    return [(x, 0) for x in range(1, int(wire[1:]) + 1)]
