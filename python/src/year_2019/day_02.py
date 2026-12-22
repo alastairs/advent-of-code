@@ -1,4 +1,5 @@
 import sys
+from itertools import product
 from operator import add, mul
 from typing import Final
 
@@ -31,7 +32,11 @@ def output_of(program: list[int], noun: int, verb: int) -> int:
 
 
 def noun_and_verb_for(program: list[int], output: int) -> tuple[int, int]:
-    return next((0, verb) for verb in POSSIBLE_INPUTS if output_of(program, 0, verb) == output)
+    return next(
+        (noun, verb)
+        for noun, verb in product(POSSIBLE_INPUTS, POSSIBLE_INPUTS)
+        if output_of(program, noun, verb) == output
+    )
 
 
 if __name__ == "__main__":
