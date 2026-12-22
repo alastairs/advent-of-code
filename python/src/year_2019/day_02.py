@@ -5,7 +5,7 @@ from typing import Final
 
 OPERATIONS: Final = {1: add, 2: mul}
 HALT: Final = 99
-INSTRUCTION_LENGTH: Final = 4
+INSTRUCTION_SIZE: Final = 4
 POSSIBLE_INPUTS: Final = range(100)
 
 
@@ -17,12 +17,12 @@ def final_state_of(program: list[int]) -> list[int]:
     memory = program.copy()
     position = 0
     while memory[position] != HALT:
-        opcode, first, second, destination = memory[position : position + INSTRUCTION_LENGTH]
+        opcode, first, second, destination = memory[position : position + INSTRUCTION_SIZE]
         if opcode not in OPERATIONS:
             message = f"Unknown opcode {opcode} at position {position}"
             raise ValueError(message)
         memory[destination] = OPERATIONS[opcode](memory[first], memory[second])
-        position += INSTRUCTION_LENGTH
+        position += INSTRUCTION_SIZE
     return memory
 
 
