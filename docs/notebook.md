@@ -8,7 +8,7 @@ Behaviours we know we'll need to test. This is a pool, not a queue.
 
 - Running day 2 prints the value at position 0 after running with 12 at position 1 and 2 at
   position 2. Its acceptance test is waiting for the behaviours below.
-- Opcode 1 adds, and opcode 2 multiplies.
+- Opcode 2 multiplies.
 - Many instructions run in turn, including ones changed by earlier instructions.
 - Lots: the running time grows in step with the number of instructions.
 - Oops: an unknown opcode is reported, because the puzzle says it means something went wrong.
