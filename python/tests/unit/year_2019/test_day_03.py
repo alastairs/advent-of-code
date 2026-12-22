@@ -1,4 +1,4 @@
-from year_2019.day_03 import distance_to_closest_intersection
+from year_2019.day_03 import distance_to_closest_intersection, points_on
 
 
 def test_wires_that_cross_once_give_the_distance_to_that_intersection() -> None:
@@ -8,3 +8,10 @@ def test_wires_that_cross_once_give_the_distance_to_that_intersection() -> None:
     o+.
     """
     assert distance_to_closest_intersection("U1,R2", "R1,U2") == 1 + 1
+
+
+def test_a_wire_going_right_1_reaches_the_next_point() -> None:
+    """
+    o-
+    """
+    assert points_on("R1") == [(1, 0)]
