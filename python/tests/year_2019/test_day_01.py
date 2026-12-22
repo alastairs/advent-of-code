@@ -10,6 +10,8 @@ import pytest
 from year_2019 import day_01
 from year_2019.day_01 import fuel_to_launch, masses_in, total_fuel_to_launch
 
+EXAMPLE_INPUT: Final = "12\n1969\n100756\n"
+EXAMPLE_MASSES: Final = [12, 1969, 100756]
 SUPER_LINEAR_SLOWDOWN: Final = 30
 
 
@@ -22,7 +24,7 @@ def test_a_puzzle_input_of_one_line_has_one_mass() -> None:
 
 
 def test_a_puzzle_input_of_many_lines_has_a_mass_for_each_in_order() -> None:
-    assert masses_in(puzzle_input="12\n1969\n100756\n") == [12, 1969, 100756]
+    assert masses_in(EXAMPLE_INPUT) == EXAMPLE_MASSES
 
 
 def test_a_line_that_is_not_a_number_is_reported() -> None:
@@ -48,8 +50,10 @@ def test_one_module_requires_only_its_own_fuel() -> None:
 
 
 def test_many_modules_require_the_sum_of_their_fuel() -> None:
-    assert total_fuel_to_launch(masses=[12, 1969, 100756]) == (
-        fuel_to_launch(12) + fuel_to_launch(1969) + fuel_to_launch(100756)
+    first, second, third = EXAMPLE_MASSES
+
+    assert total_fuel_to_launch(EXAMPLE_MASSES) == (
+        fuel_to_launch(first) + fuel_to_launch(second) + fuel_to_launch(third)
     )
 
 
@@ -60,11 +64,11 @@ def test_time_for_lots_of_modules_grows_in_step_with_their_number() -> None:
 def test_running_day_1_prints_the_total_fuel_for_its_input(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    monkeypatch.setattr("sys.stdin", StringIO("12\n1969\n100756\n"))
+    monkeypatch.setattr("sys.stdin", StringIO(EXAMPLE_INPUT))
 
     _ = run_path(day_01.__file__, run_name="__main__")
 
-    assert capsys.readouterr().out == f"{total_fuel_to_launch([12, 1969, 100756])}\n"
+    assert capsys.readouterr().out == f"{total_fuel_to_launch(EXAMPLE_MASSES)}\n"
 
 
 def slowdown_from_tenfold_input[Items: (str, list[int])](
