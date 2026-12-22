@@ -11,3 +11,7 @@ def test_opcode_1_adds_the_values_at_two_positions() -> None:
 
 def test_opcode_2_multiplies_the_values_at_two_positions() -> None:
     assert final_state_of([2, 3, 0, 3, 99]) == [2, 3, 0, 6, 99]
+
+
+def test_many_instructions_run_in_turn_including_ones_changed_by_earlier_instructions() -> None:
+    assert final_state_of([1, 1, 1, 4, 99, 5, 6, 0, 99]) == [30, 1, 1, 4, 2, 5, 6, 0, 99]
