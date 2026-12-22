@@ -6,8 +6,6 @@ lazy from collections.abc import Callable
 import pytest
 
 from year_2019.day_01 import (
-    fuel_for,
-    fuel_to_launch,
     masses_in,
     total_fuel_for_modules,
     total_fuel_to_launch,
@@ -39,18 +37,6 @@ def test_time_to_read_lots_of_lines_grows_in_step_with_their_number() -> None:
     assert slowdown_from_tenfold_input(masses_in, "1969\n") < SUPER_LINEAR_SLOWDOWN
 
 
-def test_a_mass_too_small_to_need_fuel_requires_none() -> None:
-    assert fuel_to_launch(mass=2) == 0
-
-
-def test_fuel_too_light_to_need_its_own_fuel_adds_nothing() -> None:
-    assert fuel_to_launch(mass=14) == 2
-
-
-def test_fuel_needs_its_own_fuel_until_none_is_needed() -> None:
-    assert fuel_to_launch(mass=1969) == fuel_for(1969) + 216 + 70 + 21 + 5
-
-
 def test_no_modules_require_no_fuel() -> None:
     assert total_fuel_for_modules(masses=[]) == 0
 
@@ -80,15 +66,17 @@ def test_launching_no_modules_requires_no_fuel() -> None:
     assert total_fuel_to_launch(masses=[]) == 0
 
 
-def test_launching_one_module_requires_only_the_fuel_to_launch_it() -> None:
-    assert total_fuel_to_launch(masses=[1969]) == fuel_to_launch(1969)
+def test_a_mass_too_small_to_need_fuel_requires_none() -> None:
+    assert total_fuel_to_launch(masses=[2]) == 0
 
 
-def test_launching_many_modules_requires_the_sum_of_the_fuel_to_launch_each() -> None:
-    first, second, third = EXAMPLE_MASSES
+def test_fuel_too_light_to_need_its_own_fuel_adds_nothing() -> None:
+    assert total_fuel_to_launch(masses=[14]) == 2
 
-    assert total_fuel_to_launch(EXAMPLE_MASSES) == (
-        fuel_to_launch(first) + fuel_to_launch(second) + fuel_to_launch(third)
+
+def test_fuel_needs_its_own_fuel_until_none_is_needed() -> None:
+    assert total_fuel_to_launch(masses=[1969]) == (
+        total_fuel_for_modules([1969]) + 216 + 70 + 21 + 5
     )
 
 
