@@ -22,6 +22,11 @@ def test_a_puzzle_input_of_many_lines_has_a_mass_for_each_in_order() -> None:
     assert masses_in(puzzle_input="12\n1969\n100756\n") == [12, 1969, 100756]
 
 
+def test_a_line_that_is_not_a_number_is_reported() -> None:
+    with pytest.raises(ValueError, match="twelve"):
+        _ = masses_in(puzzle_input="1969\ntwelve\n100756\n")
+
+
 def test_time_to_read_lots_of_lines_grows_in_step_with_their_number() -> None:
     assert slowdown_from_tenfold_input(masses_in, "1969\n") < SUPER_LINEAR_SLOWDOWN
 

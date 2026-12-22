@@ -6,15 +6,8 @@ Behaviours we know we'll need to test. This is a pool, not a queue.
 
 ### 2019 day 1
 
-Reading the masses from the puzzle input, which has one mass on each line:
-
-- Oops: what happens when a line isn't a number. Deferred because we need to
-  decide what should happen.
-
-Then:
-
-- The answer to part 1 is the total fuel for the masses in the real puzzle input. Deferred until the
-  masses can be read, and because the input needs a login.
+- The answer to part 1 is the total fuel for the masses in the real puzzle input. Deferred
+  because the input needs a login.
 
 ## Deferred work
 
