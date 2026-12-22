@@ -9,9 +9,9 @@ def fuel_for_module(mass: int) -> int:
     return mass // 3 - 2
 
 
-def total_fuel_to_launch(masses: list[int]) -> int:
+def total_fuel_for_modules(masses: list[int]) -> int:
     return sum(fuel_for_module(mass) for mass in masses)
 
 
 if __name__ == "__main__":
-    print(total_fuel_to_launch(masses_in(sys.stdin.read())))  # ruff: ignore[print]
+    print(total_fuel_for_modules(masses_in(sys.stdin.read())))  # ruff: ignore[print]

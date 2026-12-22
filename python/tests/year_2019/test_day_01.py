@@ -8,7 +8,7 @@ lazy from collections.abc import Callable
 import pytest
 
 from year_2019 import day_01
-from year_2019.day_01 import fuel_for_module, masses_in, total_fuel_to_launch
+from year_2019.day_01 import fuel_for_module, masses_in, total_fuel_for_modules
 
 EXAMPLE_INPUT: Final = "12\n1969\n100756\n"
 EXAMPLE_MASSES: Final = [12, 1969, 100756]
@@ -42,23 +42,23 @@ def test_fuel_is_a_third_of_the_mass_rounded_down_less_2(mass: int, expected_fue
 
 
 def test_no_modules_require_no_fuel() -> None:
-    assert total_fuel_to_launch(masses=[]) == 0
+    assert total_fuel_for_modules(masses=[]) == 0
 
 
 def test_one_module_requires_only_its_own_fuel() -> None:
-    assert total_fuel_to_launch(masses=[1969]) == fuel_for_module(1969)
+    assert total_fuel_for_modules(masses=[1969]) == fuel_for_module(1969)
 
 
 def test_many_modules_require_the_sum_of_their_fuel() -> None:
     first, second, third = EXAMPLE_MASSES
 
-    assert total_fuel_to_launch(EXAMPLE_MASSES) == (
+    assert total_fuel_for_modules(EXAMPLE_MASSES) == (
         fuel_for_module(first) + fuel_for_module(second) + fuel_for_module(third)
     )
 
 
 def test_time_for_lots_of_modules_grows_in_step_with_their_number() -> None:
-    assert slowdown_from_tenfold_input(total_fuel_to_launch, [1969]) < SUPER_LINEAR_SLOWDOWN
+    assert slowdown_from_tenfold_input(total_fuel_for_modules, [1969]) < SUPER_LINEAR_SLOWDOWN
 
 
 def test_running_day_1_prints_the_total_fuel_for_its_input(
