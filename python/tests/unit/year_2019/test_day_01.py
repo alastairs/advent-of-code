@@ -1,10 +1,8 @@
-from functools import partial
-from timeit import repeat
 from typing import Final
-lazy from collections.abc import Callable
 
 import pytest
 
+from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
 from year_2019.day_01 import (
     masses_in,
     total_fuel_for_modules,
@@ -13,7 +11,6 @@ from year_2019.day_01 import (
 
 EXAMPLE_INPUT: Final = "12\n1969\n100756\n"
 EXAMPLE_MASSES: Final = [12, 1969, 100756]
-SUPER_LINEAR_SLOWDOWN: Final = 30
 
 
 def test_an_empty_puzzle_input_has_no_masses() -> None:
@@ -82,17 +79,3 @@ def test_fuel_needs_its_own_fuel_until_none_is_needed() -> None:
 
 def test_time_to_launch_lots_of_modules_grows_in_step_with_their_number() -> None:
     assert slowdown_from_tenfold_input(total_fuel_to_launch, [1969]) < SUPER_LINEAR_SLOWDOWN
-
-
-def slowdown_from_tenfold_input[Items: (str, list[int])](
-    process: Callable[[Items], object], one_item: Items
-) -> float:
-    def fastest_time_for(count: int) -> float:
-        return fastest_time_to(partial(process, one_item * count))
-
-    return fastest_time_for(1_000) / fastest_time_for(100)
-
-
-def fastest_time_to(action: Callable[[], object]) -> float:
-    timings = repeat(action, number=10, repeat=5)
-    return min(timings)

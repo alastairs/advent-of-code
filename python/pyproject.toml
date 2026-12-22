@@ -65,14 +65,14 @@ warn_unreachable = true
 [tool.basedpyright]
 typeCheckingMode = "all"
 include = ["src", "tests"]
-extraPaths = ["src"]
+extraPaths = ["src", "tests"]
 failOnWarnings = true
 
 [tool.pytest]
 minversion = "9.0"
 strict = true
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "tests"]
 addopts = ["-ra", "--import-mode=importlib"]
 filterwarnings = ["error"]
 
