@@ -19,7 +19,7 @@ def test_a_puzzle_input_of_many_lines_has_a_mass_for_each_in_order() -> None:
 
 
 def test_time_to_read_lots_of_lines_grows_in_step_with_their_number() -> None:
-    assert fastest_time_to_read(lines=1_000) < 30 * fastest_time_to_read(lines=100)
+    assert slowdown_from_tenfold_input(fastest_time_to_read) < 30
 
 
 def fastest_time_to_read(lines: int) -> float:
@@ -51,7 +51,7 @@ def test_many_modules_require_the_sum_of_their_fuel() -> None:
 
 
 def test_time_for_lots_of_modules_grows_in_step_with_their_number() -> None:
-    assert fastest_time_to_total(modules=1_000) < 30 * fastest_time_to_total(modules=100)
+    assert slowdown_from_tenfold_input(fastest_time_to_total) < 30
 
 
 def fastest_time_to_total(modules: int) -> float:
@@ -61,6 +61,10 @@ def fastest_time_to_total(modules: int) -> float:
         return total_fuel_to_launch(masses)
 
     return fastest_time_to(total_the_fuel)
+
+
+def slowdown_from_tenfold_input(fastest_time_for: Callable[[int], float]) -> float:
+    return fastest_time_for(1_000) / fastest_time_for(100)
 
 
 def fastest_time_to(action: Callable[[], object]) -> float:
