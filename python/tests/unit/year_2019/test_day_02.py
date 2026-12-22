@@ -1,7 +1,7 @@
 import pytest
 
 from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
-from year_2019.day_02 import final_state_of, program_in
+from year_2019.day_02 import final_state_of, output_of, program_in
 
 
 def test_a_program_that_only_halts_is_left_unchanged() -> None:
@@ -59,3 +59,7 @@ def test_time_to_read_lots_of_numbers_grows_in_step_with_their_number() -> None:
         return program_in(f"{numbers}99\n")
 
     assert slowdown_from_tenfold_input(read_then_halt, "1,") < SUPER_LINEAR_SLOWDOWN
+
+
+def test_the_output_is_the_value_left_at_position_0() -> None:
+    assert output_of([1, 0, 0, 0, 99], noun=0, verb=0) == 2

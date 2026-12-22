@@ -21,3 +21,11 @@ def final_state_of(program: list[int]) -> list[int]:
 
 def program_in(puzzle_input: str) -> list[int]:
     return [int(number) for number in puzzle_input.split(",")]
+
+
+def output_of(
+    program: list[int],
+    noun: int,  # ruff: ignore[unused-function-parameter]  # pyright: ignore[reportUnusedParameter]
+    verb: int,  # ruff: ignore[unused-function-parameter]  # pyright: ignore[reportUnusedParameter]
+) -> int:
+    return final_state_of(program)[0]
