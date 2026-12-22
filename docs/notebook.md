@@ -8,8 +8,6 @@ Behaviours we know we'll need to test. This is a pool, not a queue.
 
 Reading the masses from the puzzle input, which has one mass on each line:
 
-- Lots: the time to read the masses grows in step with the number of lines. Deferred
-  because it checks speed, and the answers came first.
 - Oops: what happens when a line isn't a number. Deferred because we need to
   decide what should happen.
 

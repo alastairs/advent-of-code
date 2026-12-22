@@ -17,6 +17,20 @@ def test_a_puzzle_input_of_many_lines_has_a_mass_for_each_in_order() -> None:
     assert masses_in(puzzle_input="12\n1969\n100756\n") == [12, 1969, 100756]
 
 
+def test_time_to_read_lots_of_lines_grows_in_step_with_their_number() -> None:
+    assert fastest_time_to_read(lines=1_000) < 30 * fastest_time_to_read(lines=100)
+
+
+def fastest_time_to_read(lines: int) -> float:
+    puzzle_input = "1969\n" * lines
+
+    def read_the_masses() -> list[int]:
+        return masses_in(puzzle_input)
+
+    timings = repeat(read_the_masses, number=10, repeat=5)
+    return min(timings)
+
+
 @pytest.mark.parametrize(("mass", "expected_fuel"), [(12, 2), (1969, 654)])
 def test_fuel_is_a_third_of_the_mass_rounded_down_less_2(mass: int, expected_fuel: int) -> None:
     assert fuel_to_launch(mass) == expected_fuel
