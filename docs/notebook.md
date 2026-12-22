@@ -9,7 +9,6 @@ Behaviours we know we'll need to test. This is a pool, not a queue.
 - Running day 2 prints the value at position 0 after running with 12 at position 1 and 2 at
   position 2. Its acceptance test is waiting for the behaviours below.
 - Lots: the running time grows in step with the number of instructions.
-- Running a program doesn't change the program it was given.
 - The program is read from the puzzle input: one, many, lots and oops.
 
 ## Deferred work

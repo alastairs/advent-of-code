@@ -22,3 +22,11 @@ def test_many_instructions_run_in_turn_including_ones_changed_by_earlier_instruc
 def test_an_unknown_opcode_is_reported_with_its_position() -> None:
     with pytest.raises(ValueError, match="Unknown opcode 3 at position 4"):
         _ = final_state_of([1, 0, 0, 0, 3, 0, 0, 0, 99])
+
+
+def test_running_a_program_leaves_the_original_unchanged() -> None:
+    program = [1, 0, 0, 0, 99]
+
+    _ = final_state_of(program)
+
+    assert program == [1, 0, 0, 0, 99]
