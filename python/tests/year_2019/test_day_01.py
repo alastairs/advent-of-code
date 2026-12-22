@@ -1,4 +1,5 @@
 from timeit import repeat
+lazy from collections.abc import Callable
 
 import pytest
 
@@ -27,8 +28,7 @@ def fastest_time_to_read(lines: int) -> float:
     def read_the_masses() -> list[int]:
         return masses_in(puzzle_input)
 
-    timings = repeat(read_the_masses, number=10, repeat=5)
-    return min(timings)
+    return fastest_time_to(read_the_masses)
 
 
 @pytest.mark.parametrize(("mass", "expected_fuel"), [(12, 2), (1969, 654)])
@@ -60,5 +60,9 @@ def fastest_time_to_total(modules: int) -> float:
     def total_the_fuel() -> int:
         return total_fuel_to_launch(masses)
 
-    timings = repeat(total_the_fuel, number=10, repeat=5)
+    return fastest_time_to(total_the_fuel)
+
+
+def fastest_time_to(action: Callable[[], object]) -> float:
+    timings = repeat(action, number=10, repeat=5)
     return min(timings)
