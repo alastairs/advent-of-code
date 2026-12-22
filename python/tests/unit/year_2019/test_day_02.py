@@ -1,5 +1,6 @@
 import pytest
 
+from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
 from year_2019.day_02 import final_state_of
 
 
@@ -30,3 +31,10 @@ def test_running_a_program_leaves_the_original_unchanged() -> None:
     _ = final_state_of(program)
 
     assert program == [1, 0, 0, 0, 99]
+
+
+def test_time_to_run_lots_of_instructions_grows_in_step_with_their_number() -> None:
+    def run_then_halt(instructions: list[int]) -> list[int]:
+        return final_state_of([*instructions, 99])
+
+    assert slowdown_from_tenfold_input(run_then_halt, [1, 2, 2, 0]) < SUPER_LINEAR_SLOWDOWN
