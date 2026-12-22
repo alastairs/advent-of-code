@@ -83,3 +83,8 @@ def test_the_search_tries_every_verb() -> None:
 
 def test_the_search_tries_every_noun_with_every_verb() -> None:
     assert noun_and_verb_for(HUNDRED_TIMES_NOUN_PLUS_VERB, output=9999) == (99, 99)
+
+
+def test_an_output_that_no_noun_and_verb_give_is_reported() -> None:
+    with pytest.raises(ValueError, match="No noun and verb output 10000"):
+        _ = noun_and_verb_for(HUNDRED_TIMES_NOUN_PLUS_VERB, output=10_000)

@@ -10,7 +10,6 @@ Behaviours we know we'll need to test. This is a pool, not a queue.
 
 - Running day 2 prints a second line: 100 times the noun plus the verb that output 19690720. Its
   acceptance test is waiting for the behaviours below.
-- Oops: when no noun and verb give the wanted output, that is reported.
 
 ## Deferred work
 

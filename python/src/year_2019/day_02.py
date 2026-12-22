@@ -32,11 +32,11 @@ def output_of(program: list[int], noun: int, verb: int) -> int:
 
 
 def noun_and_verb_for(program: list[int], output: int) -> tuple[int, int]:
-    return next(
-        (noun, verb)
-        for noun, verb in product(POSSIBLE_INPUTS, POSSIBLE_INPUTS)
-        if output_of(program, noun, verb) == output
-    )
+    for noun, verb in product(POSSIBLE_INPUTS, POSSIBLE_INPUTS):
+        if output_of(program, noun, verb) == output:
+            return noun, verb
+    message = f"No noun and verb output {output}"
+    raise ValueError(message)
 
 
 if __name__ == "__main__":
