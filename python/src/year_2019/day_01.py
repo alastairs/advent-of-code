@@ -1,5 +1,5 @@
 def masses_in(puzzle_input: str) -> list[int]:
-    return [int(puzzle_input)] if puzzle_input else []
+    return [int(line) for line in puzzle_input.splitlines()]
 
 
 def fuel_to_launch(mass: int) -> int:

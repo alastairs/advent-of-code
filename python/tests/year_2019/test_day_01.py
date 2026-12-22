@@ -13,6 +13,10 @@ def test_a_puzzle_input_of_one_line_has_one_mass() -> None:
     assert masses_in(puzzle_input="1969\n") == [1969]
 
 
+def test_a_puzzle_input_of_many_lines_has_a_mass_for_each_in_order() -> None:
+    assert masses_in(puzzle_input="12\n1969\n100756\n") == [12, 1969, 100756]
+
+
 @pytest.mark.parametrize(("mass", "expected_fuel"), [(12, 2), (1969, 654)])
 def test_fuel_is_a_third_of_the_mass_rounded_down_less_2(mass: int, expected_fuel: int) -> None:
     assert fuel_to_launch(mass) == expected_fuel
