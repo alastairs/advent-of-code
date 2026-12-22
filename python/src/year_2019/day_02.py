@@ -17,3 +17,7 @@ def final_state_of(program: list[int]) -> list[int]:
         memory[destination] = OPERATIONS[opcode](memory[first], memory[second])
         position += INSTRUCTION_LENGTH
     return memory
+
+
+def program_in(puzzle_input: str) -> list[int]:
+    return [int(puzzle_input)]
