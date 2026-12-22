@@ -1,3 +1,5 @@
+import pytest
+
 from year_2019.day_02 import final_state_of
 
 
@@ -15,3 +17,8 @@ def test_opcode_2_multiplies_the_values_at_two_positions() -> None:
 
 def test_many_instructions_run_in_turn_including_ones_changed_by_earlier_instructions() -> None:
     assert final_state_of([1, 1, 1, 4, 99, 5, 6, 0, 99]) == [30, 1, 1, 4, 2, 5, 6, 0, 99]
+
+
+def test_an_unknown_opcode_is_reported_with_its_position() -> None:
+    with pytest.raises(ValueError, match="Unknown opcode 3 at position 4"):
+        _ = final_state_of([1, 0, 0, 0, 3, 0, 0, 0, 99])
