@@ -5,6 +5,10 @@ import pytest
 from year_2019.day_01 import fuel_to_launch, masses_in, total_fuel_to_launch
 
 
+def test_an_empty_puzzle_input_has_no_masses() -> None:
+    assert masses_in(puzzle_input="") == []
+
+
 @pytest.mark.parametrize(("mass", "expected_fuel"), [(12, 2), (1969, 654)])
 def test_fuel_is_a_third_of_the_mass_rounded_down_less_2(mass: int, expected_fuel: int) -> None:
     assert fuel_to_launch(mass) == expected_fuel
@@ -36,7 +40,3 @@ def fastest_time_to_total(modules: int) -> float:
 
     timings = repeat(total_the_fuel, number=10, repeat=5)
     return min(timings)
-
-
-def test_an_empty_puzzle_input_has_no_masses() -> None:
-    assert masses_in(puzzle_input="") == []
