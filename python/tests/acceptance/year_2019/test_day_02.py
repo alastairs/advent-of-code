@@ -13,6 +13,5 @@ def answers(answers_from: Callable[[str, str], list[str]]) -> list[str]:
     return answers_from(day_02.__file__, EXAMPLE_INPUT)
 
 
-@pytest.mark.xfail(raises=AssertionError, reason="Day 2 part 1 is not finished")
 def test_running_day_2_prints_the_output_for_noun_12_and_verb_2(answers: list[str]) -> None:
     assert answers[:1] == ["19685379"]

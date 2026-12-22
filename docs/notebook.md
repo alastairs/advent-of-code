@@ -4,10 +4,9 @@
 
 Behaviours we know we'll need to test. This is a pool, not a queue.
 
-### 2019 day 2 part 1
+### 2019 day 2
 
-- Running day 2 prints the value at position 0 after running with 12 at position 1 and 2 at
-  position 2. Its acceptance test is waiting for the behaviours below.
+- The part 1 answer for the real puzzle input is accepted by Advent of Code.
 
 ## Deferred work
 

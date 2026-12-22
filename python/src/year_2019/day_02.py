@@ -1,3 +1,4 @@
+import sys
 from operator import add, mul
 from typing import Final
 
@@ -26,3 +27,8 @@ def program_in(puzzle_input: str) -> list[int]:
 def output_of(program: list[int], noun: int, verb: int) -> int:
     opcode, _, _, *rest = program
     return final_state_of([opcode, noun, verb, *rest])[0]
+
+
+if __name__ == "__main__":
+    gravity_program = program_in(sys.stdin.read())
+    print(output_of(gravity_program, noun=12, verb=2))  # ruff: ignore[print]
