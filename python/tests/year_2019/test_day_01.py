@@ -45,6 +45,10 @@ def test_a_mass_too_small_to_need_fuel_requires_none() -> None:
     assert fuel_to_launch(mass=2) == 0
 
 
+def test_fuel_too_light_to_need_its_own_fuel_adds_nothing() -> None:
+    assert fuel_to_launch(mass=14) == 2
+
+
 def test_no_modules_require_no_fuel() -> None:
     assert total_fuel_for_modules(masses=[]) == 0
 
