@@ -1,6 +1,5 @@
-from io import StringIO
-from runpy import run_path
 from typing import Final
+lazy from collections.abc import Callable
 
 import pytest
 
@@ -10,10 +9,8 @@ EXAMPLE_INPUT: Final = "12\n1969\n100756\n"
 
 
 @pytest.fixture
-def answers(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> list[str]:
-    monkeypatch.setattr("sys.stdin", StringIO(EXAMPLE_INPUT))
-    _ = run_path(day_01.__file__, run_name="__main__")
-    return capsys.readouterr().out.splitlines()
+def answers(answers_from: Callable[[str, str], list[str]]) -> list[str]:
+    return answers_from(day_01.__file__, EXAMPLE_INPUT)
 
 
 def test_running_day_1_prints_the_total_fuel_for_its_input(answers: list[str]) -> None:

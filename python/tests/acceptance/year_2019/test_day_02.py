@@ -1,6 +1,5 @@
-from io import StringIO
-from runpy import run_path
 from typing import Final
+lazy from collections.abc import Callable
 
 import pytest
 
@@ -10,10 +9,8 @@ EXAMPLE_INPUT: Final = "1,0,0,3,2,1,17,0,1,0,2,0,1,0,18,0,99,100,19684177" + ",0
 
 
 @pytest.fixture
-def answers(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> list[str]:
-    monkeypatch.setattr("sys.stdin", StringIO(EXAMPLE_INPUT))
-    _ = run_path(day_02.__file__, run_name="__main__")
-    return capsys.readouterr().out.splitlines()
+def answers(answers_from: Callable[[str, str], list[str]]) -> list[str]:
+    return answers_from(day_02.__file__, EXAMPLE_INPUT)
 
 
 @pytest.mark.xfail(raises=AssertionError, reason="Day 2 part 1 is not finished")
