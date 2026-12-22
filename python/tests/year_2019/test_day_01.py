@@ -8,7 +8,7 @@ lazy from collections.abc import Callable
 import pytest
 
 from year_2019 import day_01
-from year_2019.day_01 import fuel_for_module, masses_in, total_fuel_for_modules
+from year_2019.day_01 import fuel_for_module, fuel_to_launch, masses_in, total_fuel_for_modules
 
 EXAMPLE_INPUT: Final = "12\n1969\n100756\n"
 EXAMPLE_MASSES: Final = [12, 1969, 100756]
@@ -39,6 +39,10 @@ def test_time_to_read_lots_of_lines_grows_in_step_with_their_number() -> None:
 @pytest.mark.parametrize(("mass", "expected_fuel"), [(12, 2), (1969, 654)])
 def test_fuel_is_a_third_of_the_mass_rounded_down_less_2(mass: int, expected_fuel: int) -> None:
     assert fuel_for_module(mass) == expected_fuel
+
+
+def test_a_mass_too_small_to_need_fuel_requires_none() -> None:
+    assert fuel_to_launch(mass=2) == 0
 
 
 def test_no_modules_require_no_fuel() -> None:

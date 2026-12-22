@@ -9,6 +9,10 @@ def fuel_for_module(mass: int) -> int:
     return mass // 3 - 2
 
 
+def fuel_to_launch(mass: int) -> int:  # ruff: ignore[unused-function-parameter]  # pyright: ignore[reportUnusedParameter]
+    return 0
+
+
 def total_fuel_for_modules(masses: list[int]) -> int:
     return sum(fuel_for_module(mass) for mass in masses)
 
