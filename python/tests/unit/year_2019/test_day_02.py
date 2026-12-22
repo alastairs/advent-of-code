@@ -42,3 +42,7 @@ def test_time_to_run_lots_of_instructions_grows_in_step_with_their_number() -> N
 
 def test_a_puzzle_input_of_one_number_is_a_program_of_one_number() -> None:
     assert program_in(puzzle_input="99\n") == [99]
+
+
+def test_a_puzzle_input_of_many_numbers_is_read_in_order() -> None:
+    assert program_in(puzzle_input="1,0,99\n") == [1, 0, 99]

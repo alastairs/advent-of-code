@@ -20,4 +20,4 @@ def final_state_of(program: list[int]) -> list[int]:
 
 
 def program_in(puzzle_input: str) -> list[int]:
-    return [int(puzzle_input)]
+    return [int(number) for number in puzzle_input.split(",")]
