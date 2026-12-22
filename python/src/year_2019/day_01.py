@@ -1,3 +1,6 @@
+import sys
+
+
 def masses_in(puzzle_input: str) -> list[int]:
     return [int(line) for line in puzzle_input.splitlines()]
 
@@ -8,3 +11,7 @@ def fuel_to_launch(mass: int) -> int:
 
 def total_fuel_to_launch(masses: list[int]) -> int:
     return sum(fuel_to_launch(mass) for mass in masses)
+
+
+if __name__ == "__main__":
+    print(total_fuel_to_launch(masses_in(sys.stdin.read())))  # ruff: ignore[print]

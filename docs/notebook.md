@@ -4,10 +4,7 @@
 
 Behaviours we know we'll need to test. This is a pool, not a queue.
 
-### 2019 day 1
-
-- The answer to part 1 is the total fuel for the masses in the real puzzle input. Deferred
-  because the input needs a login.
+Nothing yet.
 
 ## Deferred work
 

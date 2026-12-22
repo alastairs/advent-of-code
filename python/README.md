@@ -14,6 +14,7 @@ The second command makes Git run every check before each commit.
 | Task | Command |
 | --- | --- |
 | Run the tests | `uv run pytest` |
+| Solve a puzzle | `uv run python src/year_2019/day_01.py < inputs/2019/day_01.txt` |
 | Run every check | `uv run prek run --all-files` |
 | Fix formatting and simple lint problems | `uv run ruff format && uv run ruff check --fix` |
 
@@ -25,4 +26,4 @@ The second command makes Git run every check before each commit.
 - **pytest** runs the tests in a random order, treats warnings as errors, and requires every line
   and branch of the solutions to be covered.
 
-Save puzzle inputs in `inputs/`, which Git ignores.
+Save each puzzle input in `inputs/`, for example `inputs/2019/day_01.txt`. Git ignores that folder.

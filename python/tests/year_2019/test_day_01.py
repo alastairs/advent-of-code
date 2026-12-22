@@ -1,10 +1,13 @@
 from functools import partial
+from io import StringIO
+from runpy import run_path
 from timeit import repeat
 from typing import Final
 lazy from collections.abc import Callable
 
 import pytest
 
+from year_2019 import day_01
 from year_2019.day_01 import fuel_to_launch, masses_in, total_fuel_to_launch
 
 SUPER_LINEAR_SLOWDOWN: Final = 30
@@ -52,6 +55,16 @@ def test_many_modules_require_the_sum_of_their_fuel() -> None:
 
 def test_time_for_lots_of_modules_grows_in_step_with_their_number() -> None:
     assert slowdown_from_tenfold_input(total_fuel_to_launch, [1969]) < SUPER_LINEAR_SLOWDOWN
+
+
+def test_running_day_1_prints_the_total_fuel_for_its_input(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr("sys.stdin", StringIO("12\n1969\n100756\n"))
+
+    _ = run_path(day_01.__file__, run_name="__main__")
+
+    assert capsys.readouterr().out == f"{total_fuel_to_launch([12, 1969, 100756])}\n"
 
 
 def slowdown_from_tenfold_input[Items: (str, list[int])](
