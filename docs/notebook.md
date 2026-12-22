@@ -6,8 +6,6 @@ Behaviours we know we'll need to test. This is a pool, not a queue.
 
 ### 2019 day 1
 
-- Lots: the time to work out the total doesn't grow faster than the number of modules. Deferred
-  because we need to decide how to measure it reliably.
 - Oops: what happens when a module's mass can't be used, such as a line of the input that isn't a
   number. Deferred because nothing reads the input yet.
 - The answer comes from a list of module masses in the puzzle input. Deferred because the first test

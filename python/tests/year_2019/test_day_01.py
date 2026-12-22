@@ -1,3 +1,5 @@
+from timeit import repeat
+
 import pytest
 
 from year_2019.day_01 import fuel_to_launch, total_fuel_to_launch
@@ -20,3 +22,17 @@ def test_many_modules_require_the_sum_of_their_fuel() -> None:
     assert total_fuel_to_launch(masses=[12, 1969, 100756]) == (
         fuel_to_launch(12) + fuel_to_launch(1969) + fuel_to_launch(100756)
     )
+
+
+def test_time_for_lots_of_modules_grows_in_step_with_their_number() -> None:
+    assert fastest_time_to_total(modules=1_000) < 30 * fastest_time_to_total(modules=100)
+
+
+def fastest_time_to_total(modules: int) -> float:
+    masses = [1969] * modules
+
+    def total_the_fuel() -> int:
+        return total_fuel_to_launch(masses)
+
+    timings = repeat(total_the_fuel, number=10, repeat=5)
+    return min(timings)
