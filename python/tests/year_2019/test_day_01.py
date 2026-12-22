@@ -8,7 +8,13 @@ lazy from collections.abc import Callable
 import pytest
 
 from year_2019 import day_01
-from year_2019.day_01 import fuel_for, fuel_to_launch, masses_in, total_fuel_for_modules
+from year_2019.day_01 import (
+    fuel_for,
+    fuel_to_launch,
+    masses_in,
+    total_fuel_for_modules,
+    total_fuel_to_launch,
+)
 
 EXAMPLE_INPUT: Final = "12\n1969\n100756\n"
 EXAMPLE_MASSES: Final = [12, 1969, 100756]
@@ -71,6 +77,10 @@ def test_many_modules_require_the_sum_of_their_fuel() -> None:
 
 def test_time_for_lots_of_modules_grows_in_step_with_their_number() -> None:
     assert slowdown_from_tenfold_input(total_fuel_for_modules, [1969]) < SUPER_LINEAR_SLOWDOWN
+
+
+def test_launching_no_modules_requires_no_fuel() -> None:
+    assert total_fuel_to_launch(masses=[]) == 0
 
 
 def test_running_day_1_prints_the_total_fuel_for_its_input(
