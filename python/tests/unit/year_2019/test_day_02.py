@@ -4,6 +4,27 @@ from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
 from year_2019.day_02 import final_state_of, output_of, program_in
 
 
+def test_a_puzzle_input_of_one_number_is_a_program_of_one_number() -> None:
+    assert program_in(puzzle_input="99\n") == [99]
+
+
+def test_a_puzzle_input_of_many_numbers_is_read_in_order() -> None:
+    assert program_in(puzzle_input="1,0,99\n") == [1, 0, 99]
+
+
+@pytest.mark.parametrize(("puzzle_input", "bad_text"), [("", "''"), ("1,two,99\n", "'two'")])
+def test_missing_or_bad_numbers_are_reported(puzzle_input: str, bad_text: str) -> None:
+    with pytest.raises(ValueError, match=bad_text):
+        _ = program_in(puzzle_input)
+
+
+def test_time_to_read_lots_of_numbers_grows_in_step_with_their_number() -> None:
+    def read_then_halt(numbers: str) -> list[int]:
+        return program_in(f"{numbers}99\n")
+
+    assert slowdown_from_tenfold_input(read_then_halt, "1,") < SUPER_LINEAR_SLOWDOWN
+
+
 def test_a_program_that_only_halts_is_left_unchanged() -> None:
     assert final_state_of([99]) == [99]
 
@@ -38,27 +59,6 @@ def test_time_to_run_lots_of_instructions_grows_in_step_with_their_number() -> N
         return final_state_of([*instructions, 99])
 
     assert slowdown_from_tenfold_input(run_then_halt, [1, 2, 2, 0]) < SUPER_LINEAR_SLOWDOWN
-
-
-def test_a_puzzle_input_of_one_number_is_a_program_of_one_number() -> None:
-    assert program_in(puzzle_input="99\n") == [99]
-
-
-def test_a_puzzle_input_of_many_numbers_is_read_in_order() -> None:
-    assert program_in(puzzle_input="1,0,99\n") == [1, 0, 99]
-
-
-@pytest.mark.parametrize(("puzzle_input", "bad_text"), [("", "''"), ("1,two,99\n", "'two'")])
-def test_missing_or_bad_numbers_are_reported(puzzle_input: str, bad_text: str) -> None:
-    with pytest.raises(ValueError, match=bad_text):
-        _ = program_in(puzzle_input)
-
-
-def test_time_to_read_lots_of_numbers_grows_in_step_with_their_number() -> None:
-    def read_then_halt(numbers: str) -> list[int]:
-        return program_in(f"{numbers}99\n")
-
-    assert slowdown_from_tenfold_input(read_then_halt, "1,") < SUPER_LINEAR_SLOWDOWN
 
 
 def test_the_output_is_the_value_left_at_position_0() -> None:

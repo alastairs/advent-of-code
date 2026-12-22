@@ -7,6 +7,10 @@ HALT: Final = 99
 INSTRUCTION_LENGTH: Final = 4
 
 
+def program_in(puzzle_input: str) -> list[int]:
+    return [int(number) for number in puzzle_input.split(",")]
+
+
 def final_state_of(program: list[int]) -> list[int]:
     memory = program.copy()
     position = 0
@@ -18,10 +22,6 @@ def final_state_of(program: list[int]) -> list[int]:
         memory[destination] = OPERATIONS[opcode](memory[first], memory[second])
         position += INSTRUCTION_LENGTH
     return memory
-
-
-def program_in(puzzle_input: str) -> list[int]:
-    return [int(number) for number in puzzle_input.split(",")]
 
 
 def output_of(program: list[int], noun: int, verb: int) -> int:
