@@ -32,3 +32,10 @@ def test_a_wire_can_go_up() -> None:
     o
     """
     assert points_on("U3") == [(0, 1), (0, 2), (0, 3)]
+
+
+def test_a_wire_can_go_left() -> None:
+    """
+    ---o
+    """
+    assert points_on("L3") == [(-1, 0), (-2, 0), (-3, 0)]
