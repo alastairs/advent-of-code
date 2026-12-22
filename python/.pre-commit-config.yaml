@@ -1,0 +1,41 @@
+default_language_version:
+  python: "3.15"
+repos:
+  - repo: local
+    hooks:
+      - id: lock
+        name: Lock file is up to date
+        entry: uv lock --check
+        language: system
+        files: ^(pyproject\.toml|uv\.lock)$
+        pass_filenames: false
+      - id: format
+        name: Formatting (ruff)
+        entry: uv run --locked ruff format --check
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: lint
+        name: Lint (ruff)
+        entry: uv run --locked ruff check
+        language: system
+        types_or: [python, toml]
+        pass_filenames: false
+      - id: mypy
+        name: Types (mypy)
+        entry: uv run --locked mypy
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: basedpyright
+        name: Types (basedpyright)
+        entry: uv run --locked basedpyright
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: test
+        name: Tests with full coverage (pytest)
+        entry: uv run --locked pytest --cov
+        language: system
+        types: [python]
+        pass_filenames: false

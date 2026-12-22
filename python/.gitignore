@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.coverage
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Puzzle inputs are personal and must not be shared
+inputs/
