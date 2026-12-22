@@ -29,6 +29,13 @@ def output_of(program: list[int], noun: int, verb: int) -> int:
     return final_state_of([opcode, noun, verb, *rest])[0]
 
 
+def noun_and_verb_for(
+    program: list[int],  # ruff: ignore[unused-function-parameter]  # pyright: ignore[reportUnusedParameter]
+    output: int,  # ruff: ignore[unused-function-parameter]  # pyright: ignore[reportUnusedParameter]
+) -> tuple[int, int]:
+    return 0, 0
+
+
 if __name__ == "__main__":
     gravity_program = program_in(sys.stdin.read())
     print(output_of(gravity_program, noun=12, verb=2))  # ruff: ignore[print]

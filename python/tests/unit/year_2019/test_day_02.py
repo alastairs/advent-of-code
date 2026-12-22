@@ -1,7 +1,11 @@
+from typing import Final
+
 import pytest
 
 from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
-from year_2019.day_02 import final_state_of, output_of, program_in
+from year_2019.day_02 import final_state_of, noun_and_verb_for, output_of, program_in
+
+HUNDRED_TIMES_NOUN_PLUS_VERB: Final = [1, 0, 0, 3, 2, 1, 13, 0, 1, 0, 2, 0, 99, 100] + [0] * 86
 
 
 def test_a_puzzle_input_of_one_number_is_a_program_of_one_number() -> None:
@@ -67,3 +71,7 @@ def test_the_output_is_the_value_left_at_position_0() -> None:
 
 def test_the_noun_and_verb_replace_positions_1_and_2_before_running() -> None:
     assert output_of([1, 0, 0, 0, 99, 5, 7], noun=5, verb=6) == 5 + 7
+
+
+def test_the_search_finds_the_smallest_noun_and_verb() -> None:
+    assert noun_and_verb_for(HUNDRED_TIMES_NOUN_PLUS_VERB, output=0) == (0, 0)
