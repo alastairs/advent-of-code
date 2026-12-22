@@ -6,10 +6,6 @@ Behaviours we know we'll need to test. This is a pool, not a queue.
 
 ### 2019 day 1
 
-- Fuel depends on the mass: a third of it, less 2. Deferred because the first test covers a single
-  mass, so a fixed answer passes. The lint exceptions on `mass` go when this is done.
-- A third of the mass is rounded down when the mass doesn't divide exactly by three. Deferred because
-  12 divides exactly.
 - The total is the sum of the fuel for each module, worked out separately. Deferred because the first
   test covers a single module.
 - The answer comes from a list of module masses in the puzzle input. Deferred because the first test
@@ -17,4 +13,5 @@ Behaviours we know we'll need to test. This is a pool, not a queue.
 
 ## Deferred work
 
-Nothing yet.
+- **2019 day 1:** what fuel does a module with a mass under 6 need? The formula gives a negative
+  number. Deferred because part 1 doesn't say, and its examples are all larger.
