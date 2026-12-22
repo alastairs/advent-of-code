@@ -1,5 +1,5 @@
-def masses_in(puzzle_input: str) -> list[int]:  # ruff: ignore[unused-function-parameter]  # pyright: ignore[reportUnusedParameter]
-    return []
+def masses_in(puzzle_input: str) -> list[int]:
+    return [int(puzzle_input)] if puzzle_input else []
 
 
 def fuel_to_launch(mass: int) -> int:
