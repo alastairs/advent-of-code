@@ -14,3 +14,9 @@ def test_no_modules_require_no_fuel() -> None:
 
 def test_one_module_requires_only_its_own_fuel() -> None:
     assert total_fuel_for(masses=[1969]) == fuel_for(1969)
+
+
+def test_many_modules_require_the_sum_of_their_fuel() -> None:
+    assert total_fuel_for(masses=[12, 1969, 100756]) == (
+        fuel_for(12) + fuel_for(1969) + fuel_for(100756)
+    )

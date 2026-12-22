@@ -3,4 +3,4 @@ def fuel_for(mass: int) -> int:
 
 
 def total_fuel_for(masses: list[int]) -> int:
-    return fuel_for(masses[0]) if masses else 0
+    return sum(fuel_for(mass) for mass in masses)
