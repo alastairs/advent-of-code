@@ -1,13 +1,10 @@
 from functools import partial
-from io import StringIO
-from runpy import run_path
 from timeit import repeat
 from typing import Final
 lazy from collections.abc import Callable
 
 import pytest
 
-from year_2019 import day_01
 from year_2019.day_01 import (
     fuel_for,
     fuel_to_launch,
@@ -93,23 +90,6 @@ def test_launching_many_modules_requires_the_sum_of_the_fuel_to_launch_each() ->
     assert total_fuel_to_launch(EXAMPLE_MASSES) == (
         fuel_to_launch(first) + fuel_to_launch(second) + fuel_to_launch(third)
     )
-
-
-@pytest.fixture
-def answers(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> list[str]:
-    monkeypatch.setattr("sys.stdin", StringIO(EXAMPLE_INPUT))
-    _ = run_path(day_01.__file__, run_name="__main__")
-    return capsys.readouterr().out.splitlines()
-
-
-def test_running_day_1_prints_the_total_fuel_for_its_input(answers: list[str]) -> None:
-    assert answers[0] == "34239"
-
-
-def test_running_day_1_then_prints_the_total_including_fuel_for_the_fuel(
-    answers: list[str],
-) -> None:
-    assert answers[1:] == ["51314"]
 
 
 def slowdown_from_tenfold_input[Items: (str, list[int])](

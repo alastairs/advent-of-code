@@ -14,6 +14,8 @@ The second command makes Git run every check before each commit.
 | Task | Command |
 | --- | --- |
 | Run the tests | `uv run pytest` |
+| Run only the unit tests | `uv run pytest tests/unit` |
+| Run only the acceptance tests | `uv run pytest tests/acceptance` |
 | Solve a puzzle | `uv run python src/year_2019/day_01.py < inputs/2019/day_01.txt` |
 | Run every check | `uv run prek run --all-files` |
 | Fix formatting and simple lint problems | `uv run ruff format && uv run ruff check --fix` |
