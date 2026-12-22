@@ -10,3 +10,7 @@ def test_fuel_is_a_third_of_the_mass_rounded_down_less_2(mass: int, expected_fue
 
 def test_no_modules_require_no_fuel() -> None:
     assert total_fuel_for(masses=[]) == 0
+
+
+def test_one_module_requires_only_its_own_fuel() -> None:
+    assert total_fuel_for(masses=[1969]) == 654
