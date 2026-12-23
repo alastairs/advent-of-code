@@ -1,5 +1,9 @@
 from operator import add, mul
-from typing import Final
+from typing import Final, NewType
+
+type Program = list[int]
+Memory = NewType("Memory", list[int])
+Outputs = NewType("Outputs", list[int])
 
 ADD: Final = 1
 MULT: Final = 2
@@ -9,14 +13,14 @@ HALT: Final = 99
 OPERATIONS: Final = {ADD: add, MULT: mul}
 
 
-def outputs_of(program: list[int], program_input: int | None = None) -> list[int]:
+def outputs_of(program: Program, program_input: int | None = None) -> Outputs:
     _, outputs = _run(program, program_input)
     return outputs
 
 
-def _run(program: list[int], program_input: int | None) -> tuple[list[int], list[int]]:
-    memory = program.copy()
-    outputs: list[int] = []
+def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
+    memory = Memory(program.copy())
+    outputs = Outputs([])
     program_counter = 0
     while memory[program_counter] != HALT:
         opcode = memory[program_counter]
