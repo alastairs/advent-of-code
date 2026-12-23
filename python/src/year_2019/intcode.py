@@ -34,7 +34,7 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
         parameters = memory[program_counter + 1 : program_counter + 4]
         if opcode in OPERATIONS:
             first, second, destination = parameters
-            first_mode = memory[program_counter] // 100
+            first_mode = memory[program_counter] // 100 % 10
             first_value = _value_of(first, first_mode, memory)
             second_mode = memory[program_counter] // 1000
             second_value = _value_of(second, second_mode, memory)

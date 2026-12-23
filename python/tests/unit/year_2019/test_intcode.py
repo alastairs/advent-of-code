@@ -99,3 +99,7 @@ def test_the_first_value_to_add_can_be_in_immediate_mode() -> None:
 
 def test_the_second_value_to_multiply_can_be_in_immediate_mode() -> None:
     assert outputs_of([1002, 7, 5, 8, OUT, 8, HALT, 30, 0]) == [30 * 5]
+
+
+def test_both_values_to_add_can_be_in_immediate_mode() -> None:
+    assert outputs_of([1101, 5, 7, 8, OUT, 8, HALT, 30, 0]) == [5 + 7]
