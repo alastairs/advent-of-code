@@ -31,3 +31,7 @@ def test_a_range_can_have_no_passwords_in_it() -> None:
 
 def test_a_password_whose_repeated_digits_are_all_doubles_meets_all_criteria() -> None:
     assert meets_all_criteria(112233)
+
+
+def test_a_double_in_a_larger_group_does_not_meet_all_criteria() -> None:
+    assert not meets_all_criteria(123444)

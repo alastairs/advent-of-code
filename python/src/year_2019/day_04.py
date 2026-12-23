@@ -1,4 +1,5 @@
 import sys
+from collections import Counter
 from itertools import pairwise
 from typing import Final
 
@@ -14,10 +15,8 @@ def meets_criteria(password: int) -> bool:
     return len(digits) == PASSWORD_LENGTH and _never_decrease(digits) and _have_a_double(digits)
 
 
-def meets_all_criteria(
-    password: int,  # ruff: ignore[unused-function-parameter]
-) -> bool:
-    return True
+def meets_all_criteria(password: int) -> bool:
+    return max(Counter(str(password)).values()) <= 2  # ruff: ignore[magic-value-comparison]
 
 
 def _never_decrease(digits: str) -> bool:

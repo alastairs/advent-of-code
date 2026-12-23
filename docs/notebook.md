@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 4 part 2
 
-- A double does not count if it is part of a larger group of matching digits.
 - A password with no double still does not meet the criteria.
 - A larger group is allowed if there is a double elsewhere.
 - The other criteria from part 1 still apply.
