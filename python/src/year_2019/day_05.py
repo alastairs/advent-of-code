@@ -1,6 +1,6 @@
 from typing import Final
 
-from year_2019.day_02 import ADD, HALT
+from year_2019.day_02 import ADD, HALT, MULT
 
 IN: Final = 3
 
@@ -15,6 +15,8 @@ def outputs_of(program: list[int], program_input: int) -> list[int]:
         if opcode == ADD:
             first, second, destination = memory[program_counter + 1 : program_counter + 4]
             memory[destination] = memory[first] + memory[second]
+            program_counter += 4
+        elif opcode == MULT:
             program_counter += 4
         elif opcode == IN:
             memory[address] = program_input

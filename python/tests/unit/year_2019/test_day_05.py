@@ -2,7 +2,7 @@ from typing import Final
 
 import pytest
 
-from year_2019.day_02 import ADD, HALT
+from year_2019.day_02 import ADD, HALT, MULT
 from year_2019.day_05 import IN, outputs_of
 
 OUT: Final = 4
@@ -21,8 +21,9 @@ def test_many_instructions_run_in_turn() -> None:
     assert outputs_of([OUT, 7, OUT, 8, OUT, 9, HALT, 50, 60, 70], program_input=1) == [50, 60, 70]
 
 
-def test_the_program_moves_on_by_the_number_of_values_in_each_instruction() -> None:
-    assert outputs_of([ADD, 0, 0, 0, OUT, 7, HALT, 50], program_input=1) == [50]
+@pytest.mark.parametrize("opcode", [pytest.param(ADD, id="ADD"), pytest.param(MULT, id="MULT")])
+def test_the_program_moves_on_by_the_number_of_values_in_each_instruction(opcode: int) -> None:
+    assert outputs_of([opcode, 0, 0, 0, OUT, 7, HALT, 50], program_input=1) == [50]
 
 
 def test_opcode_1_adds_the_values_at_two_addresses() -> None:
