@@ -7,8 +7,8 @@ wherever they belong.
 
 ### 2019 day 4 part 1
 
-- The passwords in a range are counted, including both ends.
 - A range can have no passwords in it.
+- The number of passwords depends on the range.
 - Running day 4 prints how many passwords in the puzzle input's range meet the criteria.
 
 ## Deferred work

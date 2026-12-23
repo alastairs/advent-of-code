@@ -1,4 +1,4 @@
-from year_2019.day_04 import meets_criteria
+from year_2019.day_04 import meets_criteria, number_of_passwords_between
 
 
 def test_a_password_with_a_double_that_never_decreases_meets_the_criteria() -> None:
@@ -19,3 +19,7 @@ def test_a_password_with_no_double_does_not_meet_the_criteria() -> None:
 
 def test_a_double_can_be_anywhere_in_the_password() -> None:
     assert meets_criteria(122345)
+
+
+def test_the_passwords_in_a_range_include_both_ends() -> None:
+    assert number_of_passwords_between(111111, 111123) == 11
