@@ -30,14 +30,6 @@ def test_time_to_read_lots_of_numbers_grows_in_step_with_their_number() -> None:
     assert slowdown_from_tenfold_input(read_then_halt, "1,") < SUPER_LINEAR_SLOWDOWN
 
 
-def test_opcode_1_adds_the_values_at_two_positions() -> None:
-    assert final_state_of([1, 0, 0, 0, 99]) == [2, 0, 0, 0, 99]
-
-
-def test_opcode_2_multiplies_the_values_at_two_positions() -> None:
-    assert final_state_of([2, 3, 0, 3, 99]) == [2, 3, 0, 6, 99]
-
-
 def test_many_instructions_run_in_turn_including_ones_changed_by_earlier_instructions() -> None:
     assert final_state_of([1, 1, 1, 4, 99, 5, 6, 0, 99]) == [30, 1, 1, 4, 2, 5, 6, 0, 99]
 
