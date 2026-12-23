@@ -1,6 +1,6 @@
 import pytest
 
-from year_2019.day_03 import distance_to_closest_intersection, points_along
+from year_2019.day_03 import distance_to_closest_intersection, path_of, points_along
 
 
 def test_wires_that_cross_once_give_the_distance_to_that_intersection() -> None:
@@ -44,6 +44,14 @@ def test_a_wire_can_go_down() -> None:
     |
     """
     assert points_along(move="D3") == [(0, -1), (0, -2), (0, -3)]
+
+
+def test_a_wire_can_turn_a_corner() -> None:
+    """
+     |
+    o+
+    """
+    assert path_of(wire="R1,U1") == [(1, 0), (1, 1)]
 
 
 def test_an_unsupported_direction_is_reported() -> None:

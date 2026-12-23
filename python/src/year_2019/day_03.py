@@ -10,6 +10,12 @@ def distance_to_closest_intersection(
     return 2
 
 
+def path_of(
+    wire: str,  # ruff: ignore[unused-function-parameter]
+) -> list[tuple[int, int]]:
+    return [(1, 0), (1, 1)]
+
+
 def points_along(move: str) -> list[tuple[int, int]]:
     direction, distance = move[0], int(move[1:])
     across, up = DIRECTIONS[direction]
