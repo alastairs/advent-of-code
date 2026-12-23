@@ -16,7 +16,7 @@ def meets_criteria(password: int) -> bool:
 
 
 def meets_all_criteria(password: int) -> bool:
-    return max(Counter(str(password)).values()) <= 2  # ruff: ignore[magic-value-comparison]
+    return max(Counter(str(password)).values()) == 2  # ruff: ignore[magic-value-comparison]
 
 
 def _never_decrease(digits: str) -> bool:

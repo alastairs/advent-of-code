@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 4 part 2
 
-- A password with no double still does not meet the criteria.
 - A larger group is allowed if there is a double elsewhere.
 - The other criteria from part 1 still apply.
 - The passwords in a range can be counted by all of the criteria.

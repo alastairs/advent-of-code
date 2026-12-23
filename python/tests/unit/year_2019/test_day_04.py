@@ -35,3 +35,7 @@ def test_a_password_whose_repeated_digits_are_all_doubles_meets_all_criteria() -
 
 def test_a_double_in_a_larger_group_does_not_meet_all_criteria() -> None:
     assert not meets_all_criteria(123444)
+
+
+def test_a_password_with_no_double_does_not_meet_all_criteria() -> None:
+    assert not meets_all_criteria(123789)
