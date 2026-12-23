@@ -29,8 +29,29 @@ def test_wires_that_cross_once_give_the_distance_to_that_intersection(
     assert distance_to_closest_intersection(first_wire, second_wire) == distance
 
 
-def test_wires_that_cross_twice_give_the_distance_to_the_closest_intersection() -> None:
+@pytest.mark.parametrize(
+    ("first_wire", "second_wire", "distance"),
+    [
+        pytest.param("R8,U5,L5,D3", "U7,R6,D4,L4", 3 + 3, id="first example"),
+        pytest.param(
+            "R75,D30,R83,U83,L12,D49,R71,U7,L72",
+            "U62,R66,U55,R34,D71,R55,D58,R83",
+            159,
+            id="second example",
+        ),
+        pytest.param(
+            "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51",
+            "U98,R91,D20,R16,D67,R40,U7,R15,U6,R7",
+            135,
+            id="third example",
+        ),
+    ],
+)
+def test_wires_that_cross_more_than_once_give_the_distance_to_the_closest_intersection(
+    first_wire: str, second_wire: str, distance: int
+) -> None:
     """
+    first example
     ...........
     .+-----+...
     .|.....|...
@@ -42,7 +63,7 @@ def test_wires_that_cross_twice_give_the_distance_to_the_closest_intersection() 
     .o-------+.
     ...........
     """
-    assert distance_to_closest_intersection("R8,U5,L5,D3", "U7,R6,D4,L4") == 3 + 3
+    assert distance_to_closest_intersection(first_wire, second_wire) == distance
 
 
 def test_the_central_port_is_not_an_intersection_when_both_wires_return_to_it() -> None:
@@ -173,8 +194,29 @@ def test_the_steps_to_an_intersection_are_both_wires_steps_added_together(
     assert fewest_steps_to_an_intersection(first_wire, second_wire) == steps
 
 
-def test_the_fewest_steps_can_be_to_an_intersection_that_is_not_the_closest() -> None:
+@pytest.mark.parametrize(
+    ("first_wire", "second_wire", "steps"),
+    [
+        pytest.param("R8,U5,L5,D3", "U7,R6,D4,L4", 15 + 15, id="first example"),
+        pytest.param(
+            "R75,D30,R83,U83,L12,D49,R71,U7,L72",
+            "U62,R66,U55,R34,D71,R55,D58,R83",
+            610,
+            id="second example",
+        ),
+        pytest.param(
+            "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51",
+            "U98,R91,D20,R16,D67,R40,U7,R15,U6,R7",
+            410,
+            id="third example",
+        ),
+    ],
+)
+def test_the_fewest_steps_can_be_to_an_intersection_that_is_not_the_closest(
+    first_wire: str, second_wire: str, steps: int
+) -> None:
     """
+    first example
     ...........
     .+-----+...
     .|.....|...
@@ -186,4 +228,4 @@ def test_the_fewest_steps_can_be_to_an_intersection_that_is_not_the_closest() ->
     .o-------+.
     ...........
     """
-    assert fewest_steps_to_an_intersection("R8,U5,L5,D3", "U7,R6,D4,L4") == 15 + 15
+    assert fewest_steps_to_an_intersection(first_wire, second_wire) == steps
