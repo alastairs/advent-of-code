@@ -2,10 +2,9 @@ from typing import Final
 
 import pytest
 
-from year_2019.day_02 import HALT
+from year_2019.day_02 import ADD, HALT
 from year_2019.day_05 import IN, outputs_of
 
-ADD: Final = 1
 OUT: Final = 4
 
 

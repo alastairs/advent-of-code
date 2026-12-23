@@ -3,8 +3,10 @@ from itertools import product
 from operator import add, mul
 from typing import Final
 
-OPERATIONS: Final = {1: add, 2: mul}
+ADD: Final = 1
+MULT: Final = 2
 HALT: Final = 99
+OPERATIONS: Final = {ADD: add, MULT: mul}
 INSTRUCTION_SIZE: Final = 4
 POSSIBLE_INPUTS: Final = range(100)
 
