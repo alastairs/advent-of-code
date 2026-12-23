@@ -12,13 +12,6 @@ def test_wires_that_cross_once_give_the_distance_to_that_intersection() -> None:
     assert distance_to_closest_intersection("U1,R2", "R1,U2") == 1 + 1
 
 
-def test_a_wire_going_right_1_reaches_the_next_point() -> None:
-    """
-    o-
-    """
-    assert points_on("R1") == [(1, 0)]
-
-
 def test_a_wire_going_right_3_passes_through_every_point_on_the_way() -> None:
     """
     o---
