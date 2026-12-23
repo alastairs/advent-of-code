@@ -1,5 +1,6 @@
 from operator import add, mul
 from typing import Final, NewType
+lazy from collections.abc import Callable
 
 type Program = list[int]
 Memory = NewType("Memory", list[int])
@@ -10,7 +11,7 @@ MULT: Final = 2
 IN: Final = 3
 OUT: Final = 4
 HALT: Final = 99
-OPERATIONS: Final = {ADD: add, MULT: mul}
+OPERATIONS: Final[dict[int, Callable[[int, int], int]]] = {ADD: add, MULT: mul}
 
 IMMEDIATE: Final = 1
 
