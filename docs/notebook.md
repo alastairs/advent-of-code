@@ -7,9 +7,13 @@ wherever they belong.
 
 ### 2019 day 5 part 1
 
-- Opcode 1 still adds, as it did on day 2.
 - Opcode 2 still multiplies, as it did on day 2.
 - An unknown opcode is reported with its position.
+- Refactor: move day 5's computer and the opcode names into a module that both days can use, and make
+  the final memory available as well as the outputs. Day 5 already repeats day 2's loop, and
+  parameter modes would have to be added to both.
+- A program that asks for an input it wasn't given: decide what should happen. Day 2 has no input.
+- Day 2 runs on the shared computer, so opcodes 3 and 4 are no longer unknown there. Delete its loop.
 - Time to run lots of instructions grows in step with their number.
 - A parameter in immediate mode is the value itself, not an address.
 - Each parameter has its own mode, and a missing mode is position mode.
