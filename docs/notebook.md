@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 4 part 2
 
-- The passwords in a range can be counted by all of the criteria.
 - Running day 4 then prints how many passwords meet all of the criteria.
 
 ## Deferred work

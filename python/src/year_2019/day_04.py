@@ -2,13 +2,17 @@ import sys
 from collections import Counter
 from itertools import pairwise
 from typing import Final
+lazy from collections.abc import Callable
 
 PASSWORD_LENGTH: Final = 6
 DOUBLE: Final = 2
 
 
-def number_of_passwords_between(lowest: int, highest: int) -> int:
-    return sum(meets_criteria(password) for password in range(lowest, highest + 1))
+def number_of_passwords_between(
+    lowest: int, highest: int, criteria: Callable[[int], bool] | None = None
+) -> int:
+    criteria = criteria or meets_criteria
+    return sum(criteria(password) for password in range(lowest, highest + 1))
 
 
 def meets_criteria(password: int) -> bool:

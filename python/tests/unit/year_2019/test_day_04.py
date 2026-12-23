@@ -53,3 +53,7 @@ def test_a_larger_group_is_allowed_beside_a_double() -> None:
 )
 def test_the_earlier_criteria_still_apply(password: int) -> None:
     assert not meets_all_criteria(password)
+
+
+def test_the_passwords_in_a_range_can_be_counted_by_all_criteria() -> None:
+    assert number_of_passwords_between(111111, 111123, meets_all_criteria) == 1
