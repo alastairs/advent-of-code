@@ -14,14 +14,18 @@ def distance_to_closest_intersection(first_wire: str, second_wire: str) -> int:
 
 def path_of(wire: str) -> list[Point]:
     path: list[Point] = []
-    end_across, end_up = CENTRAL_PORT
+    end = CENTRAL_PORT
     for move in wire.split(","):
-        path += [(end_across + across, end_up + up) for across, up in _points_along(move)]
-        end_across, end_up = path[-1]
+        path += _points_along(move, start=end)
+        end = path[-1]
     return path
 
 
-def _points_along(move: str) -> list[Point]:
+def _points_along(move: str, start: Point) -> list[Point]:
     direction, distance = move[0], int(move[1:])
     across, up = VECTORS[direction]
-    return [(across * travelled, up * travelled) for travelled in range(1, distance + 1)]
+    start_across, start_up = start
+    return [
+        (start_across + across * travelled, start_up + up * travelled)
+        for travelled in range(1, distance + 1)
+    ]
