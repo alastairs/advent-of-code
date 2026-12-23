@@ -10,6 +10,11 @@ OPERATIONS: Final = {ADD: add, MULT: mul}
 
 
 def outputs_of(program: list[int], program_input: int | None = None) -> list[int]:
+    _, outputs = _run(program, program_input)
+    return outputs
+
+
+def _run(program: list[int], program_input: int | None) -> tuple[list[int], list[int]]:
     memory = program.copy()
     outputs: list[int] = []
     program_counter = 0
@@ -33,4 +38,4 @@ def outputs_of(program: list[int], program_input: int | None = None) -> list[int
         else:
             message = f"Unknown opcode {opcode} at position {program_counter}"
             raise ValueError(message)
-    return outputs
+    return memory, outputs
