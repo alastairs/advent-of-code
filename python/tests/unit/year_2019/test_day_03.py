@@ -6,35 +6,20 @@ from year_2019.day_03 import distance_to_closest_intersection, path_of
 @pytest.mark.parametrize(
     ("first_wire", "second_wire", "distance"),
     [
-        ("U1,R2", "R1,U2", 1 + 1),
-        ("U1,R3", "R2,U2", 2 + 1),
+        pytest.param("U1,R2", "R1,U2", 1 + 1, id="NE"),
+        pytest.param("D1,R3", "R2,D2", 2 + 1, id="SE"),
+        pytest.param("D1,L3", "L2,D2", 2 + 1, id="SW"),
+        pytest.param("U1,L3", "L2,U2", 2 + 1, id="NW"),
     ],
 )
 def test_wires_that_cross_once_give_the_distance_to_that_intersection(
     first_wire: str, second_wire: str, distance: int
 ) -> None:
     """
-    .|.    ..|.
-    +X-    +-X-
-    o+.    o-+.
-    """
-    assert distance_to_closest_intersection(first_wire, second_wire) == distance
-
-
-@pytest.mark.parametrize(
-    ("first_wire", "second_wire", "distance"),
-    [
-        ("U1,L3", "L2,U2", 2 + 1),
-        ("D1,R3", "R2,D2", 2 + 1),
-    ],
-)
-def test_an_intersection_left_of_or_below_the_central_port_has_a_positive_distance(
-    first_wire: str, second_wire: str, distance: int
-) -> None:
-    """
-    .|..    o-+.
-    -X-+    +-X-
-    .+-o    ..|.
+    NE     SE      SW      NW
+    .|.    o-+.    .+-o    .|..
+    +X-    +-X-    -X-+    -X-+
+    o+.    ..|.    .|..    .+-o
     """
     assert distance_to_closest_intersection(first_wire, second_wire) == distance
 
