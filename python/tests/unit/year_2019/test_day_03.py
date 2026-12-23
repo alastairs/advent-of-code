@@ -21,6 +21,15 @@ def test_wires_that_cross_once_give_the_distance_to_that_intersection(
     assert distance_to_closest_intersection(first_wire, second_wire) == distance
 
 
+def test_an_intersection_left_of_the_central_port_has_a_positive_distance() -> None:
+    """
+    .|..
+    -X-+
+    .+-o
+    """
+    assert distance_to_closest_intersection("U1,L3", "L2,U2") == 2 + 1
+
+
 def test_a_wire_going_right_3_passes_through_every_point_on_the_way() -> None:
     """
     o---
