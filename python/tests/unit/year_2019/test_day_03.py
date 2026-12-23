@@ -16,7 +16,7 @@ def test_a_wire_going_right_3_passes_through_every_point_on_the_way() -> None:
     """
     o---
     """
-    assert points_along("R3") == [(1, 0), (2, 0), (3, 0)]
+    assert points_along(move="R3") == [(1, 0), (2, 0), (3, 0)]
 
 
 def test_a_wire_can_go_up() -> None:
@@ -26,14 +26,14 @@ def test_a_wire_can_go_up() -> None:
     |
     o
     """
-    assert points_along("U3") == [(0, 1), (0, 2), (0, 3)]
+    assert points_along(move="U3") == [(0, 1), (0, 2), (0, 3)]
 
 
 def test_a_wire_can_go_left() -> None:
     """
     ---o
     """
-    assert points_along("L3") == [(-1, 0), (-2, 0), (-3, 0)]
+    assert points_along(move="L3") == [(-1, 0), (-2, 0), (-3, 0)]
 
 
 def test_a_wire_can_go_down() -> None:
@@ -43,9 +43,9 @@ def test_a_wire_can_go_down() -> None:
     |
     |
     """
-    assert points_along("D3") == [(0, -1), (0, -2), (0, -3)]
+    assert points_along(move="D3") == [(0, -1), (0, -2), (0, -3)]
 
 
 def test_an_unsupported_direction_is_reported() -> None:
     with pytest.raises(KeyError, match="F"):
-        _ = points_along("F3")
+        _ = points_along(move="F3")
