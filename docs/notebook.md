@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 5 part 1
 
-- Opcode 2 still multiplies, as it did on day 2.
 - An unknown opcode is reported with its position.
 - Refactor: move day 5's computer and the opcode names into a module that both days can use, and make
   the final memory available as well as the outputs. Day 5 already repeats day 2's loop, and

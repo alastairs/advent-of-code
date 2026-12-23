@@ -17,6 +17,8 @@ def outputs_of(program: list[int], program_input: int) -> list[int]:
             memory[destination] = memory[first] + memory[second]
             program_counter += 4
         elif opcode == MULT:
+            first, second, destination = memory[program_counter + 1 : program_counter + 4]
+            memory[destination] = memory[first] * memory[second]
             program_counter += 4
         elif opcode == IN:
             memory[address] = program_input
