@@ -13,10 +13,12 @@ def distance_to_closest_intersection(
 
 
 def path_of(wire: str) -> list[Point]:
-    first, second = wire.split(",")
-    path = points_along(first)
-    end_across, end_up = path[-1]
-    return path + [(end_across + across, end_up + up) for across, up in points_along(second)]
+    path: list[Point] = []
+    end_across, end_up = 0, 0
+    for move in wire.split(","):
+        path += [(end_across + across, end_up + up) for across, up in points_along(move)]
+        end_across, end_up = path[-1]
+    return path
 
 
 def points_along(move: str) -> list[Point]:
