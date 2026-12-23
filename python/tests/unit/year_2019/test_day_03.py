@@ -24,6 +24,22 @@ def test_wires_that_cross_once_give_the_distance_to_that_intersection(
     assert distance_to_closest_intersection(first_wire, second_wire) == distance
 
 
+def test_wires_that_cross_twice_give_the_distance_to_the_closest_intersection() -> None:
+    """
+    ...........
+    .+-----+...
+    .|.....|...
+    .|..+--X-+.
+    .|..|..|.|.
+    .|.-X--+.|.
+    .|..|....|.
+    .|.......|.
+    .o-------+.
+    ...........
+    """
+    assert distance_to_closest_intersection("R8,U5,L5,D3", "U7,R6,D4,L4") == 3 + 3
+
+
 def test_a_wire_going_right_3_passes_through_every_point_on_the_way() -> None:
     """
     o---
