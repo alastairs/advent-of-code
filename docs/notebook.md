@@ -7,10 +7,11 @@ wherever they belong.
 
 ### 2019 day 5 part 1
 
-- A program that only halts outputs nothing.
 - Opcode 3 saves its input to the address given by its parameter.
 - Opcodes 1 and 2 still add and multiply, as they did on day 2.
+- An unknown opcode is reported with its position.
 - After each instruction, the program moves on by the number of values in that instruction.
+- Time to run lots of instructions grows in step with their number.
 - A parameter in immediate mode is the value itself, not an address.
 - Each parameter has its own mode, and a missing mode is position mode.
 - Integers can be negative.
