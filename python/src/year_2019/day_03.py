@@ -9,7 +9,7 @@ VECTORS: Final[dict[str, Vector]] = {"R": (1, 0), "U": (0, 1), "L": (-1, 0), "D"
 
 def distance_to_closest_intersection(first_wire: str, second_wire: str) -> int:
     [(across, up)] = set(path_of(first_wire)) & set(path_of(second_wire))
-    return abs(across) + up
+    return abs(across) + abs(up)
 
 
 def path_of(wire: str) -> list[Point]:
