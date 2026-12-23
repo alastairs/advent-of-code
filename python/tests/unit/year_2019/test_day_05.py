@@ -21,5 +21,8 @@ def test_many_instructions_run_in_turn() -> None:
     assert outputs_of([OUT, 7, OUT, 8, OUT, 9, HALT, 50, 60, 70], program_input=1) == [50, 60, 70]
 
 
-def test_opcode_3_saves_the_input_to_an_address() -> None:
-    assert outputs_of([IN, 0, OUT, 0, HALT], program_input=1) == [1]
+@pytest.mark.parametrize(
+    ("program", "program_input"), [([IN, 0, OUT, 0, HALT], 1), ([IN, 5, OUT, 5, HALT, 0], 50)]
+)
+def test_opcode_3_saves_the_input_to_an_address(program: list[int], program_input: int) -> None:
+    assert outputs_of(program, program_input) == [program_input]

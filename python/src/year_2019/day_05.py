@@ -5,13 +5,13 @@ from year_2019.day_02 import HALT
 IN: Final = 3
 
 
-def outputs_of(program: list[int], program_input: int) -> list[int]:  # ruff: ignore[unused-function-parameter]
+def outputs_of(program: list[int], program_input: int) -> list[int]:
     outputs: list[int] = []
     program_counter = 0
     while program[program_counter] != HALT:
         address = program[program_counter + 1]
         if program[program_counter] == IN:
-            program[address] = 1
+            program[address] = program_input
         else:
             outputs.append(program[address])
         program_counter += 2
