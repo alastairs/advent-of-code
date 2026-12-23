@@ -1,4 +1,4 @@
-from year_2019.day_04 import meets_criteria, number_of_passwords_between
+from year_2019.day_04 import meets_all_criteria, meets_criteria, number_of_passwords_between
 
 
 def test_a_password_with_a_double_that_never_decreases_meets_the_criteria() -> None:
@@ -27,3 +27,7 @@ def test_the_passwords_in_a_range_include_both_ends() -> None:
 
 def test_a_range_can_have_no_passwords_in_it() -> None:
     assert number_of_passwords_between(123789, 123790) == 0
+
+
+def test_a_password_whose_repeated_digits_are_all_doubles_meets_all_criteria() -> None:
+    assert meets_all_criteria(112233)

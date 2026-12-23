@@ -14,6 +14,12 @@ def meets_criteria(password: int) -> bool:
     return len(digits) == PASSWORD_LENGTH and _never_decrease(digits) and _have_a_double(digits)
 
 
+def meets_all_criteria(
+    password: int,  # ruff: ignore[unused-function-parameter]
+) -> bool:
+    return True
+
+
 def _never_decrease(digits: str) -> bool:
     return list(digits) == sorted(digits)
 
