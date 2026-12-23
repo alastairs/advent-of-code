@@ -7,8 +7,9 @@ wherever they belong.
 
 ### 2019 day 5 part 1
 
-- Opcode 4 outputs whatever value is at its address, not always the same one.
+- A program that only halts outputs nothing.
 - Opcode 3 saves its input to the address given by its parameter.
+- Opcodes 1 and 2 still add and multiply, as they did on day 2.
 - After each instruction, the program moves on by the number of values in that instruction.
 - A parameter in immediate mode is the value itself, not an address.
 - Each parameter has its own mode, and a missing mode is position mode.

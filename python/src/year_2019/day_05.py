@@ -1,2 +1,3 @@
-def outputs_of(program: list[int]) -> list[int]:  # ruff: ignore[unused-function-parameter]
-    return [50]
+def outputs_of(program: list[int]) -> list[int]:
+    address = program[1]
+    return [program[address]]
