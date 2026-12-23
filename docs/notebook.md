@@ -8,7 +8,6 @@ Behaviours we know we'll need to test. This is a pool, not a queue.
 
 - Running day 3 prints the distance to the closest intersection. Its acceptance test is waiting for
   the behaviours below.
-- The central port doesn't count as an intersection.
 - A wire crossing itself doesn't count as an intersection.
 - The two wires are read from the puzzle input, one on each line.
 

@@ -8,7 +8,7 @@ VECTORS: Final[dict[str, Vector]] = {"R": (1, 0), "U": (0, 1), "L": (-1, 0), "D"
 
 
 def distance_to_closest_intersection(first_wire: str, second_wire: str) -> int:
-    intersections = set(path_of(first_wire)) & set(path_of(second_wire))
+    intersections = (set(path_of(first_wire)) & set(path_of(second_wire))) - {CENTRAL_PORT}
     return min(_manhattan_distance_to(intersection) for intersection in intersections)
 
 

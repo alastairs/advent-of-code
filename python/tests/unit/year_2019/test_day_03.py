@@ -40,6 +40,16 @@ def test_wires_that_cross_twice_give_the_distance_to_the_closest_intersection() 
     assert distance_to_closest_intersection("R8,U5,L5,D3", "U7,R6,D4,L4") == 3 + 3
 
 
+def test_the_central_port_is_not_an_intersection_when_both_wires_return_to_it() -> None:
+    """
+    .+-+.
+    +X-X+
+    +o-+|
+    .+--+
+    """
+    assert distance_to_closest_intersection("R2,U2,L2,D2", "D1,R3,U2,L4,D1,R1") == 0 + 1
+
+
 def test_a_wire_going_right_3_passes_through_every_point_on_the_way() -> None:
     """
     o---
