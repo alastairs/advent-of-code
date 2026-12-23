@@ -6,15 +6,15 @@ IN: Final = 3
 
 
 def outputs_of(program: list[int], program_input: int) -> list[int]:
-    program = program.copy()
+    memory = program.copy()
     outputs: list[int] = []
     program_counter = 0
-    while program[program_counter] != HALT:
-        opcode = program[program_counter]
-        address = program[program_counter + 1]
+    while memory[program_counter] != HALT:
+        opcode = memory[program_counter]
+        address = memory[program_counter + 1]
         if opcode == IN:
-            program[address] = program_input
+            memory[address] = program_input
         else:
-            outputs.append(program[address])
+            outputs.append(memory[address])
         program_counter += 2
     return outputs
