@@ -11,3 +11,7 @@ def test_a_password_with_a_decreasing_pair_of_digits_does_not_meet_the_criteria(
 
 def test_a_password_without_six_digits_does_not_meet_the_criteria() -> None:
     assert not meets_criteria(11111)
+
+
+def test_a_password_with_no_double_does_not_meet_the_criteria() -> None:
+    assert not meets_criteria(123789)
