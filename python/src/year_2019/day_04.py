@@ -4,6 +4,7 @@ from itertools import pairwise
 from typing import Final
 
 PASSWORD_LENGTH: Final = 6
+DOUBLE: Final = 2
 
 
 def number_of_passwords_between(lowest: int, highest: int) -> int:
@@ -16,7 +17,7 @@ def meets_criteria(password: int) -> bool:
 
 
 def meets_all_criteria(password: int) -> bool:
-    return meets_criteria(password) and 2 in Counter(str(password)).values()  # ruff: ignore[magic-value-comparison]
+    return meets_criteria(password) and _have_a_double_on_its_own(str(password))
 
 
 def _never_decrease(digits: str) -> bool:
@@ -25,6 +26,10 @@ def _never_decrease(digits: str) -> bool:
 
 def _have_a_double(digits: str) -> bool:
     return any(left == right for left, right in pairwise(digits))
+
+
+def _have_a_double_on_its_own(digits: str) -> bool:
+    return DOUBLE in Counter(digits).values()
 
 
 if __name__ == "__main__":
