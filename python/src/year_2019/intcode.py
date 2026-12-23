@@ -31,10 +31,11 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
     outputs = Outputs([])
     program_counter = 0
     while memory[program_counter] != HALT:
-        opcode = memory[program_counter] % 100
+        instruction = memory[program_counter]
+        opcode = instruction % 100
         parameters = memory[program_counter + 1 : program_counter + 4]
         if opcode in OPERATIONS:
-            result = _result_of(memory[program_counter], parameters, memory)
+            result = _result_of(instruction, parameters, memory)
             destination = parameters[2]
             memory[destination] = result
             program_counter += 4
@@ -44,7 +45,7 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             memory[address] = value
             program_counter += 2
         elif opcode == OUT:
-            mode = memory[program_counter] // 100
+            mode = instruction // 100
             outputs.append(_value_of(parameters[0], mode, memory))
             program_counter += 2
         else:
