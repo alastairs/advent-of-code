@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 4 part 1
 
-- 111111 meets the criteria.
 - A password's digits never decrease from left to right.
 - A password has six digits.
 - A password has two adjacent digits that are the same.
