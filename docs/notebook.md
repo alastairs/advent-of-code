@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 4 part 1
 
-- The two matching digits can be anywhere in the password.
 - The passwords in a range are counted, including both ends.
 - A range can have no passwords in it.
 - Running day 4 prints how many passwords in the puzzle input's range meet the criteria.
