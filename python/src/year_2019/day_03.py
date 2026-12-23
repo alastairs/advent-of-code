@@ -44,8 +44,10 @@ def _points_along(move: str, start: Point) -> list[Point]:
 
 
 def fewest_steps_to_an_intersection(first_wire: str, second_wire: str) -> int:
-    [intersection] = _intersections_of(first_wire, second_wire)
-    return steps_to(intersection, first_wire) + steps_to(intersection, second_wire)
+    return min(
+        steps_to(intersection, first_wire) + steps_to(intersection, second_wire)
+        for intersection in _intersections_of(first_wire, second_wire)
+    )
 
 
 def steps_to(point: Point, wire: str) -> int:

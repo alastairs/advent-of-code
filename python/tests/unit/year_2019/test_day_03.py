@@ -171,3 +171,19 @@ def test_the_steps_to_an_intersection_are_both_wires_steps_added_together(
     ...       ..|.
     """
     assert fewest_steps_to_an_intersection(first_wire, second_wire) == steps
+
+
+def test_the_fewest_steps_can_be_to_an_intersection_that_is_not_the_closest() -> None:
+    """
+    ...........
+    .+-----+...
+    .|.....|...
+    .|..+--X-+.
+    .|..|..|.|.
+    .|.-X--+.|.
+    .|..|....|.
+    .|.......|.
+    .o-------+.
+    ...........
+    """
+    assert fewest_steps_to_an_intersection("R8,U5,L5,D3", "U7,R6,D4,L4") == 15 + 15
