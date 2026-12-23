@@ -29,19 +29,20 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
     program_counter = 0
     while memory[program_counter] != HALT:
         opcode = memory[program_counter]
+        parameters = memory[program_counter + 1 : program_counter + 4]
         if opcode in OPERATIONS:
-            first, second, destination = memory[program_counter + 1 : program_counter + 4]
+            first, second, destination = parameters
             memory[destination] = OPERATIONS[opcode](memory[first], memory[second])
             program_counter += 4
         elif opcode == IN:
             if program_input is None:
                 message = f"No input for opcode 3 at position {program_counter}"
                 raise ValueError(message)
-            address = memory[program_counter + 1]
+            address = parameters[0]
             memory[address] = program_input
             program_counter += 2
         elif opcode == OUT:
-            address = memory[program_counter + 1]
+            address = parameters[0]
             outputs.append(memory[address])
             program_counter += 2
         else:
