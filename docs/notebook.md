@@ -7,7 +7,7 @@ wherever they belong.
 
 ### 2019 day 5 part 1
 
-- Each parameter of an instruction has its own mode, and a missing mode is position mode.
+- The second value to add or multiply has its own mode, separate from the first.
 - Integers can be negative.
 - A diagnostic test that outputs anything but 0 is reported as failed.
 - The diagnostic code is the last output before the program halts.

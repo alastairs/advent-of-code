@@ -34,7 +34,9 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
         parameters = memory[program_counter + 1 : program_counter + 4]
         if opcode in OPERATIONS:
             first, second, destination = parameters
-            memory[destination] = OPERATIONS[opcode](memory[first], memory[second])
+            mode = memory[program_counter] // 100
+            first_value = first if mode == IMMEDIATE else memory[first]
+            memory[destination] = OPERATIONS[opcode](first_value, memory[second])
             program_counter += 4
         elif opcode == IN:
             if program_input is None:

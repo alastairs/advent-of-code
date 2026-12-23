@@ -91,3 +91,7 @@ def test_the_last_two_digits_of_an_instruction_are_its_opcode() -> None:
 
 def test_a_parameter_in_immediate_mode_is_the_value_itself() -> None:
     assert outputs_of([104, 3, HALT, 50]) == [3]
+
+
+def test_the_first_value_to_add_can_be_in_immediate_mode() -> None:
+    assert outputs_of([101, 5, 7, 8, OUT, 8, HALT, 30, 0]) == [5 + 30]
