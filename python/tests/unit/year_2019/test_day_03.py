@@ -1,3 +1,5 @@
+from typing import Final
+
 import pytest
 
 from year_2019.day_03 import (
@@ -5,6 +7,16 @@ from year_2019.day_03 import (
     fewest_steps_to_an_intersection,
     path_of,
     steps_to,
+)
+
+FIRST_EXAMPLE: Final = ("R8,U5,L5,D3", "U7,R6,D4,L4")
+SECOND_EXAMPLE: Final = (
+    "R75,D30,R83,U83,L12,D49,R71,U7,L72",
+    "U62,R66,U55,R34,D71,R55,D58,R83",
+)
+THIRD_EXAMPLE: Final = (
+    "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51",
+    "U98,R91,D20,R16,D67,R40,U7,R15,U6,R7",
 )
 
 
@@ -32,19 +44,9 @@ def test_wires_that_cross_once_give_the_distance_to_that_intersection(
 @pytest.mark.parametrize(
     ("first_wire", "second_wire", "distance"),
     [
-        pytest.param("R8,U5,L5,D3", "U7,R6,D4,L4", 3 + 3, id="first example"),
-        pytest.param(
-            "R75,D30,R83,U83,L12,D49,R71,U7,L72",
-            "U62,R66,U55,R34,D71,R55,D58,R83",
-            159,
-            id="second example",
-        ),
-        pytest.param(
-            "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51",
-            "U98,R91,D20,R16,D67,R40,U7,R15,U6,R7",
-            135,
-            id="third example",
-        ),
+        pytest.param(*FIRST_EXAMPLE, 3 + 3, id="first example"),
+        pytest.param(*SECOND_EXAMPLE, 159, id="second example"),
+        pytest.param(*THIRD_EXAMPLE, 135, id="third example"),
     ],
 )
 def test_wires_that_cross_more_than_once_give_the_distance_to_the_closest_intersection(
@@ -197,19 +199,9 @@ def test_the_steps_to_an_intersection_are_both_wires_steps_added_together(
 @pytest.mark.parametrize(
     ("first_wire", "second_wire", "steps"),
     [
-        pytest.param("R8,U5,L5,D3", "U7,R6,D4,L4", 15 + 15, id="first example"),
-        pytest.param(
-            "R75,D30,R83,U83,L12,D49,R71,U7,L72",
-            "U62,R66,U55,R34,D71,R55,D58,R83",
-            610,
-            id="second example",
-        ),
-        pytest.param(
-            "R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51",
-            "U98,R91,D20,R16,D67,R40,U7,R15,U6,R7",
-            410,
-            id="third example",
-        ),
+        pytest.param(*FIRST_EXAMPLE, 15 + 15, id="first example"),
+        pytest.param(*SECOND_EXAMPLE, 610, id="second example"),
+        pytest.param(*THIRD_EXAMPLE, 410, id="third example"),
     ],
 )
 def test_the_fewest_steps_can_be_to_an_intersection_that_is_not_the_closest(
