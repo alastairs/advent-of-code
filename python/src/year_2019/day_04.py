@@ -14,11 +14,11 @@ def number_of_passwords_between(lowest: int, highest: int, criteria: Callable[[i
 
 def meets_criteria(password: int) -> bool:
     digits = str(password)
-    return all((
+    return all([
         len(digits) == PASSWORD_LENGTH,
         _never_decrease(digits),
         _have_a_double(digits),
-    ))
+    ])
 
 
 def meets_all_criteria(password: int) -> bool:
