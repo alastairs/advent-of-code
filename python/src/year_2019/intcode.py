@@ -21,7 +21,7 @@ def outputs_of(program: list[int], program_input: int | None = None) -> list[int
             program_counter += 4
         elif opcode == IN:
             if program_input is None:
-                message = "No input for opcode 3"
+                message = f"No input for opcode 3 at position {program_counter}"
                 raise ValueError(message)
             address = memory[program_counter + 1]
             memory[address] = program_input

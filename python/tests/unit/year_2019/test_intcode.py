@@ -52,3 +52,8 @@ def test_an_unknown_opcode_is_reported_with_its_position() -> None:
 def test_a_missing_input_is_reported() -> None:
     with pytest.raises(ValueError, match="No input for opcode 3"):
         _ = outputs_of([IN, 2, HALT])
+
+
+def test_a_missing_input_is_reported_with_its_position() -> None:
+    with pytest.raises(ValueError, match="No input for opcode 3 at position 2"):
+        _ = outputs_of([OUT, 0, IN, 0, HALT])
