@@ -57,3 +57,4 @@ def steps_to(point: Point, wire: str) -> int:
 if __name__ == "__main__":
     first, second = sys.stdin.read().splitlines()
     print(distance_to_closest_intersection(first, second))  # ruff: ignore[print]
+    print(fewest_steps_to_an_intersection(first, second))  # ruff: ignore[print]
