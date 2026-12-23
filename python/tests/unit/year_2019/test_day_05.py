@@ -1,7 +1,6 @@
 import pytest
 
-from year_2019.day_05 import outputs_of
-from year_2019.intcode import ADD, HALT, IN, MULT, OUT
+from year_2019.intcode import ADD, HALT, IN, MULT, OUT, outputs_of
 
 
 def test_a_program_that_only_halts_outputs_nothing() -> None:
