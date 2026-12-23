@@ -10,7 +10,7 @@ def distance_to_closest_intersection(
     return 2
 
 
-def points_on(wire: str) -> list[tuple[int, int]]:
-    direction, distance = wire[0], int(wire[1:])
+def points_on(move: str) -> list[tuple[int, int]]:
+    direction, distance = move[0], int(move[1:])
     across, up = DIRECTIONS[direction]
     return [(across * travelled, up * travelled) for travelled in range(1, distance + 1)]
