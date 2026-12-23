@@ -7,9 +7,7 @@ wherever they belong.
 
 ### 2019 day 5 part 1
 
-- Day 2 runs on the shared computer, so opcodes 3 and 4 are no longer unknown there. It needs the final
-  memory, not the outputs. Delete its loop, and the tests that then check the same behaviour twice.
-  Do this before parameter modes, which would otherwise have to be added to both loops.
+- Remove the day 2 tests that check the shared computer's behaviour twice.
 - Time to run lots of instructions grows in step with their number.
 - A parameter in immediate mode is the value itself, not an address.
 - Each parameter has its own mode, and a missing mode is position mode.

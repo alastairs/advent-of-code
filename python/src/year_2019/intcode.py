@@ -18,6 +18,11 @@ def outputs_of(program: Program, program_input: int | None = None) -> Outputs:
     return outputs
 
 
+def final_state_of(program: Program) -> Memory:
+    memory, _ = _run(program, program_input=None)
+    return memory
+
+
 def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
     memory = Memory(program.copy())
     outputs = Outputs([])

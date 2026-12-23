@@ -3,7 +3,8 @@ from typing import Final
 import pytest
 
 from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
-from year_2019.day_02 import final_state_of, noun_and_verb_for, output_of, program_in
+from year_2019.day_02 import noun_and_verb_for, output_of, program_in
+from year_2019.intcode import final_state_of
 
 HUNDRED_TIMES_NOUN_PLUS_VERB: Final = [1, 0, 0, 3, 2, 1, 13, 0, 1, 0, 2, 0, 99, 100] + [0] * 86
 
@@ -45,8 +46,8 @@ def test_many_instructions_run_in_turn_including_ones_changed_by_earlier_instruc
     assert final_state_of([1, 1, 1, 4, 99, 5, 6, 0, 99]) == [30, 1, 1, 4, 2, 5, 6, 0, 99]
 
 
-def test_an_unknown_opcode_is_reported_with_its_position() -> None:
-    with pytest.raises(ValueError, match="Unknown opcode 3 at position 4"):
+def test_a_missing_input_is_reported_with_its_position() -> None:
+    with pytest.raises(ValueError, match="No input for opcode 3 at position 4"):
         _ = final_state_of([1, 0, 0, 0, 3, 0, 0, 0, 99])
 
 

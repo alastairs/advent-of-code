@@ -2,27 +2,13 @@ import sys
 from itertools import product
 from typing import Final
 
-from year_2019.intcode import HALT, OPERATIONS
+from year_2019.intcode import final_state_of
 
-INSTRUCTION_SIZE: Final = 4
 POSSIBLE_INPUTS: Final = range(100)
 
 
 def program_in(puzzle_input: str) -> list[int]:
     return [int(number) for number in puzzle_input.split(",")]
-
-
-def final_state_of(program: list[int]) -> list[int]:
-    memory = program.copy()
-    position = 0
-    while memory[position] != HALT:
-        opcode, first, second, destination = memory[position : position + INSTRUCTION_SIZE]
-        if opcode not in OPERATIONS:
-            message = f"Unknown opcode {opcode} at position {position}"
-            raise ValueError(message)
-        memory[destination] = OPERATIONS[opcode](memory[first], memory[second])
-        position += INSTRUCTION_SIZE
-    return memory
 
 
 def output_of(program: list[int], noun: int, verb: int) -> int:
