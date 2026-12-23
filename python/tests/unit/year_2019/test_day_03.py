@@ -1,6 +1,11 @@
 import pytest
 
-from year_2019.day_03 import distance_to_closest_intersection, path_of, steps_to
+from year_2019.day_03 import (
+    distance_to_closest_intersection,
+    fewest_steps_to_an_intersection,
+    path_of,
+    steps_to,
+)
 
 
 @pytest.mark.parametrize(
@@ -146,3 +151,13 @@ def test_the_steps_to_a_point_visited_twice_are_from_the_first_visit() -> None:
     ..|..
     """
     assert steps_to((2, 0), wire="R4,U2,L2,D3") == 2
+
+
+def test_the_steps_to_an_intersection_are_both_wires_steps_added_together() -> None:
+    """
+    +-+.
+    |.|.
+    o-X-
+    ..|.
+    """
+    assert fewest_steps_to_an_intersection("U2,R2,D3", "R3") == (2 + 2 + 2) + 2
