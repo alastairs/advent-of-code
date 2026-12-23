@@ -1,6 +1,11 @@
+from typing import Final
+
 import pytest
 
+from year_2019.day_02 import HALT
 from year_2019.day_05 import outputs_of
+
+OUT: Final = 4
 
 
 def test_a_program_that_only_halts_outputs_nothing() -> None:
@@ -10,3 +15,7 @@ def test_a_program_that_only_halts_outputs_nothing() -> None:
 @pytest.mark.parametrize(("program", "output"), [([4, 3, 99, 50], 50), ([4, 0, 99], 4)])
 def test_opcode_4_outputs_the_value_at_an_address(program: list[int], output: int) -> None:
     assert outputs_of(program) == [output]
+
+
+def test_many_instructions_run_in_turn() -> None:
+    assert outputs_of([OUT, 7, OUT, 8, OUT, 9, HALT, 50, 60, 70]) == [50, 60, 70]
