@@ -2,6 +2,7 @@ import pytest
 
 from year_2019.day_05 import diagnostic_code_of
 from year_2019.intcode import HALT, IN, OUT
+lazy from year_2019.intcode import Program
 
 
 def test_the_only_output_is_the_diagnostic_code() -> None:
@@ -21,6 +22,13 @@ def test_the_program_is_given_1_as_its_input() -> None:
     assert diagnostic_code_of([IN, 0, OUT, 0, HALT]) == 1
 
 
-def test_a_failed_diagnostic_test_is_reported() -> None:
+@pytest.mark.parametrize(
+    "program",
+    [
+        pytest.param([OUT, 5, OUT, 6, HALT, 8, 9], id="first test"),
+        pytest.param([OUT, 9, OUT, 10, OUT, 11, OUT, 12, HALT, 0, 50, 0, 60], id="between passes"),
+    ],
+)
+def test_a_failed_diagnostic_test_is_reported(program: Program) -> None:
     with pytest.raises(ValueError, match="Diagnostic test failed"):
-        _ = diagnostic_code_of([OUT, 5, OUT, 6, HALT, 8, 9])
+        _ = diagnostic_code_of(program)

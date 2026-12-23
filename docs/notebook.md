@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 5 part 1
 
-- A failed diagnostic test is reported when the tests around it passed.
 - A diagnostic test that outputs a negative number is reported as failed.
 - Running day 5 prints the diagnostic code for system 1. Its acceptance test is waiting.
 
