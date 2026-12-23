@@ -39,11 +39,9 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             memory[destination] = result
             program_counter += 4
         elif opcode == IN:
-            if program_input is None:
-                message = f"No input for opcode 3 at position {program_counter}"
-                raise ValueError(message)
+            value = _required(program_input, program_counter)
             address = parameters[0]
-            memory[address] = program_input
+            memory[address] = value
             program_counter += 2
         elif opcode == OUT:
             mode = memory[program_counter] // 100
@@ -53,6 +51,13 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             message = f"Unknown opcode {opcode} at position {program_counter}"
             raise ValueError(message)
     return memory, outputs
+
+
+def _required(program_input: int | None, position: int) -> int:
+    if program_input is None:
+        message = f"No input for opcode 3 at position {position}"
+        raise ValueError(message)
+    return program_input
 
 
 def _result_of(instruction: int, parameters: list[int], memory: Memory) -> int:
