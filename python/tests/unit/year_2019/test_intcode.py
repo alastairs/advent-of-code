@@ -83,3 +83,7 @@ def test_instructions_can_change_the_parameters_of_later_instructions(
     program: list[int], program_input: int, output: int
 ) -> None:
     assert outputs_of(program, program_input) == [output]
+
+
+def test_the_last_two_digits_of_an_instruction_are_its_opcode() -> None:
+    assert outputs_of([101, 0, 0, 0, OUT, 7, HALT, 50]) == [50]

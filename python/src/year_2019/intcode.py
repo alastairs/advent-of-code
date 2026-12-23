@@ -28,7 +28,7 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
     outputs = Outputs([])
     program_counter = 0
     while memory[program_counter] != HALT:
-        opcode = memory[program_counter]
+        opcode = memory[program_counter] % 100
         parameters = memory[program_counter + 1 : program_counter + 4]
         if opcode in OPERATIONS:
             first, second, destination = parameters
