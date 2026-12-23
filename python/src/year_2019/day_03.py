@@ -7,11 +7,9 @@ CENTRAL_PORT: Final[Point] = (0, 0)
 VECTORS: Final[dict[str, Vector]] = {"R": (1, 0), "U": (0, 1), "L": (-1, 0), "D": (0, -1)}
 
 
-def distance_to_closest_intersection(
-    first_wire: str,  # ruff: ignore[unused-function-parameter]
-    second_wire: str,  # ruff: ignore[unused-function-parameter]
-) -> int:
-    return 2
+def distance_to_closest_intersection(first_wire: str, second_wire: str) -> int:
+    [(across, up)] = set(path_of(first_wire)) & set(path_of(second_wire))
+    return across + up
 
 
 def path_of(wire: str) -> list[Point]:
