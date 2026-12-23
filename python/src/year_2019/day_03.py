@@ -1,6 +1,6 @@
 from typing import Final
 
-DIRECTIONS: Final = {"R": (1, 0), "U": (0, 1), "L": (-1, 0)}
+DIRECTIONS: Final = {"R": (1, 0), "U": (0, 1), "L": (-1, 0), "D": (0, -1)}
 
 
 def distance_to_closest_intersection(

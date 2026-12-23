@@ -43,6 +43,16 @@ def test_a_wire_can_go_left() -> None:
     assert points_on("L3") == [(-1, 0), (-2, 0), (-3, 0)]
 
 
+def test_a_wire_can_go_down() -> None:
+    """
+    o
+    |
+    |
+    |
+    """
+    assert points_on("D3") == [(0, -1), (0, -2), (0, -3)]
+
+
 def test_an_unsupported_direction_is_reported() -> None:
     with pytest.raises(KeyError, match="F"):
         _ = points_on("F3")

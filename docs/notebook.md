@@ -8,7 +8,6 @@ Behaviours we know we'll need to test. This is a pool, not a queue.
 
 - Running day 3 prints the distance to the closest intersection. Its acceptance test is waiting for
   the behaviours below.
-- A wire's path can go down.
 - A wire's path can turn corners.
 - The distance depends on where the wires cross: `U1,R3` and `R2,U2` cross at a distance of 3.
 - The closest intersection is the one with the smallest Manhattan distance from the central port.
