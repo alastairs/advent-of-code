@@ -1,9 +1,4 @@
-from typing import Final
-
-from year_2019.day_02 import HALT, OPERATIONS
-
-IN: Final = 3
-OUT: Final = 4
+from year_2019.intcode import HALT, IN, OPERATIONS, OUT
 
 
 def outputs_of(program: list[int], program_input: int) -> list[int]:

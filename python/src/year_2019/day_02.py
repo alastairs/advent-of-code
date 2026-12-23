@@ -1,12 +1,9 @@
 import sys
 from itertools import product
-from operator import add, mul
 from typing import Final
 
-ADD: Final = 1
-MULT: Final = 2
-HALT: Final = 99
-OPERATIONS: Final = {ADD: add, MULT: mul}
+from year_2019.intcode import HALT, OPERATIONS
+
 INSTRUCTION_SIZE: Final = 4
 POSSIBLE_INPUTS: Final = range(100)
 
