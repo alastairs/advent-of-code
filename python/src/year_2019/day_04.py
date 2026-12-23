@@ -8,10 +8,7 @@ PASSWORD_LENGTH: Final = 6
 DOUBLE: Final = 2
 
 
-def number_of_passwords_between(
-    lowest: int, highest: int, criteria: Callable[[int], bool] | None = None
-) -> int:
-    criteria = criteria or meets_criteria
+def number_of_passwords_between(lowest: int, highest: int, criteria: Callable[[int], bool]) -> int:
     return sum(criteria(password) for password in range(lowest, highest + 1))
 
 
@@ -38,4 +35,4 @@ def _have_a_double_on_its_own(digits: str) -> bool:
 
 if __name__ == "__main__":
     lowest_password, highest_password = (int(end) for end in sys.stdin.read().split("-"))
-    print(number_of_passwords_between(lowest_password, highest_password))  # ruff: ignore[print]
+    print(number_of_passwords_between(lowest_password, highest_password, meets_criteria))  # ruff: ignore[print]
