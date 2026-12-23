@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 5 part 1
 
-- An unknown opcode is still reported when it's the last number in the program.
 - Refactor: move day 5's computer and the opcode names into a module that both days can use, and make
   the final memory available as well as the outputs. Day 5 already repeats day 2's loop, and
   parameter modes would have to be added to both.

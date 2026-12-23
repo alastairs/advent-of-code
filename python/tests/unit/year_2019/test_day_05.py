@@ -47,4 +47,4 @@ def test_running_a_program_leaves_the_original_unchanged() -> None:
 
 def test_an_unknown_opcode_is_reported_with_its_position() -> None:
     with pytest.raises(ValueError, match="Unknown opcode 98 at position 2"):
-        _ = outputs_of([OUT, 0, 98, 0, HALT], program_input=1)
+        _ = outputs_of([OUT, 0, 98], program_input=1)
