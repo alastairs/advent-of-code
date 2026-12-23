@@ -7,7 +7,7 @@ wherever they belong.
 
 ### 2019 day 5 part 1
 
-- Opcode 4 outputs the value at the address given by its parameter.
+- Opcode 4 outputs whatever value is at its address, not always the same one.
 - Opcode 3 saves its input to the address given by its parameter.
 - After each instruction, the program moves on by the number of values in that instruction.
 - A parameter in immediate mode is the value itself, not an address.
