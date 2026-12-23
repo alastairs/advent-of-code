@@ -35,4 +35,9 @@ def _have_a_double_on_its_own(digits: str) -> bool:
 
 if __name__ == "__main__":
     lowest_password, highest_password = (int(end) for end in sys.stdin.read().split("-"))
-    print(number_of_passwords_between(lowest_password, highest_password, meets_criteria))  # ruff: ignore[print]
+    print(  # ruff: ignore[print]
+        number_of_passwords_between(lowest_password, highest_password, meets_criteria)
+    )
+    print(  # ruff: ignore[print]
+        number_of_passwords_between(lowest_password, highest_password, meets_all_criteria)
+    )
