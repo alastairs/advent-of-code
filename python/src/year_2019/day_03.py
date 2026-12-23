@@ -17,12 +17,12 @@ def path_of(wire: str) -> list[Point]:
     path: list[Point] = []
     end_across, end_up = CENTRAL_PORT
     for move in wire.split(","):
-        path += [(end_across + across, end_up + up) for across, up in points_along(move)]
+        path += [(end_across + across, end_up + up) for across, up in _points_along(move)]
         end_across, end_up = path[-1]
     return path
 
 
-def points_along(move: str) -> list[Point]:
+def _points_along(move: str) -> list[Point]:
     direction, distance = move[0], int(move[1:])
     across, up = DIRECTIONS[direction]
     return [(across * travelled, up * travelled) for travelled in range(1, distance + 1)]
