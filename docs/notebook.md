@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 3 part 2
 
-- The central port still doesn't count as an intersection, even if both wires return to it.
 - The combined steps depend on the wires.
 - The best intersection is the one with the fewest combined steps, even if another is closer to the
   central port.
