@@ -1,6 +1,7 @@
 import pytest
 
-from year_2019.intcode import ADD, HALT, IN, MULT, OUT, outputs_of
+from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
+from year_2019.intcode import ADD, HALT, IN, MULT, OUT, final_state_of, outputs_of
 
 
 def test_a_program_that_only_halts_outputs_nothing() -> None:
@@ -52,3 +53,19 @@ def test_an_unknown_opcode_is_reported_with_its_position() -> None:
 def test_a_missing_input_is_reported_with_its_position() -> None:
     with pytest.raises(ValueError, match="No input for opcode 3 at position 2"):
         _ = outputs_of([OUT, 0, IN, 0, HALT])
+
+
+def test_many_instructions_run_in_turn_including_ones_changed_by_earlier_instructions() -> None:
+    assert final_state_of([1, 1, 1, 4, 99, 5, 6, 0, 99]) == [30, 1, 1, 4, 2, 5, 6, 0, 99]
+
+
+def test_a_missing_input_is_reported_when_asking_for_the_final_state() -> None:
+    with pytest.raises(ValueError, match="No input for opcode 3 at position 4"):
+        _ = final_state_of([1, 0, 0, 0, 3, 0, 0, 0, 99])
+
+
+def test_time_to_run_lots_of_instructions_grows_in_step_with_their_number() -> None:
+    def run_then_halt(instructions: list[int]) -> list[int]:
+        return final_state_of([*instructions, 99])
+
+    assert slowdown_from_tenfold_input(run_then_halt, [1, 2, 2, 0]) < SUPER_LINEAR_SLOWDOWN
