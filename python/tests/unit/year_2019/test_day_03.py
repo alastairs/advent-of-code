@@ -54,6 +54,15 @@ def test_a_wire_can_turn_a_corner() -> None:
     assert path_of(wire="R1,U1") == [(1, 0), (1, 1)]
 
 
+def test_a_wire_carries_on_from_where_its_last_move_ended() -> None:
+    """
+    +-
+    |
+    o
+    """
+    assert path_of(wire="U2,R1") == [(0, 1), (0, 2), (1, 2)]
+
+
 def test_an_unsupported_direction_is_reported() -> None:
     with pytest.raises(KeyError, match="F"):
         _ = points_along(move="F3")
