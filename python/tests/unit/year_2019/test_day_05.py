@@ -25,8 +25,8 @@ def test_the_program_is_given_1_as_its_input() -> None:
 @pytest.mark.parametrize(
     "program",
     [
-        pytest.param([OUT, 5, OUT, 6, HALT, 8, 9], id="first test"),
         pytest.param([OUT, 9, OUT, 10, OUT, 11, OUT, 12, HALT, 0, 50, 0, 60], id="between passes"),
+        pytest.param([OUT, 5, OUT, 6, HALT, -8, 9], id="negative"),
     ],
 )
 def test_a_failed_diagnostic_test_is_reported(program: Program) -> None:
