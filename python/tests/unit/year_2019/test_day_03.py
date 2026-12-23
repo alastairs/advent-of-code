@@ -136,3 +136,13 @@ def test_the_steps_to_a_point_are_the_grid_squares_entered_to_reach_it() -> None
     o-------+
     """
     assert steps_to((3, 3), wire="R8,U5,L5,D3") == 8 + 5 + 5 + 2
+
+
+def test_the_steps_to_a_point_visited_twice_are_from_the_first_visit() -> None:
+    """
+    ..+-+
+    ..|.|
+    o-|-+
+    ..|..
+    """
+    assert steps_to((2, 0), wire="R4,U2,L2,D3") == 2

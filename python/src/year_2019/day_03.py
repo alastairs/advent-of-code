@@ -37,11 +37,8 @@ def _points_along(move: str, start: Point) -> list[Point]:
     ]
 
 
-def steps_to(
-    point: Point,  # ruff: ignore[unused-function-parameter]
-    wire: str,  # ruff: ignore[unused-function-parameter]
-) -> int:
-    return 20
+def steps_to(point: Point, wire: str) -> int:
+    return path_of(wire).index(point) + 1
 
 
 if __name__ == "__main__":
