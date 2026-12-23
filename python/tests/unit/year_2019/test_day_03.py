@@ -50,6 +50,17 @@ def test_the_central_port_is_not_an_intersection_when_both_wires_return_to_it() 
     assert distance_to_closest_intersection("R2,U2,L2,D2", "D1,R3,U2,L4,D1,R1") == 0 + 1
 
 
+def test_a_wire_crossing_itself_is_not_an_intersection() -> None:
+    """
+    ..+-+
+    ..|.|
+    o-|-+
+    +-X-.
+    ..|..
+    """
+    assert distance_to_closest_intersection("R4,U2,L2,D4", "D1,R3") == 2 + 1
+
+
 def test_a_wire_going_right_3_passes_through_every_point_on_the_way() -> None:
     """
     o---

@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 3 part 1
 
-- A wire crossing itself doesn't count as an intersection.
 - Running day 3 reads the two wires from the puzzle input, one on each line, and prints the distance
   to the closest intersection. Its acceptance test is waiting.
 
