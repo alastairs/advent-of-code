@@ -3,22 +3,22 @@ import pytest
 from year_2019.day_03 import distance_to_closest_intersection, path_of
 
 
-def test_wires_that_cross_once_give_the_distance_to_that_intersection() -> None:
+@pytest.mark.parametrize(
+    ("first_wire", "second_wire", "distance"),
+    [
+        ("U1,R2", "R1,U2", 1 + 1),
+        ("U1,R3", "R2,U2", 2 + 1),
+    ],
+)
+def test_wires_that_cross_once_give_the_distance_to_that_intersection(
+    first_wire: str, second_wire: str, distance: int
+) -> None:
     """
-    .|.
-    +X-
-    o+.
+    .|.    ..|.
+    +X-    +-X-
+    o+.    o-+.
     """
-    assert distance_to_closest_intersection("U1,R2", "R1,U2") == 1 + 1
-
-
-def test_the_distance_depends_on_where_the_wires_cross() -> None:
-    """
-    ..|.
-    +-X-
-    o-+.
-    """
-    assert distance_to_closest_intersection("U1,R3", "R2,U2") == 2 + 1
+    assert distance_to_closest_intersection(first_wire, second_wire) == distance
 
 
 def test_a_wire_going_right_3_passes_through_every_point_on_the_way() -> None:
