@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 5 part 1
 
-- Integers can be negative.
 - A diagnostic test that outputs anything but 0 is reported as failed.
 - The diagnostic code is the last output before the program halts.
 - Running day 5 prints the diagnostic code for system 1. Its acceptance test is waiting.

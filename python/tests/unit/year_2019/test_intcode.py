@@ -103,3 +103,7 @@ def test_the_second_value_to_multiply_can_be_in_immediate_mode() -> None:
 
 def test_both_values_to_add_can_be_in_immediate_mode() -> None:
     assert outputs_of([1101, 5, 7, 8, OUT, 8, HALT, 30, 0]) == [5 + 7]
+
+
+def test_values_can_be_negative() -> None:
+    assert final_state_of([1101, 100, -1, 4, 0]) == [1101, 100, -1, 4, 100 + -1]
