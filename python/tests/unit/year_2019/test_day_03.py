@@ -21,22 +21,22 @@ def test_wires_that_cross_once_give_the_distance_to_that_intersection(
     assert distance_to_closest_intersection(first_wire, second_wire) == distance
 
 
-def test_an_intersection_left_of_the_central_port_has_a_positive_distance() -> None:
+@pytest.mark.parametrize(
+    ("first_wire", "second_wire", "distance"),
+    [
+        ("U1,L3", "L2,U2", 2 + 1),
+        ("D1,R3", "R2,D2", 2 + 1),
+    ],
+)
+def test_an_intersection_left_of_or_below_the_central_port_has_a_positive_distance(
+    first_wire: str, second_wire: str, distance: int
+) -> None:
     """
-    .|..
-    -X-+
-    .+-o
+    .|..    o-+.
+    -X-+    +-X-
+    .+-o    ..|.
     """
-    assert distance_to_closest_intersection("U1,L3", "L2,U2") == 2 + 1
-
-
-def test_an_intersection_below_the_central_port_has_a_positive_distance() -> None:
-    """
-    o-+.
-    +-X-
-    ..|.
-    """
-    assert distance_to_closest_intersection("D1,R3", "R2,D2") == 2 + 1
+    assert distance_to_closest_intersection(first_wire, second_wire) == distance
 
 
 def test_a_wire_going_right_3_passes_through_every_point_on_the_way() -> None:
