@@ -153,20 +153,21 @@ def test_the_steps_to_a_point_visited_twice_are_from_the_first_visit() -> None:
     assert steps_to((2, 0), wire="R4,U2,L2,D3") == 2
 
 
-def test_the_steps_to_an_intersection_are_both_wires_steps_added_together() -> None:
+@pytest.mark.parametrize(
+    ("first_wire", "second_wire", "steps"),
+    [
+        pytest.param("U1,R2", "R1,U2", 2 + 2, id="direct"),
+        pytest.param("U2,R2,D3", "R3", 6 + 2, id="detour"),
+    ],
+)
+def test_the_steps_to_an_intersection_are_both_wires_steps_added_together(
+    first_wire: str, second_wire: str, steps: int
+) -> None:
     """
-    +-+.
-    |.|.
-    o-X-
-    ..|.
+    direct    detour
+    .|.       +-+.
+    +X-       |.|.
+    o+.       o-X-
+    ...       ..|.
     """
-    assert fewest_steps_to_an_intersection("U2,R2,D3", "R3") == (2 + 2 + 2) + 2
-
-
-def test_the_combined_steps_depend_on_the_wires() -> None:
-    """
-    .|.
-    +X-
-    o+.
-    """
-    assert fewest_steps_to_an_intersection("U1,R2", "R1,U2") == 2 + 2
+    assert fewest_steps_to_an_intersection(first_wire, second_wire) == steps
