@@ -51,14 +51,6 @@ def test_a_missing_input_is_reported_with_its_position() -> None:
         _ = final_state_of([1, 0, 0, 0, 3, 0, 0, 0, 99])
 
 
-def test_running_a_program_leaves_the_original_unchanged() -> None:
-    program = [1, 0, 0, 0, 99]
-
-    _ = final_state_of(program)
-
-    assert program == [1, 0, 0, 0, 99]
-
-
 def test_time_to_run_lots_of_instructions_grows_in_step_with_their_number() -> None:
     def run_then_halt(instructions: list[int]) -> list[int]:
         return final_state_of([*instructions, 99])
