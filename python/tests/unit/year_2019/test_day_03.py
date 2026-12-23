@@ -1,6 +1,6 @@
 import pytest
 
-from year_2019.day_03 import distance_to_closest_intersection, path_of
+from year_2019.day_03 import distance_to_closest_intersection, path_of, steps_to
 
 
 @pytest.mark.parametrize(
@@ -124,3 +124,15 @@ def test_a_wire_can_turn_more_than_one_corner() -> None:
 def test_an_unsupported_direction_is_reported() -> None:
     with pytest.raises(KeyError, match="F"):
         _ = path_of(wire="F3")
+
+
+def test_the_steps_to_a_point_are_the_grid_squares_entered_to_reach_it() -> None:
+    """
+    ...+----+
+    ...|....|
+    ...X....|
+    ...|....|
+    ........|
+    o-------+
+    """
+    assert steps_to((3, 3), wire="R8,U5,L5,D3") == 8 + 5 + 5 + 2
