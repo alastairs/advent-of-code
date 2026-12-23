@@ -161,3 +161,12 @@ def test_the_steps_to_an_intersection_are_both_wires_steps_added_together() -> N
     ..|.
     """
     assert fewest_steps_to_an_intersection("U2,R2,D3", "R3") == (2 + 2 + 2) + 2
+
+
+def test_the_combined_steps_depend_on_the_wires() -> None:
+    """
+    .|.
+    +X-
+    o+.
+    """
+    assert fewest_steps_to_an_intersection("U1,R2", "R1,U2") == 2 + 2

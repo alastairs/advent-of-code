@@ -37,11 +37,9 @@ def _points_along(move: str, start: Point) -> list[Point]:
     ]
 
 
-def fewest_steps_to_an_intersection(
-    first_wire: str,  # ruff: ignore[unused-function-parameter]
-    second_wire: str,  # ruff: ignore[unused-function-parameter]
-) -> int:
-    return 8
+def fewest_steps_to_an_intersection(first_wire: str, second_wire: str) -> int:
+    [intersection] = (set(path_of(first_wire)) & set(path_of(second_wire))) - {CENTRAL_PORT}
+    return steps_to(intersection, first_wire) + steps_to(intersection, second_wire)
 
 
 def steps_to(point: Point, wire: str) -> int:
