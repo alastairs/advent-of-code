@@ -2,6 +2,7 @@ from typing import Final
 
 type Point = tuple[int, int]
 
+CENTRAL_PORT: Final[Point] = (0, 0)
 DIRECTIONS: Final = {"R": (1, 0), "U": (0, 1), "L": (-1, 0), "D": (0, -1)}
 
 
@@ -14,7 +15,7 @@ def distance_to_closest_intersection(
 
 def path_of(wire: str) -> list[Point]:
     path: list[Point] = []
-    end_across, end_up = 0, 0
+    end_across, end_up = CENTRAL_PORT
     for move in wire.split(","):
         path += [(end_across + across, end_up + up) for across, up in points_along(move)]
         end_across, end_up = path[-1]
