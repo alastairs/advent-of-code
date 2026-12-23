@@ -23,3 +23,7 @@ def test_a_double_can_be_anywhere_in_the_password() -> None:
 
 def test_the_passwords_in_a_range_include_both_ends() -> None:
     assert number_of_passwords_between(111111, 111123) == 11
+
+
+def test_a_range_can_have_no_passwords_in_it() -> None:
+    assert number_of_passwords_between(123789, 123790) == 0

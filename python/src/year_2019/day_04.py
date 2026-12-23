@@ -4,11 +4,8 @@ from typing import Final
 PASSWORD_LENGTH: Final = 6
 
 
-def number_of_passwords_between(
-    lowest: int,  # ruff: ignore[unused-function-parameter]
-    highest: int,  # ruff: ignore[unused-function-parameter]
-) -> int:
-    return 11
+def number_of_passwords_between(lowest: int, highest: int) -> int:
+    return sum(meets_criteria(password) for password in range(lowest, highest + 1))
 
 
 def meets_criteria(password: int) -> bool:
