@@ -11,4 +11,7 @@ def diagnostic_code_of(program: Program) -> int:
     if not outputs:
         message = "No diagnostic code"
         raise ValueError(message)
+    if len(outputs) > 1 and outputs[0] > 0:
+        message = "Diagnostic test failed"
+        raise ValueError(message)
     return outputs[-1]

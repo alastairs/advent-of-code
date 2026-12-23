@@ -19,3 +19,8 @@ def test_a_program_with_no_outputs_is_reported_as_having_no_diagnostic_code() ->
 
 def test_the_program_is_given_1_as_its_input() -> None:
     assert diagnostic_code_of([IN, 0, OUT, 0, HALT]) == 1
+
+
+def test_a_failed_diagnostic_test_is_reported() -> None:
+    with pytest.raises(ValueError, match="Diagnostic test failed"):
+        _ = diagnostic_code_of([OUT, 5, OUT, 6, HALT, 8, 9])
