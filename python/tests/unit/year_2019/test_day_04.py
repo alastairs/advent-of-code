@@ -39,3 +39,7 @@ def test_a_double_in_a_larger_group_does_not_meet_all_criteria() -> None:
 
 def test_a_password_with_no_double_does_not_meet_all_criteria() -> None:
     assert not meets_all_criteria(123789)
+
+
+def test_a_larger_group_is_allowed_beside_a_double() -> None:
+    assert meets_all_criteria(111122)
