@@ -95,3 +95,7 @@ def test_a_parameter_in_immediate_mode_is_the_value_itself() -> None:
 
 def test_the_first_value_to_add_can_be_in_immediate_mode() -> None:
     assert outputs_of([101, 5, 7, 8, OUT, 8, HALT, 30, 0]) == [5 + 30]
+
+
+def test_the_second_value_to_multiply_can_be_in_immediate_mode() -> None:
+    assert outputs_of([1002, 7, 5, 8, OUT, 8, HALT, 30, 0]) == [30 * 5]
