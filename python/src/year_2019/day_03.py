@@ -1,3 +1,4 @@
+import sys
 from typing import Final
 
 type Point = tuple[int, int]
@@ -34,3 +35,8 @@ def _points_along(move: str, start: Point) -> list[Point]:
         (start_across + across * travelled, start_up + up * travelled)
         for travelled in range(1, distance + 1)
     ]
+
+
+if __name__ == "__main__":
+    first, second = sys.stdin.read().splitlines()
+    print(distance_to_closest_intersection(first, second))  # ruff: ignore[print]

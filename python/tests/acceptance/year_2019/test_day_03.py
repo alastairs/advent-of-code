@@ -1,11 +1,8 @@
 lazy from collections.abc import Callable
 
-import pytest
-
 from year_2019 import day_03
 
 
-@pytest.mark.xfail(raises=AssertionError, reason="Day 3 part 1 is not finished")
 def test_running_day_3_prints_the_distance_to_the_closest_intersection(
     answers_from: Callable[[str, str], list[str]],
 ) -> None:
