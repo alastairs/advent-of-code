@@ -6,6 +6,7 @@ IN: Final = 3
 
 
 def outputs_of(program: list[int], program_input: int) -> list[int]:
+    program = program.copy()
     outputs: list[int] = []
     program_counter = 0
     while program[program_counter] != HALT:

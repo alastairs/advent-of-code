@@ -26,3 +26,11 @@ def test_many_instructions_run_in_turn() -> None:
 )
 def test_opcode_3_saves_the_input_to_an_address(program: list[int], program_input: int) -> None:
     assert outputs_of(program, program_input) == [program_input]
+
+
+def test_running_a_program_leaves_the_original_unchanged() -> None:
+    program = [IN, 0, HALT]
+
+    _ = outputs_of(program, program_input=1)
+
+    assert program == [IN, 0, HALT]
