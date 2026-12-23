@@ -9,7 +9,7 @@ HALT: Final = 99
 OPERATIONS: Final = {ADD: add, MULT: mul}
 
 
-def outputs_of(program: list[int], program_input: int) -> list[int]:
+def outputs_of(program: list[int], program_input: int | None = None) -> list[int]:
     memory = program.copy()
     outputs: list[int] = []
     program_counter = 0
@@ -20,6 +20,9 @@ def outputs_of(program: list[int], program_input: int) -> list[int]:
             memory[destination] = OPERATIONS[opcode](memory[first], memory[second])
             program_counter += 4
         elif opcode == IN:
+            if program_input is None:
+                message = "No input for opcode 3"
+                raise ValueError(message)
             address = memory[program_counter + 1]
             memory[address] = program_input
             program_counter += 2

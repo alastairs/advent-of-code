@@ -47,3 +47,8 @@ def test_running_a_program_leaves_the_original_unchanged() -> None:
 def test_an_unknown_opcode_is_reported_with_its_position() -> None:
     with pytest.raises(ValueError, match="Unknown opcode 98 at position 2"):
         _ = outputs_of([OUT, 0, 98], program_input=1)
+
+
+def test_a_missing_input_is_reported() -> None:
+    with pytest.raises(ValueError, match="No input for opcode 3"):
+        _ = outputs_of([IN, 2, HALT])
