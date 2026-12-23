@@ -87,3 +87,7 @@ def test_instructions_can_change_the_parameters_of_later_instructions(
 
 def test_the_last_two_digits_of_an_instruction_are_its_opcode() -> None:
     assert outputs_of([101, 0, 0, 0, OUT, 7, HALT, 50]) == [50]
+
+
+def test_a_parameter_in_immediate_mode_is_the_value_itself() -> None:
+    assert outputs_of([104, 3, HALT, 50]) == [3]

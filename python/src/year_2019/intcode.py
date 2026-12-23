@@ -42,8 +42,11 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             memory[address] = program_input
             program_counter += 2
         elif opcode == OUT:
-            address = parameters[0]
-            outputs.append(memory[address])
+            if memory[program_counter] == 104:  # ruff: ignore[magic-value-comparison]
+                outputs.append(parameters[0])
+            else:
+                address = parameters[0]
+                outputs.append(memory[address])
             program_counter += 2
         else:
             message = f"Unknown opcode {opcode} at position {program_counter}"

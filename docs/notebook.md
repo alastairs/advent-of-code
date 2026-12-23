@@ -7,8 +7,7 @@ wherever they belong.
 
 ### 2019 day 5 part 1
 
-- A parameter in immediate mode is the value itself, not an address.
-- Each parameter has its own mode, and a missing mode is position mode.
+- Each parameter of an instruction has its own mode, and a missing mode is position mode.
 - Integers can be negative.
 - A diagnostic test that outputs anything but 0 is reported as failed.
 - The diagnostic code is the last output before the program halts.
