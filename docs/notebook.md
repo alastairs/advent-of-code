@@ -5,9 +5,7 @@
 Behaviours we know we'll need to test, in order. Take the next one from the top, and add new ones
 wherever they belong.
 
-### 2019 day 4 part 1
-
-- Running day 4 prints how many passwords in the puzzle input's range meet the criteria.
+Nothing yet.
 
 ## Deferred work
 

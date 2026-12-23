@@ -1,3 +1,4 @@
+import sys
 from itertools import pairwise
 from typing import Final
 
@@ -19,3 +20,10 @@ def _never_decrease(digits: str) -> bool:
 
 def _have_a_double(digits: str) -> bool:
     return any(left == right for left, right in pairwise(digits))
+
+
+if __name__ == "__main__":
+    lowest_password, highest_password = sys.stdin.read().split("-")
+    print(  # ruff: ignore[print]
+        number_of_passwords_between(int(lowest_password), int(highest_password))
+    )
