@@ -12,6 +12,8 @@ OUT: Final = 4
 HALT: Final = 99
 OPERATIONS: Final = {ADD: add, MULT: mul}
 
+IMMEDIATE: Final = 1
+
 
 def outputs_of(program: Program, program_input: int | None = None) -> Outputs:
     _, outputs = _run(program, program_input)
@@ -42,7 +44,8 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             memory[address] = program_input
             program_counter += 2
         elif opcode == OUT:
-            if memory[program_counter] == 104:  # ruff: ignore[magic-value-comparison]
+            mode = memory[program_counter] // 100
+            if mode == IMMEDIATE:
                 outputs.append(parameters[0])
             else:
                 address = parameters[0]
