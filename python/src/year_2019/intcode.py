@@ -34,11 +34,9 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
         opcode = memory[program_counter] % 100
         parameters = memory[program_counter + 1 : program_counter + 4]
         if opcode in OPERATIONS:
-            first, second, destination = parameters
-            second_mode, first_mode = divmod(memory[program_counter] // 100, 10)
-            first_value = _value_of(first, first_mode, memory)
-            second_value = _value_of(second, second_mode, memory)
-            memory[destination] = OPERATIONS[opcode](first_value, second_value)
+            result = _result_of(memory[program_counter], parameters, memory)
+            destination = parameters[2]
+            memory[destination] = result
             program_counter += 4
         elif opcode == IN:
             if program_input is None:
@@ -55,6 +53,14 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             message = f"Unknown opcode {opcode} at position {program_counter}"
             raise ValueError(message)
     return memory, outputs
+
+
+def _result_of(instruction: int, parameters: list[int], memory: Memory) -> int:
+    first, second, _ = parameters
+    second_mode, first_mode = divmod(instruction // 100, 10)
+    first_value = _value_of(first, first_mode, memory)
+    second_value = _value_of(second, second_mode, memory)
+    return OPERATIONS[instruction % 100](first_value, second_value)
 
 
 def _value_of(parameter: int, mode: int, memory: Memory) -> int:
