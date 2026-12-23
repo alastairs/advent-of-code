@@ -5,6 +5,7 @@ import pytest
 from year_2019.day_02 import HALT
 from year_2019.day_05 import IN, outputs_of
 
+ADD: Final = 1
 OUT: Final = 4
 
 
@@ -19,6 +20,10 @@ def test_opcode_4_outputs_the_value_at_an_address(program: list[int], output: in
 
 def test_many_instructions_run_in_turn() -> None:
     assert outputs_of([OUT, 7, OUT, 8, OUT, 9, HALT, 50, 60, 70], program_input=1) == [50, 60, 70]
+
+
+def test_the_program_moves_on_by_the_number_of_values_in_each_instruction() -> None:
+    assert outputs_of([ADD, 0, 0, 0, OUT, 7, HALT, 50], program_input=1) == [50]
 
 
 @pytest.mark.parametrize(

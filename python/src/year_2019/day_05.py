@@ -12,9 +12,12 @@ def outputs_of(program: list[int], program_input: int) -> list[int]:
     while memory[program_counter] != HALT:
         opcode = memory[program_counter]
         address = memory[program_counter + 1]
-        if opcode == IN:
+        if opcode == 1:
+            program_counter += 4
+        elif opcode == IN:
             memory[address] = program_input
+            program_counter += 2
         else:
             outputs.append(memory[address])
-        program_counter += 2
+            program_counter += 2
     return outputs

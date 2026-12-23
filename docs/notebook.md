@@ -7,9 +7,9 @@ wherever they belong.
 
 ### 2019 day 5 part 1
 
-- Opcodes 1 and 2 still add and multiply, as they did on day 2.
+- Opcode 1 still adds, as it did on day 2.
+- Opcode 2 still multiplies, as it did on day 2.
 - An unknown opcode is reported with its position.
-- After each instruction, the program moves on by the number of values in that instruction.
 - Time to run lots of instructions grows in step with their number.
 - A parameter in immediate mode is the value itself, not an address.
 - Each parameter has its own mode, and a missing mode is position mode.
