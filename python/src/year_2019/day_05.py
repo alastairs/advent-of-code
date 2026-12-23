@@ -19,7 +19,10 @@ def outputs_of(program: list[int], program_input: int) -> list[int]:
         elif opcode == IN:
             memory[address] = program_input
             program_counter += 2
-        else:
+        elif opcode == 4:  # ruff: ignore[magic-value-comparison]
             outputs.append(memory[address])
             program_counter += 2
+        else:
+            message = f"Unknown opcode {opcode} at position {program_counter}"
+            raise ValueError(message)
     return outputs
