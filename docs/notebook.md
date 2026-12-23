@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 5 part 1
 
-- Instructions can change the parameters of later instructions, as well as their opcodes.
 - A parameter in immediate mode is the value itself, not an address.
 - Each parameter has its own mode, and a missing mode is position mode.
 - Integers can be negative.

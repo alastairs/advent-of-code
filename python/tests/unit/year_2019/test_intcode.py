@@ -76,6 +76,7 @@ def test_time_to_run_lots_of_instructions_grows_in_step_with_their_number() -> N
     [
         pytest.param([IN, 3, OUT, 0, HALT, 50], 5, 50, id="OUT"),
         pytest.param([ADD, 0, 0, 5, IN, 0, OUT, 2, HALT], 7, 7, id="IN"),
+        pytest.param([IN, 3, ADD, 0, 10, 9, OUT, 9, HALT, 0, 20, 30], 11, 20 + 30, id="ADD"),
     ],
 )
 def test_instructions_can_change_the_parameters_of_later_instructions(
