@@ -4,7 +4,7 @@ type Point = tuple[int, int]
 type Vector = tuple[int, int]
 
 CENTRAL_PORT: Final[Point] = (0, 0)
-DIRECTIONS: Final[dict[str, Vector]] = {"R": (1, 0), "U": (0, 1), "L": (-1, 0), "D": (0, -1)}
+VECTORS: Final[dict[str, Vector]] = {"R": (1, 0), "U": (0, 1), "L": (-1, 0), "D": (0, -1)}
 
 
 def distance_to_closest_intersection(
@@ -25,5 +25,5 @@ def path_of(wire: str) -> list[Point]:
 
 def _points_along(move: str) -> list[Point]:
     direction, distance = move[0], int(move[1:])
-    across, up = DIRECTIONS[direction]
+    across, up = VECTORS[direction]
     return [(across * travelled, up * travelled) for travelled in range(1, distance + 1)]
