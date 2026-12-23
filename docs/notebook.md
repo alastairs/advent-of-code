@@ -7,7 +7,8 @@ wherever they belong.
 
 ### 2019 day 5 part 1
 
-- Opcode 3 saves its input to the address given by its parameter.
+- Opcode 3 saves whatever input it's given, not always 1.
+- Running a program leaves the original unchanged.
 - Opcodes 1 and 2 still add and multiply, as they did on day 2.
 - An unknown opcode is reported with its position.
 - After each instruction, the program moves on by the number of values in that instruction.
