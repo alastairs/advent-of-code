@@ -35,7 +35,7 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
         if opcode in OPERATIONS:
             first, second, destination = parameters
             mode = memory[program_counter] // 100
-            first_value = first if mode == IMMEDIATE else memory[first]
+            first_value = _value_of(first, mode, memory)
             memory[destination] = OPERATIONS[opcode](first_value, memory[second])
             program_counter += 4
         elif opcode == IN:
@@ -47,13 +47,13 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             program_counter += 2
         elif opcode == OUT:
             mode = memory[program_counter] // 100
-            if mode == IMMEDIATE:
-                outputs.append(parameters[0])
-            else:
-                address = parameters[0]
-                outputs.append(memory[address])
+            outputs.append(_value_of(parameters[0], mode, memory))
             program_counter += 2
         else:
             message = f"Unknown opcode {opcode} at position {program_counter}"
             raise ValueError(message)
     return memory, outputs
+
+
+def _value_of(parameter: int, mode: int, memory: Memory) -> int:
+    return parameter if mode == IMMEDIATE else memory[parameter]
