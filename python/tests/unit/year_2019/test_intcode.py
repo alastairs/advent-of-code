@@ -56,16 +56,16 @@ def test_a_missing_input_is_reported_with_its_position() -> None:
 
 
 def test_many_instructions_run_in_turn_including_ones_changed_by_earlier_instructions() -> None:
-    assert final_state_of([1, 1, 1, 4, 99, 5, 6, 0, 99]) == [30, 1, 1, 4, 2, 5, 6, 0, 99]
+    assert final_state_of([ADD, 1, 1, 4, HALT, 5, 6, 0, HALT]) == [30, 1, 1, 4, MULT, 5, 6, 0, HALT]
 
 
 def test_a_missing_input_is_reported_when_asking_for_the_final_state() -> None:
     with pytest.raises(ValueError, match="No input for opcode 3 at position 4"):
-        _ = final_state_of([1, 0, 0, 0, 3, 0, 0, 0, 99])
+        _ = final_state_of([ADD, 0, 0, 0, IN, 0, 0, 0, HALT])
 
 
 def test_time_to_run_lots_of_instructions_grows_in_step_with_their_number() -> None:
     def run_then_halt(instructions: list[int]) -> list[int]:
-        return final_state_of([*instructions, 99])
+        return final_state_of([*instructions, HALT])
 
-    assert slowdown_from_tenfold_input(run_then_halt, [1, 2, 2, 0]) < SUPER_LINEAR_SLOWDOWN
+    assert slowdown_from_tenfold_input(run_then_halt, [ADD, 2, 2, 0]) < SUPER_LINEAR_SLOWDOWN
