@@ -3,6 +3,7 @@ from typing import Final
 from year_2019.day_02 import HALT, OPERATIONS
 
 IN: Final = 3
+OUT: Final = 4
 
 
 def outputs_of(program: list[int], program_input: int) -> list[int]:
@@ -19,7 +20,7 @@ def outputs_of(program: list[int], program_input: int) -> list[int]:
         elif opcode == IN:
             memory[address] = program_input
             program_counter += 2
-        elif opcode == 4:  # ruff: ignore[magic-value-comparison]
+        elif opcode == OUT:
             outputs.append(memory[address])
             program_counter += 2
         else:

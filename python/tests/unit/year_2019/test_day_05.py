@@ -1,11 +1,7 @@
-from typing import Final
-
 import pytest
 
 from year_2019.day_02 import ADD, HALT, MULT
-from year_2019.day_05 import IN, outputs_of
-
-OUT: Final = 4
+from year_2019.day_05 import IN, OUT, outputs_of
 
 
 def test_a_program_that_only_halts_outputs_nothing() -> None:
