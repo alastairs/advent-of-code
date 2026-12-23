@@ -3,9 +3,8 @@ from typing import Final
 import pytest
 
 from year_2019.day_02 import HALT
-from year_2019.day_05 import outputs_of
+from year_2019.day_05 import IN, outputs_of
 
-IN: Final = 3
 OUT: Final = 4
 
 
