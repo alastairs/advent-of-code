@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 4 part 1
 
-- A password has six digits.
 - A password has two adjacent digits that are the same.
 - The two matching digits can be anywhere in the password.
 - The passwords in a range are counted, including both ends.

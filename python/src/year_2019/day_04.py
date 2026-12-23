@@ -1,3 +1,3 @@
 def meets_criteria(password: int) -> bool:
     digits = str(password)
-    return list(digits) == sorted(digits)
+    return len(digits) == 6 and list(digits) == sorted(digits)  # ruff: ignore[magic-value-comparison]
