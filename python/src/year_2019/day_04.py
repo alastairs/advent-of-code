@@ -1,4 +1,3 @@
-def meets_criteria(
-    password: int,  # ruff: ignore[unused-function-parameter]
-) -> bool:
-    return True
+def meets_criteria(password: int) -> bool:
+    digits = str(password)
+    return list(digits) == sorted(digits)

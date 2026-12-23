@@ -3,3 +3,7 @@ from year_2019.day_04 import meets_criteria
 
 def test_a_password_with_a_double_that_never_decreases_meets_the_criteria() -> None:
     assert meets_criteria(111111)
+
+
+def test_a_password_with_a_decreasing_pair_of_digits_does_not_meet_the_criteria() -> None:
+    assert not meets_criteria(223450)
