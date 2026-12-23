@@ -1,9 +1,10 @@
 from typing import Final
 
 type Point = tuple[int, int]
+type Vector = tuple[int, int]
 
 CENTRAL_PORT: Final[Point] = (0, 0)
-DIRECTIONS: Final = {"R": (1, 0), "U": (0, 1), "L": (-1, 0), "D": (0, -1)}
+DIRECTIONS: Final[dict[str, Vector]] = {"R": (1, 0), "U": (0, 1), "L": (-1, 0), "D": (0, -1)}
 
 
 def distance_to_closest_intersection(
