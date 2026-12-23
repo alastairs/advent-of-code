@@ -9,8 +9,14 @@ VECTORS: Final[dict[str, Vector]] = {"R": (1, 0), "U": (0, 1), "L": (-1, 0), "D"
 
 
 def distance_to_closest_intersection(first_wire: str, second_wire: str) -> int:
-    intersections = (set(path_of(first_wire)) & set(path_of(second_wire))) - {CENTRAL_PORT}
-    return min(_manhattan_distance_to(intersection) for intersection in intersections)
+    return min(
+        _manhattan_distance_to(intersection)
+        for intersection in _intersections_of(first_wire, second_wire)
+    )
+
+
+def _intersections_of(first_wire: str, second_wire: str) -> set[Point]:
+    return (set(path_of(first_wire)) & set(path_of(second_wire))) - {CENTRAL_PORT}
 
 
 def _manhattan_distance_to(point: Point) -> int:
@@ -38,7 +44,7 @@ def _points_along(move: str, start: Point) -> list[Point]:
 
 
 def fewest_steps_to_an_intersection(first_wire: str, second_wire: str) -> int:
-    [intersection] = (set(path_of(first_wire)) & set(path_of(second_wire))) - {CENTRAL_PORT}
+    [intersection] = _intersections_of(first_wire, second_wire)
     return steps_to(intersection, first_wire) + steps_to(intersection, second_wire)
 
 
