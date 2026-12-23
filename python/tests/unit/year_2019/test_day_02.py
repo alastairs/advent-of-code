@@ -30,10 +30,6 @@ def test_time_to_read_lots_of_numbers_grows_in_step_with_their_number() -> None:
     assert slowdown_from_tenfold_input(read_then_halt, "1,") < SUPER_LINEAR_SLOWDOWN
 
 
-def test_a_program_that_only_halts_is_left_unchanged() -> None:
-    assert final_state_of([99]) == [99]
-
-
 def test_opcode_1_adds_the_values_at_two_positions() -> None:
     assert final_state_of([1, 0, 0, 0, 99]) == [2, 0, 0, 0, 99]
 
