@@ -1,3 +1,5 @@
+import pytest
+
 from year_2019.day_04 import meets_all_criteria, meets_criteria, number_of_passwords_between
 
 
@@ -43,3 +45,10 @@ def test_a_password_with_no_double_does_not_meet_all_criteria() -> None:
 
 def test_a_larger_group_is_allowed_beside_a_double() -> None:
     assert meets_all_criteria(111122)
+
+
+@pytest.mark.parametrize(
+    "password", [pytest.param(223450, id="decreasing"), pytest.param(11, id="not six digits")]
+)
+def test_the_earlier_criteria_still_apply(password: int) -> None:
+    assert not meets_all_criteria(password)

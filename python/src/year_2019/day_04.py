@@ -16,7 +16,7 @@ def meets_criteria(password: int) -> bool:
 
 
 def meets_all_criteria(password: int) -> bool:
-    return 2 in Counter(str(password)).values()  # ruff: ignore[magic-value-comparison]
+    return meets_criteria(password) and 2 in Counter(str(password)).values()  # ruff: ignore[magic-value-comparison]
 
 
 def _never_decrease(digits: str) -> bool:
