@@ -69,3 +69,7 @@ def test_time_to_run_lots_of_instructions_grows_in_step_with_their_number() -> N
         return final_state_of([*instructions, HALT])
 
     assert slowdown_from_tenfold_input(run_then_halt, [ADD, 2, 2, 0]) < SUPER_LINEAR_SLOWDOWN
+
+
+def test_instructions_can_change_the_parameters_of_later_instructions() -> None:
+    assert outputs_of([IN, 3, OUT, 0, HALT, 50], program_input=5) == [50]
