@@ -49,7 +49,7 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             memory[destination] = _equality_of(parameters, memory)
             program_counter += 4
         elif opcode == LT:
-            memory[parameters[0]] = 1
+            memory[parameters[2]] = 1
             program_counter += 4
         elif opcode == IN:
             memory[parameters[0]] = _required(program_input, program_counter)

@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 5 part 2
 
-- Opcode 7 stores its result in the position given by its third parameter.
 - Opcode 7 stores 0 if it isn't, including when they're equal.
 - Opcode 5 jumps to its second parameter if its first isn't 0.
 - Opcode 5 does nothing if its first parameter is 0, and the next instruction runs.
