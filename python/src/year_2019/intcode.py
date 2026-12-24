@@ -46,8 +46,7 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             memory[destination] = _result_of(instruction, parameters, memory)
             program_counter += 4
         elif opcode == JNZ:
-            _, target = parameters[:2]
-            program_counter = memory[target] if memory[parameters[0]] != 0 else program_counter + 3
+            program_counter = _position_after_jump(parameters, memory, program_counter)
         elif opcode == IN:
             memory[parameters[0]] = _required(program_input, program_counter)
             program_counter += 2
@@ -73,6 +72,11 @@ def _result_of(instruction: int, parameters: list[int], memory: Memory) -> int:
     first_value = _value_of(first, first_mode, memory)
     second_value = _value_of(second, second_mode, memory)
     return int(OPERATIONS[instruction % 100](first_value, second_value))
+
+
+def _position_after_jump(parameters: list[int], memory: Memory, program_counter: int) -> int:
+    condition, target = parameters[:2]
+    return memory[target] if memory[condition] != 0 else program_counter + 3
 
 
 def _value_of(parameter: int, mode: int, memory: Memory) -> int:
