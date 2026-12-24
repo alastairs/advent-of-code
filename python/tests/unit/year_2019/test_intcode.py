@@ -136,3 +136,7 @@ def test_values_can_be_negative() -> None:
 
 def test_opcode_8_stores_1_if_the_first_parameter_is_equal_to_the_second() -> None:
     assert outputs_of([IN, 9, EQ, 9, 10, 9, OUT, 9, HALT, -1, 8], program_input=8) == [1]
+
+
+def test_opcode_8_stores_its_result_in_the_position_given_by_the_third_parameter() -> None:
+    assert outputs_of([EQ, 8, 9, 7, OUT, 7, HALT, 0, 30, 30]) == [1]
