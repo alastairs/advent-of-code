@@ -134,6 +134,10 @@ def test_a_comparison_stores_its_result_in_the_position_given_by_the_third_param
     assert outputs_of(program) == [1]
 
 
+def test_the_result_of_a_comparison_is_output_as_a_number() -> None:
+    assert str(outputs_of([1108, 5, 5, 7, OUT, 7, HALT, 0])) == "[1]"
+
+
 class TestArithmetic:
     def test_adds_the_values_at_two_addresses(self) -> None:
         assert outputs_of([ADD, 7, 8, 9, OUT, 9, HALT, 20, 30, 0]) == [20 + 30]
