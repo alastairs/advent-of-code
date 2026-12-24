@@ -208,3 +208,7 @@ class TestLessThan:
 
 def test_the_program_carries_on_after_opcode_5() -> None:
     assert outputs_of([JNZ, 0, 7, OUT, 6, HALT, 50, 3]) == [50]
+
+
+def test_opcode_5_jumps_to_its_second_parameter_if_its_first_is_not_0() -> None:
+    assert outputs_of([JNZ, 8, 9, OUT, 10, OUT, 11, HALT, 2, 5, 20, 30]) == [30]

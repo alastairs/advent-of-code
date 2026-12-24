@@ -46,7 +46,7 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             memory[destination] = _result_of(instruction, parameters, memory)
             program_counter += 4
         elif opcode == JNZ:
-            program_counter += 3
+            program_counter = memory[parameters[1]]
         elif opcode == IN:
             memory[parameters[0]] = _required(program_input, program_counter)
             program_counter += 2
