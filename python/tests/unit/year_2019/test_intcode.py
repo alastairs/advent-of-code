@@ -176,5 +176,15 @@ class TestLessThan:
     def test_stores_1_if_the_first_parameter_is_less_than_the_second(self) -> None:
         assert outputs_of([IN, 9, LT, 9, 10, 9, OUT, 9, HALT, -1, 8], program_input=7) == [1]
 
-    def test_stores_0_if_the_first_parameter_is_not_less_than_the_second(self) -> None:
-        assert outputs_of([IN, 9, LT, 9, 10, 9, OUT, 9, HALT, -1, 8], program_input=8) == [0]
+    @pytest.mark.parametrize(
+        "program_input",
+        [
+            pytest.param(8, id="equal"),
+            pytest.param(9, id="greater"),
+        ],
+    )
+    def test_stores_0_if_the_first_parameter_is_not_less_than_the_second(
+        self, program_input: int
+    ) -> None:
+        program = [IN, 9, LT, 9, 10, 9, OUT, 9, HALT, -1, 8]
+        assert outputs_of(program, program_input) == [0]
