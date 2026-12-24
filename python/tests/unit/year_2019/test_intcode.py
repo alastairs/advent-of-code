@@ -110,6 +110,10 @@ def test_values_can_be_negative() -> None:
     assert final_state_of([1101, 100, -1, 4, 0]) == [1101, 100, -1, 4, 100 + -1]
 
 
+def test_opcode_8_stores_its_result_in_the_position_given_by_the_third_parameter() -> None:
+    assert outputs_of([EQ, 8, 9, 7, OUT, 7, HALT, 0, 30, 30]) == [1]
+
+
 class TestArithmetic:
     def test_adds_the_values_at_two_addresses(self) -> None:
         assert outputs_of([ADD, 7, 8, 9, OUT, 9, HALT, 20, 30, 0]) == [20 + 30]
@@ -145,9 +149,6 @@ class TestOutput:
 class TestEquals:
     def test_stores_1_if_the_first_parameter_is_equal_to_the_second(self) -> None:
         assert outputs_of([IN, 9, EQ, 9, 10, 9, OUT, 9, HALT, -1, 8], program_input=8) == [1]
-
-    def test_stores_its_result_in_the_position_given_by_the_third_parameter(self) -> None:
-        assert outputs_of([EQ, 8, 9, 7, OUT, 7, HALT, 0, 30, 30]) == [1]
 
     @pytest.mark.parametrize(
         "program",
