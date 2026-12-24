@@ -174,3 +174,7 @@ class TestEquals:
 
 def test_opcode_7_stores_1_if_the_first_parameter_is_less_than_the_second() -> None:
     assert outputs_of([IN, 9, LT, 9, 10, 9, OUT, 9, HALT, -1, 8], program_input=7) == [1]
+
+
+def test_opcode_7_stores_0_if_the_first_parameter_is_not_less_than_the_second() -> None:
+    assert outputs_of([IN, 9, LT, 9, 10, 9, OUT, 9, HALT, -1, 8], program_input=8) == [0]
