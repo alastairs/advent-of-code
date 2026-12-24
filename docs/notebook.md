@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 5 part 2
 
-- Opcode 8's parameters can both be in immediate mode.
 - Opcode 7's second parameter can be in immediate mode.
 - Opcode 5 jumps to its second parameter if its first isn't 0.
 - Opcode 5 does nothing if its first parameter is 0, and the next instruction runs.

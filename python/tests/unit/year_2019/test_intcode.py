@@ -108,6 +108,7 @@ def test_the_last_two_digits_of_an_instruction_are_its_opcode() -> None:
         pytest.param([1002, 7, 5, 8, OUT, 8, HALT, 30, 0], 30 * 5, id="MULT second"),
         pytest.param([108, 5, 7, 8, OUT, 8, HALT, 5, 0], 1, id="EQ first"),
         pytest.param([1008, 7, 5, 8, OUT, 8, HALT, 5, 0], 1, id="EQ second"),
+        pytest.param([1108, 5, 5, 8, OUT, 8, HALT, 30, 0], 1, id="EQ both"),
         pytest.param([107, 5, 7, 8, OUT, 8, HALT, 6, 0], 1, id="LT first"),
     ],
 )
