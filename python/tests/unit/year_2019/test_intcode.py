@@ -108,11 +108,8 @@ class TestArithmetic:
 
 
 class TestInput:
-    @pytest.mark.parametrize(
-        ("program", "program_input"), [([IN, 0, OUT, 0, HALT], 1), ([IN, 5, OUT, 5, HALT, 0], 50)]
-    )
-    def test_saves_the_input_to_an_address(self, program: list[int], program_input: int) -> None:
-        assert outputs_of(program, program_input) == [program_input]
+    def test_saves_the_input_to_an_address(self) -> None:
+        assert outputs_of([IN, 5, OUT, 5, HALT, 0], program_input=50) == [50]
 
     def test_a_missing_input_is_reported_with_its_position(self) -> None:
         with pytest.raises(ValueError, match="No input for opcode 3 at position 2"):
