@@ -10,6 +10,7 @@ ADD: Final = 1
 MULT: Final = 2
 IN: Final = 3
 OUT: Final = 4
+JNZ: Final = 5  # Jump if not zero, which the puzzle calls jump-if-true.
 LT: Final = 7
 EQ: Final = 8
 HALT: Final = 99
@@ -44,7 +45,7 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             _, _, destination = parameters
             memory[destination] = _result_of(instruction, parameters, memory)
             program_counter += 4
-        elif opcode == 5:  # ruff: ignore[magic-value-comparison]
+        elif opcode == JNZ:
             program_counter += 3
         elif opcode == IN:
             memory[parameters[0]] = _required(program_input, program_counter)

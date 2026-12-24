@@ -6,6 +6,7 @@ from year_2019.intcode import (
     EQ,
     HALT,
     IN,
+    JNZ,
     LT,
     MULT,
     OUT,
@@ -206,4 +207,4 @@ class TestLessThan:
 
 
 def test_the_program_carries_on_after_opcode_5() -> None:
-    assert outputs_of([5, 0, 7, OUT, 6, HALT, 50, 3]) == [50]
+    assert outputs_of([JNZ, 0, 7, OUT, 6, HALT, 50, 3]) == [50]
