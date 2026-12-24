@@ -1,4 +1,4 @@
-from operator import add, mul
+from operator import add, eq, lt, mul
 from typing import Final, NewType
 lazy from collections.abc import Callable
 
@@ -14,6 +14,7 @@ LT: Final = 7
 EQ: Final = 8
 HALT: Final = 99
 OPERATIONS: Final[dict[int, Callable[[int, int], int]]] = {ADD: add, MULT: mul}
+COMPARISONS: Final[dict[int, Callable[[int, int], bool]]] = {LT: lt, EQ: eq}
 
 IMMEDIATE: Final = 1
 
@@ -44,13 +45,9 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             _, _, destination = parameters
             memory[destination] = _result_of(instruction, parameters, memory)
             program_counter += 4
-        elif opcode == EQ:
+        elif opcode in COMPARISONS:
             _, _, destination = parameters
-            memory[destination] = _equality_of(parameters, memory)
-            program_counter += 4
-        elif opcode == LT:
-            _, _, destination = parameters
-            memory[destination] = _lesser_of(parameters, memory)
+            memory[destination] = _comparison_of(opcode, parameters, memory)
             program_counter += 4
         elif opcode == IN:
             memory[parameters[0]] = _required(program_input, program_counter)
@@ -79,14 +76,9 @@ def _result_of(instruction: int, parameters: list[int], memory: Memory) -> int:
     return OPERATIONS[instruction % 100](first_value, second_value)
 
 
-def _equality_of(parameters: list[int], memory: Memory) -> int:
+def _comparison_of(opcode: int, parameters: list[int], memory: Memory) -> int:
     first, second, _ = parameters
-    return 1 if memory[first] == memory[second] else 0
-
-
-def _lesser_of(parameters: list[int], memory: Memory) -> int:
-    first, second, _ = parameters
-    return 1 if memory[first] < memory[second] else 0
+    return 1 if COMPARISONS[opcode](memory[first], memory[second]) else 0
 
 
 def _value_of(parameter: int, mode: int, memory: Memory) -> int:
