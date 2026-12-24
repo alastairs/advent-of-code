@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 5 part 2
 
-- Opcode 7's first parameter can be in immediate mode.
 - Opcode 8's second parameter can be in immediate mode.
 - Opcode 8's parameters can both be in immediate mode.
 - Opcode 7's second parameter can be in immediate mode.
