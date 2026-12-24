@@ -26,14 +26,6 @@ def test_time_to_read_lots_of_numbers_grows_in_step_with_their_number() -> None:
     assert slowdown_from_tenfold_input(read_then_halt, "1,") < SUPER_LINEAR_SLOWDOWN
 
 
-def test_a_program_that_only_halts_outputs_nothing() -> None:
-    assert outputs_of([HALT]) == []
-
-
-def test_many_instructions_run_in_turn() -> None:
-    assert outputs_of([OUT, 7, OUT, 8, OUT, 9, HALT, 50, 60, 70]) == [50, 60, 70]
-
-
 @pytest.mark.parametrize("opcode", [pytest.param(ADD, id="ADD"), pytest.param(MULT, id="MULT")])
 def test_the_program_moves_on_by_the_number_of_values_in_each_instruction(opcode: int) -> None:
     assert outputs_of([opcode, 0, 0, 0, OUT, 7, HALT, 50]) == [50]
@@ -121,8 +113,14 @@ class TestInput:
 
 
 class TestOutput:
+    def test_a_program_that_only_halts_outputs_nothing(self) -> None:
+        assert outputs_of([HALT]) == []
+
     def test_outputs_the_value_at_an_address(self) -> None:
         assert outputs_of([OUT, 3, HALT, 50]) == [50]
+
+    def test_many_values_are_output_in_turn(self) -> None:
+        assert outputs_of([OUT, 7, OUT, 8, OUT, 9, HALT, 50, 60, 70]) == [50, 60, 70]
 
 
 class TestEquals:
