@@ -49,7 +49,8 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             memory[destination] = _equality_of(parameters, memory)
             program_counter += 4
         elif opcode == LT:
-            memory[parameters[2]] = 1 if memory[parameters[0]] < memory[parameters[1]] else 0
+            _, _, destination = parameters
+            memory[destination] = _lesser_of(parameters, memory)
             program_counter += 4
         elif opcode == IN:
             memory[parameters[0]] = _required(program_input, program_counter)
@@ -81,6 +82,11 @@ def _result_of(instruction: int, parameters: list[int], memory: Memory) -> int:
 def _equality_of(parameters: list[int], memory: Memory) -> int:
     first, second, _ = parameters
     return 1 if memory[first] == memory[second] else 0
+
+
+def _lesser_of(parameters: list[int], memory: Memory) -> int:
+    first, second, _ = parameters
+    return 1 if memory[first] < memory[second] else 0
 
 
 def _value_of(parameter: int, mode: int, memory: Memory) -> int:
