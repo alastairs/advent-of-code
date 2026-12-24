@@ -40,6 +40,7 @@ max-locals = 10
     "assert",                     # pytest tests use assert
     "implicit-namespace-package", # pytest finds tests without packages
     "magic-value-comparison",     # Expected values are clearest written in place
+    "unused-self",                # Test classes only group tests, so they rarely need self
 ]
 
 [tool.mypy]

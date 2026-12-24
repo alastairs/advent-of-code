@@ -135,22 +135,21 @@ def test_values_can_be_negative() -> None:
     assert final_state_of([1101, 100, -1, 4, 0]) == [1101, 100, -1, 4, 100 + -1]
 
 
-def test_opcode_8_stores_1_if_the_first_parameter_is_equal_to_the_second() -> None:
-    assert outputs_of([IN, 9, EQ, 9, 10, 9, OUT, 9, HALT, -1, 8], program_input=8) == [1]
+class TestEquals:
+    def test_stores_1_if_the_first_parameter_is_equal_to_the_second(self) -> None:
+        assert outputs_of([IN, 9, EQ, 9, 10, 9, OUT, 9, HALT, -1, 8], program_input=8) == [1]
 
+    def test_stores_its_result_in_the_position_given_by_the_third_parameter(self) -> None:
+        assert outputs_of([EQ, 8, 9, 7, OUT, 7, HALT, 0, 30, 30]) == [1]
 
-def test_opcode_8_stores_its_result_in_the_position_given_by_the_third_parameter() -> None:
-    assert outputs_of([EQ, 8, 9, 7, OUT, 7, HALT, 0, 30, 30]) == [1]
-
-
-@pytest.mark.parametrize(
-    "program",
-    [
-        pytest.param([IN, 9, EQ, 9, 10, 9, OUT, 9, HALT, -1, 8], id="smaller first"),
-        pytest.param([IN, 9, EQ, 10, 9, 9, OUT, 9, HALT, -1, 8], id="greater first"),
-    ],
-)
-def test_opcode_8_stores_0_if_the_first_parameter_is_not_equal_to_the_second(
-    program: Program,
-) -> None:
-    assert outputs_of(program, program_input=7) == [0]
+    @pytest.mark.parametrize(
+        "program",
+        [
+            pytest.param([IN, 9, EQ, 9, 10, 9, OUT, 9, HALT, -1, 8], id="smaller first"),
+            pytest.param([IN, 9, EQ, 10, 9, 9, OUT, 9, HALT, -1, 8], id="greater first"),
+        ],
+    )
+    def test_stores_0_if_the_first_parameter_is_not_equal_to_the_second(
+        self, program: Program
+    ) -> None:
+        assert outputs_of(program, program_input=7) == [0]
