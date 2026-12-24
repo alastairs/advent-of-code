@@ -2,13 +2,9 @@ import sys
 from itertools import product
 from typing import Final
 
-from year_2019.intcode import final_state_of
+from year_2019.intcode import final_state_of, program_in
 
 POSSIBLE_INPUTS: Final = range(100)
-
-
-def program_in(puzzle_input: str) -> list[int]:
-    return [int(number) for number in puzzle_input.split(",")]
 
 
 def output_of(program: list[int], noun: int, verb: int) -> int:

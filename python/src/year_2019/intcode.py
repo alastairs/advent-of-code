@@ -16,6 +16,10 @@ OPERATIONS: Final[dict[int, Callable[[int, int], int]]] = {ADD: add, MULT: mul}
 IMMEDIATE: Final = 1
 
 
+def program_in(puzzle_input: str) -> Program:
+    return [int(number) for number in puzzle_input.split(",")]
+
+
 def outputs_of(program: Program, program_input: int | None = None) -> Outputs:
     _, outputs = _run(program, program_input)
     return outputs
