@@ -79,7 +79,8 @@ def _result_of(instruction: int, parameters: list[int], memory: Memory) -> int:
 def _comparison_of(instruction: int, parameters: list[int], memory: Memory) -> int:
     first, second, _ = parameters
     first_value = _value_of(first, mode=instruction // 100, memory=memory)
-    return 1 if COMPARISONS[instruction % 100](first_value, memory[second]) else 0
+    second_value = _value_of(second, mode=instruction // 1000, memory=memory)
+    return 1 if COMPARISONS[instruction % 100](first_value, second_value) else 0
 
 
 def _value_of(parameter: int, mode: int, memory: Memory) -> int:
