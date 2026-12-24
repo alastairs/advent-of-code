@@ -47,7 +47,7 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             program_counter += 4
         elif opcode in COMPARISONS:
             _, _, destination = parameters
-            memory[destination] = _comparison_of(opcode, parameters, memory)
+            memory[destination] = _comparison_of(instruction, parameters, memory)
             program_counter += 4
         elif opcode == IN:
             memory[parameters[0]] = _required(program_input, program_counter)
@@ -76,9 +76,10 @@ def _result_of(instruction: int, parameters: list[int], memory: Memory) -> int:
     return OPERATIONS[instruction % 100](first_value, second_value)
 
 
-def _comparison_of(opcode: int, parameters: list[int], memory: Memory) -> int:
+def _comparison_of(instruction: int, parameters: list[int], memory: Memory) -> int:
     first, second, _ = parameters
-    return 1 if COMPARISONS[opcode](memory[first], memory[second]) else 0
+    first_value = _value_of(first, mode=instruction // 100, memory=memory)
+    return 1 if COMPARISONS[instruction % 100](first_value, memory[second]) else 0
 
 
 def _value_of(parameter: int, mode: int, memory: Memory) -> int:
