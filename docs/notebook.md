@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 5 part 2
 
-- Opcode 8 stores 0 if its first parameter is greater than its second.
 - Opcode 7 stores 1 if its first parameter is less than its second.
 - Opcode 7 stores 0 if it isn't, including when they're equal.
 - Opcode 5 jumps to its second parameter if its first isn't 0.

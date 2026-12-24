@@ -2,6 +2,7 @@ import pytest
 
 from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
 from year_2019.intcode import ADD, EQ, HALT, IN, MULT, OUT, final_state_of, outputs_of, program_in
+lazy from year_2019.intcode import Program
 
 
 def test_a_puzzle_input_of_one_number_is_a_program_of_one_number() -> None:
@@ -142,5 +143,14 @@ def test_opcode_8_stores_its_result_in_the_position_given_by_the_third_parameter
     assert outputs_of([EQ, 8, 9, 7, OUT, 7, HALT, 0, 30, 30]) == [1]
 
 
-def test_opcode_8_stores_0_if_the_first_parameter_is_not_equal_to_the_second() -> None:
-    assert outputs_of([IN, 9, EQ, 9, 10, 9, OUT, 9, HALT, -1, 8], program_input=7) == [0]
+@pytest.mark.parametrize(
+    "program",
+    [
+        pytest.param([IN, 9, EQ, 9, 10, 9, OUT, 9, HALT, -1, 8], id="smaller first"),
+        pytest.param([IN, 9, EQ, 10, 9, 9, OUT, 9, HALT, -1, 8], id="greater first"),
+    ],
+)
+def test_opcode_8_stores_0_if_the_first_parameter_is_not_equal_to_the_second(
+    program: Program,
+) -> None:
+    assert outputs_of(program, program_input=7) == [0]
