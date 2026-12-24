@@ -30,11 +30,6 @@ def test_a_program_that_only_halts_outputs_nothing() -> None:
     assert outputs_of([HALT]) == []
 
 
-@pytest.mark.parametrize(("program", "output"), [([OUT, 3, HALT, 50], 50), ([OUT, 0, HALT], OUT)])
-def test_opcode_4_outputs_the_value_at_an_address(program: list[int], output: int) -> None:
-    assert outputs_of(program) == [output]
-
-
 def test_many_instructions_run_in_turn() -> None:
     assert outputs_of([OUT, 7, OUT, 8, OUT, 9, HALT, 50, 60, 70]) == [50, 60, 70]
 
@@ -86,10 +81,6 @@ def test_the_last_two_digits_of_an_instruction_are_its_opcode() -> None:
     assert outputs_of([101, 0, 0, 0, OUT, 7, HALT, 50]) == [50]
 
 
-def test_a_parameter_in_immediate_mode_is_the_value_itself() -> None:
-    assert outputs_of([104, 3, HALT, 50]) == [3]
-
-
 def test_values_can_be_negative() -> None:
     assert final_state_of([1101, 100, -1, 4, 0]) == [1101, 100, -1, 4, 100 + -1]
 
@@ -130,6 +121,17 @@ class TestInput:
     def test_a_missing_input_is_reported_when_asking_for_the_final_state(self) -> None:
         with pytest.raises(ValueError, match="No input for opcode 3 at position 4"):
             _ = final_state_of([ADD, 0, 0, 0, IN, 0, 0, 0, HALT])
+
+
+class TestOutput:
+    @pytest.mark.parametrize(
+        ("program", "output"), [([OUT, 3, HALT, 50], 50), ([OUT, 0, HALT], OUT)]
+    )
+    def test_outputs_the_value_at_an_address(self, program: list[int], output: int) -> None:
+        assert outputs_of(program) == [output]
+
+    def test_outputs_the_parameter_itself_in_immediate_mode(self) -> None:
+        assert outputs_of([104, 3, HALT, 50]) == [3]
 
 
 class TestEquals:
