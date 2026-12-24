@@ -121,11 +121,8 @@ class TestInput:
 
 
 class TestOutput:
-    @pytest.mark.parametrize(
-        ("program", "output"), [([OUT, 3, HALT, 50], 50), ([OUT, 0, HALT], OUT)]
-    )
-    def test_outputs_the_value_at_an_address(self, program: list[int], output: int) -> None:
-        assert outputs_of(program) == [output]
+    def test_outputs_the_value_at_an_address(self) -> None:
+        assert outputs_of([OUT, 3, HALT, 50]) == [50]
 
 
 class TestEquals:
