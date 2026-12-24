@@ -81,6 +81,20 @@ def test_the_last_two_digits_of_an_instruction_are_its_opcode() -> None:
     assert outputs_of([101, 0, 0, 0, OUT, 7, HALT, 50]) == [50]
 
 
+@pytest.mark.parametrize(
+    ("program", "output"),
+    [
+        pytest.param([104, 3, HALT, 50], 3, id="OUT"),
+        pytest.param([101, 5, 7, 8, OUT, 8, HALT, 30, 0], 5 + 30, id="ADD first"),
+        pytest.param([1101, 5, 7, 8, OUT, 8, HALT, 30, 0], 5 + 7, id="ADD both"),
+        pytest.param([102, 5, 7, 8, OUT, 8, HALT, 30, 0], 5 * 30, id="MULT first"),
+        pytest.param([1002, 7, 5, 8, OUT, 8, HALT, 30, 0], 30 * 5, id="MULT second"),
+    ],
+)
+def test_a_parameter_in_immediate_mode_is_the_value_itself(program: Program, output: int) -> None:
+    assert outputs_of(program) == [output]
+
+
 def test_values_can_be_negative() -> None:
     assert final_state_of([1101, 100, -1, 4, 0]) == [1101, 100, -1, 4, 100 + -1]
 
@@ -89,22 +103,10 @@ class TestAdd:
     def test_adds_the_values_at_two_addresses(self) -> None:
         assert outputs_of([ADD, 7, 8, 9, OUT, 9, HALT, 20, 30, 0]) == [20 + 30]
 
-    def test_the_first_value_can_be_in_immediate_mode(self) -> None:
-        assert outputs_of([101, 5, 7, 8, OUT, 8, HALT, 30, 0]) == [5 + 30]
-
-    def test_both_values_can_be_in_immediate_mode(self) -> None:
-        assert outputs_of([1101, 5, 7, 8, OUT, 8, HALT, 30, 0]) == [5 + 7]
-
 
 class TestMultiply:
     def test_multiplies_the_values_at_two_addresses(self) -> None:
         assert outputs_of([MULT, 7, 8, 9, OUT, 9, HALT, 20, 30, 0]) == [20 * 30]
-
-    def test_the_first_value_can_be_in_immediate_mode(self) -> None:
-        assert outputs_of([102, 5, 7, 8, OUT, 8, HALT, 30, 0]) == [5 * 30]
-
-    def test_the_second_value_can_be_in_immediate_mode(self) -> None:
-        assert outputs_of([1002, 7, 5, 8, OUT, 8, HALT, 30, 0]) == [30 * 5]
 
 
 class TestInput:
@@ -129,9 +131,6 @@ class TestOutput:
     )
     def test_outputs_the_value_at_an_address(self, program: list[int], output: int) -> None:
         assert outputs_of(program) == [output]
-
-    def test_outputs_the_parameter_itself_in_immediate_mode(self) -> None:
-        assert outputs_of([104, 3, HALT, 50]) == [3]
 
 
 class TestEquals:
