@@ -1,7 +1,18 @@
 import pytest
 
 from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
-from year_2019.intcode import ADD, EQ, HALT, IN, MULT, OUT, final_state_of, outputs_of, program_in
+from year_2019.intcode import (
+    ADD,
+    EQ,
+    HALT,
+    IN,
+    LT,
+    MULT,
+    OUT,
+    final_state_of,
+    outputs_of,
+    program_in,
+)
 lazy from year_2019.intcode import Program
 
 
@@ -28,7 +39,12 @@ def test_time_to_read_lots_of_numbers_grows_in_step_with_their_number() -> None:
 
 @pytest.mark.parametrize(
     "opcode",
-    [pytest.param(ADD, id="ADD"), pytest.param(MULT, id="MULT"), pytest.param(EQ, id="EQ"), 7],
+    [
+        pytest.param(ADD, id="ADD"),
+        pytest.param(MULT, id="MULT"),
+        pytest.param(EQ, id="EQ"),
+        pytest.param(LT, id="LT"),
+    ],
 )
 def test_the_program_moves_on_by_the_number_of_values_in_each_instruction(opcode: int) -> None:
     assert outputs_of([opcode, 0, 0, 0, OUT, 7, HALT, 50]) == [50]

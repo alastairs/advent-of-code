@@ -10,6 +10,7 @@ ADD: Final = 1
 MULT: Final = 2
 IN: Final = 3
 OUT: Final = 4
+LT: Final = 7
 EQ: Final = 8
 HALT: Final = 99
 OPERATIONS: Final[dict[int, Callable[[int, int], int]]] = {ADD: add, MULT: mul}
@@ -47,7 +48,7 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             _, _, destination = parameters
             memory[destination] = _equality_of(parameters, memory)
             program_counter += 4
-        elif opcode == 7:  # ruff: ignore[magic-value-comparison]
+        elif opcode == LT:
             program_counter += 4
         elif opcode == IN:
             memory[parameters[0]] = _required(program_input, program_counter)
