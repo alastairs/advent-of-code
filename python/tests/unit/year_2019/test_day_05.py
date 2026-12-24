@@ -10,7 +10,7 @@ def test_the_only_output_is_the_diagnostic_code() -> None:
 
 
 def test_the_last_of_many_outputs_is_the_diagnostic_code() -> None:
-    assert diagnostic_code_of([OUT, 5, OUT, 6, HALT, 0, 9]) == 9
+    assert diagnostic_code_of([OUT, 7, OUT, 8, OUT, 9, HALT, 0, 0, 50]) == 50
 
 
 def test_a_program_with_no_outputs_is_reported_as_having_no_diagnostic_code() -> None:
