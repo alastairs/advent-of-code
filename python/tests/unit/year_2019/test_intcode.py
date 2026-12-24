@@ -132,3 +132,7 @@ def test_both_values_to_add_can_be_in_immediate_mode() -> None:
 
 def test_values_can_be_negative() -> None:
     assert final_state_of([1101, 100, -1, 4, 0]) == [1101, 100, -1, 4, 100 + -1]
+
+
+def test_opcode_8_stores_1_if_the_first_parameter_is_equal_to_the_second() -> None:
+    assert outputs_of([IN, 9, 8, 9, 10, 9, OUT, 9, HALT, -1, 8], program_input=8) == [1]
