@@ -1,7 +1,7 @@
 import pytest
 
 from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
-from year_2019.intcode import ADD, HALT, IN, MULT, OUT, final_state_of, outputs_of, program_in
+from year_2019.intcode import ADD, EQ, HALT, IN, MULT, OUT, final_state_of, outputs_of, program_in
 
 
 def test_a_puzzle_input_of_one_number_is_a_program_of_one_number() -> None:
@@ -135,4 +135,4 @@ def test_values_can_be_negative() -> None:
 
 
 def test_opcode_8_stores_1_if_the_first_parameter_is_equal_to_the_second() -> None:
-    assert outputs_of([IN, 9, 8, 9, 10, 9, OUT, 9, HALT, -1, 8], program_input=8) == [1]
+    assert outputs_of([IN, 9, EQ, 9, 10, 9, OUT, 9, HALT, -1, 8], program_input=8) == [1]
