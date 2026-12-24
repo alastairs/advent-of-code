@@ -24,7 +24,13 @@ def test_a_puzzle_input_of_many_numbers_is_read_in_order() -> None:
     assert program_in(puzzle_input="1,0,99\n") == [1, 0, 99]
 
 
-@pytest.mark.parametrize(("puzzle_input", "bad_text"), [("", "''"), ("1,two,99\n", "'two'")])
+@pytest.mark.parametrize(
+    ("puzzle_input", "bad_text"),
+    [
+        ("", "''"),
+        ("1,two,99\n", "'two'"),
+    ],
+)
 def test_missing_or_bad_numbers_are_reported(puzzle_input: str, bad_text: str) -> None:
     with pytest.raises(ValueError, match=bad_text):
         _ = program_in(puzzle_input)

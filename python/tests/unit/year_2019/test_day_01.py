@@ -38,7 +38,13 @@ def test_no_modules_require_no_fuel() -> None:
     assert total_fuel_for_modules(masses=[]) == 0
 
 
-@pytest.mark.parametrize(("mass", "expected_fuel"), [(12, 2), (1969, 654)])
+@pytest.mark.parametrize(
+    ("mass", "expected_fuel"),
+    [
+        (12, 2),
+        (1969, 654),
+    ],
+)
 def test_one_module_requires_a_third_of_its_mass_rounded_down_less_2(
     mass: int, expected_fuel: int
 ) -> None:
