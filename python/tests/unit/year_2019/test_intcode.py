@@ -110,8 +110,17 @@ def test_values_can_be_negative() -> None:
     assert final_state_of([1101, 100, -1, 4, 0]) == [1101, 100, -1, 4, 100 + -1]
 
 
-def test_opcode_8_stores_its_result_in_the_position_given_by_the_third_parameter() -> None:
-    assert outputs_of([EQ, 8, 9, 7, OUT, 7, HALT, 0, 30, 30]) == [1]
+@pytest.mark.parametrize(
+    "program",
+    [
+        pytest.param([EQ, 8, 9, 7, OUT, 7, HALT, 0, 30, 30], id="EQ"),
+        pytest.param([LT, 8, 9, 7, OUT, 7, HALT, 0, 20, 30], id="LT"),
+    ],
+)
+def test_a_comparison_stores_its_result_in_the_position_given_by_the_third_parameter(
+    program: Program,
+) -> None:
+    assert outputs_of(program) == [1]
 
 
 class TestArithmetic:
@@ -165,7 +174,3 @@ class TestEquals:
 
 def test_opcode_7_stores_1_if_the_first_parameter_is_less_than_the_second() -> None:
     assert outputs_of([IN, 9, LT, 9, 10, 9, OUT, 9, HALT, -1, 8], program_input=7) == [1]
-
-
-def test_opcode_7_stores_its_result_in_the_position_given_by_the_third_parameter() -> None:
-    assert outputs_of([LT, 8, 9, 7, OUT, 7, HALT, 0, 20, 30]) == [1]
