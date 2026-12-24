@@ -13,8 +13,7 @@ OUT: Final = 4
 LT: Final = 7
 EQ: Final = 8
 HALT: Final = 99
-OPERATIONS: Final[dict[int, Callable[[int, int], int]]] = {ADD: add, MULT: mul}
-COMPARISONS: Final[dict[int, Callable[[int, int], bool]]] = {LT: lt, EQ: eq}
+OPERATIONS: Final[dict[int, Callable[[int, int], int]]] = {ADD: add, MULT: mul, LT: lt, EQ: eq}
 
 IMMEDIATE: Final = 1
 
@@ -45,10 +44,6 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             _, _, destination = parameters
             memory[destination] = _result_of(instruction, parameters, memory)
             program_counter += 4
-        elif opcode in COMPARISONS:
-            _, _, destination = parameters
-            memory[destination] = _comparison_of(instruction, parameters, memory)
-            program_counter += 4
         elif opcode == IN:
             memory[parameters[0]] = _required(program_input, program_counter)
             program_counter += 2
@@ -73,15 +68,7 @@ def _result_of(instruction: int, parameters: list[int], memory: Memory) -> int:
     second_mode, first_mode = divmod(instruction // 100, 10)
     first_value = _value_of(first, first_mode, memory)
     second_value = _value_of(second, second_mode, memory)
-    return OPERATIONS[instruction % 100](first_value, second_value)
-
-
-def _comparison_of(instruction: int, parameters: list[int], memory: Memory) -> int:
-    first, second, _ = parameters
-    second_mode, first_mode = divmod(instruction // 100, 10)
-    first_value = _value_of(first, first_mode, memory)
-    second_value = _value_of(second, second_mode, memory)
-    return 1 if COMPARISONS[instruction % 100](first_value, second_value) else 0
+    return int(OPERATIONS[instruction % 100](first_value, second_value))
 
 
 def _value_of(parameter: int, mode: int, memory: Memory) -> int:
