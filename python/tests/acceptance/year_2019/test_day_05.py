@@ -18,7 +18,7 @@ def test_running_day_5_prints_the_diagnostic_code_for_system_1(
     assert answers_from(day_05.__file__, "3,0,4,0,99\n") == ["1"]
 
 
-@pytest.mark.xfail(raises=IndexError, reason="Day 5 part 2 is not finished")
+@pytest.mark.xfail(raises=ValueError, reason="Day 5 part 2 is not finished")
 def test_running_day_5_then_prints_the_diagnostic_code_for_system_5(
     answers_from: Callable[[str, str], list[str]],
 ) -> None:
