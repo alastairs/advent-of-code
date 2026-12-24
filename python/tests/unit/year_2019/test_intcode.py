@@ -44,10 +44,6 @@ def test_the_program_moves_on_by_the_number_of_values_in_each_instruction(opcode
     assert outputs_of([opcode, 0, 0, 0, OUT, 7, HALT, 50]) == [50]
 
 
-def test_opcode_2_multiplies_the_values_at_two_addresses() -> None:
-    assert outputs_of([MULT, 7, 8, 9, OUT, 9, HALT, 20, 30, 0]) == [20 * 30]
-
-
 @pytest.mark.parametrize(
     ("program", "program_input"), [([IN, 0, OUT, 0, HALT], 1), ([IN, 5, OUT, 5, HALT, 0], 50)]
 )
@@ -111,14 +107,6 @@ def test_a_parameter_in_immediate_mode_is_the_value_itself() -> None:
     assert outputs_of([104, 3, HALT, 50]) == [3]
 
 
-def test_the_first_value_to_multiply_can_be_in_immediate_mode() -> None:
-    assert outputs_of([102, 5, 7, 8, OUT, 8, HALT, 30, 0]) == [5 * 30]
-
-
-def test_the_second_value_to_multiply_can_be_in_immediate_mode() -> None:
-    assert outputs_of([1002, 7, 5, 8, OUT, 8, HALT, 30, 0]) == [30 * 5]
-
-
 def test_values_can_be_negative() -> None:
     assert final_state_of([1101, 100, -1, 4, 0]) == [1101, 100, -1, 4, 100 + -1]
 
@@ -132,6 +120,17 @@ class TestAdd:
 
     def test_both_values_can_be_in_immediate_mode(self) -> None:
         assert outputs_of([1101, 5, 7, 8, OUT, 8, HALT, 30, 0]) == [5 + 7]
+
+
+class TestMultiply:
+    def test_multiplies_the_values_at_two_addresses(self) -> None:
+        assert outputs_of([MULT, 7, 8, 9, OUT, 9, HALT, 20, 30, 0]) == [20 * 30]
+
+    def test_the_first_value_can_be_in_immediate_mode(self) -> None:
+        assert outputs_of([102, 5, 7, 8, OUT, 8, HALT, 30, 0]) == [5 * 30]
+
+    def test_the_second_value_can_be_in_immediate_mode(self) -> None:
+        assert outputs_of([1002, 7, 5, 8, OUT, 8, HALT, 30, 0]) == [30 * 5]
 
 
 class TestEquals:
