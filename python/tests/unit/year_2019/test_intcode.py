@@ -203,3 +203,7 @@ class TestLessThan:
     ) -> None:
         program = [IN, 9, LT, 9, 10, 9, OUT, 9, HALT, -1, 8]
         assert outputs_of(program, program_input) == [0]
+
+
+def test_the_program_carries_on_after_opcode_5() -> None:
+    assert outputs_of([5, 0, 7, OUT, 6, HALT, 50, 3]) == [50]

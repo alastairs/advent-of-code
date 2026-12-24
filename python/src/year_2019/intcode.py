@@ -44,6 +44,8 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
             _, _, destination = parameters
             memory[destination] = _result_of(instruction, parameters, memory)
             program_counter += 4
+        elif opcode == 5:  # ruff: ignore[magic-value-comparison]
+            program_counter += 3
         elif opcode == IN:
             memory[parameters[0]] = _required(program_input, program_counter)
             program_counter += 2
