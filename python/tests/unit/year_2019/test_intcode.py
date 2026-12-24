@@ -26,7 +26,10 @@ def test_time_to_read_lots_of_numbers_grows_in_step_with_their_number() -> None:
     assert slowdown_from_tenfold_input(read_then_halt, "1,") < SUPER_LINEAR_SLOWDOWN
 
 
-@pytest.mark.parametrize("opcode", [pytest.param(ADD, id="ADD"), pytest.param(MULT, id="MULT")])
+@pytest.mark.parametrize(
+    "opcode",
+    [pytest.param(ADD, id="ADD"), pytest.param(MULT, id="MULT"), pytest.param(EQ, id="EQ")],
+)
 def test_the_program_moves_on_by_the_number_of_values_in_each_instruction(opcode: int) -> None:
     assert outputs_of([opcode, 0, 0, 0, OUT, 7, HALT, 50]) == [50]
 
