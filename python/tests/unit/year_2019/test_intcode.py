@@ -44,13 +44,6 @@ def test_the_program_moves_on_by_the_number_of_values_in_each_instruction(opcode
     assert outputs_of([opcode, 0, 0, 0, OUT, 7, HALT, 50]) == [50]
 
 
-@pytest.mark.parametrize(
-    ("program", "program_input"), [([IN, 0, OUT, 0, HALT], 1), ([IN, 5, OUT, 5, HALT, 0], 50)]
-)
-def test_opcode_3_saves_the_input_to_an_address(program: list[int], program_input: int) -> None:
-    assert outputs_of(program, program_input) == [program_input]
-
-
 def test_running_a_program_leaves_the_original_unchanged() -> None:
     program = [IN, 0, HALT]
 
@@ -64,18 +57,8 @@ def test_an_unknown_opcode_is_reported_with_its_position() -> None:
         _ = outputs_of([OUT, 0, 98])
 
 
-def test_a_missing_input_is_reported_with_its_position() -> None:
-    with pytest.raises(ValueError, match="No input for opcode 3 at position 2"):
-        _ = outputs_of([OUT, 0, IN, 0, HALT])
-
-
 def test_many_instructions_run_in_turn_including_ones_changed_by_earlier_instructions() -> None:
     assert final_state_of([ADD, 1, 1, 4, HALT, 5, 6, 0, HALT]) == [30, 1, 1, 4, MULT, 5, 6, 0, HALT]
-
-
-def test_a_missing_input_is_reported_when_asking_for_the_final_state() -> None:
-    with pytest.raises(ValueError, match="No input for opcode 3 at position 4"):
-        _ = final_state_of([ADD, 0, 0, 0, IN, 0, 0, 0, HALT])
 
 
 def test_time_to_run_lots_of_instructions_grows_in_step_with_their_number() -> None:
@@ -131,6 +114,22 @@ class TestMultiply:
 
     def test_the_second_value_can_be_in_immediate_mode(self) -> None:
         assert outputs_of([1002, 7, 5, 8, OUT, 8, HALT, 30, 0]) == [30 * 5]
+
+
+class TestInput:
+    @pytest.mark.parametrize(
+        ("program", "program_input"), [([IN, 0, OUT, 0, HALT], 1), ([IN, 5, OUT, 5, HALT, 0], 50)]
+    )
+    def test_saves_the_input_to_an_address(self, program: list[int], program_input: int) -> None:
+        assert outputs_of(program, program_input) == [program_input]
+
+    def test_a_missing_input_is_reported_with_its_position(self) -> None:
+        with pytest.raises(ValueError, match="No input for opcode 3 at position 2"):
+            _ = outputs_of([OUT, 0, IN, 0, HALT])
+
+    def test_a_missing_input_is_reported_when_asking_for_the_final_state(self) -> None:
+        with pytest.raises(ValueError, match="No input for opcode 3 at position 4"):
+            _ = final_state_of([ADD, 0, 0, 0, IN, 0, 0, 0, HALT])
 
 
 class TestEquals:
