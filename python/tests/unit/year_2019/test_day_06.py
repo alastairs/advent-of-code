@@ -1,3 +1,5 @@
+import pytest
+
 from year_2019.day_06 import number_of_orbits_by
 
 
@@ -14,3 +16,8 @@ def test_an_object_indirectly_orbits_everything_between_it_and_com() -> None:
     COM - B - C - D
     """
     assert number_of_orbits_by("D", {"D": "C", "C": "B", "B": "COM"}) == 3
+
+
+def test_an_object_whose_orbits_do_not_lead_back_to_com_is_reported() -> None:
+    with pytest.raises(KeyError, match="C"):
+        _ = number_of_orbits_by("D", {"D": "C", "B": "COM"})
