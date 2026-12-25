@@ -40,3 +40,7 @@ def test_the_total_adds_up_the_orbits_of_every_object_in_the_map() -> None:
 
 def test_an_empty_puzzle_input_has_no_orbits() -> None:
     assert orbit_map_in(puzzle_input="") == {}
+
+
+def test_the_object_after_the_bracket_orbits_the_one_before_it() -> None:
+    assert orbit_map_in(puzzle_input="AAA)BBB\n") == {"BBB": "AAA"}

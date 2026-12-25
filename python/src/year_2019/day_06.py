@@ -17,7 +17,8 @@ def total_number_of_orbits(orbit_map: OrbitMap) -> int:
     return sum(number_of_orbits_by(name, orbit_map) for name in orbit_map)
 
 
-def orbit_map_in(
-    puzzle_input: str,  # ruff: ignore[unused-function-parameter]
-) -> OrbitMap:
+def orbit_map_in(puzzle_input: str) -> OrbitMap:
+    if puzzle_input:
+        orbited, orbiting = puzzle_input.strip().split(")")
+        return {orbiting: orbited}
     return {}
