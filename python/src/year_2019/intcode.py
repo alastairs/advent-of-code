@@ -51,6 +51,14 @@ class Instruction:
     modes: int
     parameters: list[int]
 
+    @property
+    def first_mode(self) -> int:
+        return self.modes % 10
+
+    @property
+    def second_mode(self) -> int:
+        return self.modes // 10
+
 
 @dataclass(frozen=True, slots=True)
 class Operation:
@@ -101,8 +109,8 @@ def _calculate(
 
 def _jump_if(test: Callable[[int], bool], computer: Computer, instruction: Instruction) -> None:
     condition, target = instruction.parameters
-    if test(computer.value_of(condition, instruction.modes % 10)):
-        computer.program_counter = computer.value_of(target, instruction.modes // 10)
+    if test(computer.value_of(condition, instruction.first_mode)):
+        computer.program_counter = computer.value_of(target, instruction.second_mode)
 
 
 def _is_not_zero(value: int) -> bool:
