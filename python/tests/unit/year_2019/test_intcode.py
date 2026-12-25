@@ -115,16 +115,28 @@ def test_the_last_two_digits_of_an_instruction_are_its_opcode() -> None:
         pytest.param([107, 5, 7, 8, OUT, 8, HALT, 6, 0], 1, id="LT first"),
         pytest.param([1007, 7, 5, 8, OUT, 8, HALT, 6, 0], 0, id="LT second"),
         pytest.param([1107, 5, 7, 8, OUT, 8, HALT, 0, 0], 1, id="LT both"),
-        pytest.param([105, 8, 9, OUT, 10, OUT, 11, HALT, 0, 5, 20, 30], 30, id="JNZ first"),
-        pytest.param([1005, 9, 6, HALT, OUT, 10, OUT, 11, HALT, 2, 20, 30], 30, id="JNZ second"),
-        pytest.param([1105, 8, 5, OUT, 9, OUT, 10, HALT, 0, 20, 30], 30, id="JNZ both"),
-        pytest.param([106, 0, 8, OUT, 9, OUT, 10, HALT, 5, 20, 30], 30, id="JZ first"),
-        pytest.param([1006, 9, 6, HALT, OUT, 10, OUT, 11, HALT, 0, 20, 30], 30, id="JZ second"),
-        pytest.param([1106, 0, 5, OUT, 8, OUT, 9, HALT, 20, 30], 30, id="JZ both"),
     ],
 )
 def test_a_parameter_in_immediate_mode_is_the_value_itself(program: Program, output: int) -> None:
     assert outputs_of(program) == [output]
+
+
+@pytest.mark.parametrize(
+    ("instruction", "first", "second"),
+    [
+        pytest.param(100 + JNZ, 10, 9, id="JNZ first"),
+        pytest.param(1000 + JNZ, 9, 6, id="JNZ second"),
+        pytest.param(1100 + JNZ, 10, 6, id="JNZ both"),
+        pytest.param(100 + JZ, 0, 9, id="JZ first"),
+        pytest.param(1000 + JZ, 10, 6, id="JZ second"),
+        pytest.param(1100 + JZ, 0, 6, id="JZ both"),
+    ],
+)
+def test_a_jump_uses_a_parameter_in_immediate_mode_as_the_value_itself(
+    instruction: int, first: int, second: int
+) -> None:
+    program = [instruction, first, second, HALT, OUT, 11, OUT, 12, HALT, 6, 0, 20, 30]
+    assert outputs_of(program) == [30]
 
 
 def test_values_can_be_negative() -> None:
