@@ -1,11 +1,8 @@
 lazy from collections.abc import Callable
 
-import pytest
-
 from year_2019 import day_06
 
 
-@pytest.mark.xfail(raises=AssertionError, reason="Day 6 part 1 is not finished")
 def test_running_day_6_prints_the_total_number_of_direct_and_indirect_orbits(
     answers_from: Callable[[str, str], list[str]],
 ) -> None:

@@ -1,3 +1,4 @@
+import sys
 from typing import Final
 
 type OrbitMap = dict[str, str]
@@ -20,3 +21,7 @@ def total_number_of_orbits(orbit_map: OrbitMap) -> int:
 def orbit_map_in(puzzle_input: str) -> OrbitMap:
     orbits = (line.split(")") for line in puzzle_input.splitlines())
     return {orbiting: orbited for orbited, orbiting in orbits}
+
+
+if __name__ == "__main__":
+    print(total_number_of_orbits(orbit_map_in(sys.stdin.read())))  # ruff: ignore[print]
