@@ -101,23 +101,26 @@ def test_the_last_two_digits_of_an_instruction_are_its_opcode() -> None:
 
 
 @pytest.mark.parametrize(
-    ("program", "output"),
+    ("modes", "first", "second"),
     [
-        pytest.param([101, 5, 7, 8, OUT, 8, HALT, 30, 0], 5 + 30, id="ADD first"),
-        pytest.param([1001, 7, 5, 8, OUT, 8, HALT, 30, 0], 30 + 5, id="ADD second"),
-        pytest.param([1101, 5, 7, 8, OUT, 8, HALT, 30, 0], 5 + 7, id="ADD both"),
-        pytest.param([102, 5, 7, 8, OUT, 8, HALT, 30, 0], 5 * 30, id="MULT first"),
-        pytest.param([1002, 7, 5, 8, OUT, 8, HALT, 30, 0], 30 * 5, id="MULT second"),
-        pytest.param([1102, 5, 7, 8, OUT, 8, HALT, 30, 0], 5 * 7, id="MULT both"),
-        pytest.param([108, 5, 7, 8, OUT, 8, HALT, 5, 0], 1, id="EQ first"),
-        pytest.param([1008, 7, 5, 8, OUT, 8, HALT, 5, 0], 1, id="EQ second"),
-        pytest.param([1108, 5, 5, 8, OUT, 8, HALT, 30, 0], 1, id="EQ both"),
-        pytest.param([107, 5, 7, 8, OUT, 8, HALT, 6, 0], 1, id="LT first"),
-        pytest.param([1007, 7, 5, 8, OUT, 8, HALT, 6, 0], 0, id="LT second"),
-        pytest.param([1107, 5, 7, 8, OUT, 8, HALT, 0, 0], 1, id="LT both"),
+        pytest.param(100, 7, 7, id="first"),
+        pytest.param(1000, 8, 8, id="second"),
+        pytest.param(1100, 7, 8, id="both"),
     ],
 )
-def test_a_parameter_in_immediate_mode_is_the_value_itself(program: Program, output: int) -> None:
+@pytest.mark.parametrize(
+    ("opcode", "output"),
+    [
+        pytest.param(ADD, 7 + 8, id="ADD"),
+        pytest.param(MULT, 7 * 8, id="MULT"),
+        pytest.param(LT, 1, id="LT"),
+        pytest.param(EQ, 0, id="EQ"),
+    ],
+)
+def test_a_calculation_uses_a_parameter_in_immediate_mode_as_the_value_itself(
+    opcode: int, output: int, modes: int, first: int, second: int
+) -> None:
+    program = [modes + opcode, first, second, 9, OUT, 9, HALT, 8, 7, 0]
     assert outputs_of(program) == [output]
 
 
