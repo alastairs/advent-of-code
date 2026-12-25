@@ -54,7 +54,6 @@ class Instruction:
 
 @dataclass(frozen=True, slots=True)
 class Operation:
-    opcode: int
     size: int
     run: Callable[[Computer, Instruction], None]
 
@@ -107,15 +106,12 @@ def _jump_if_not_zero(computer: Computer, instruction: Instruction) -> None:
 
 
 INSTRUCTION_SET: Final = {
-    operation.opcode: operation
-    for operation in (
-        Operation(ADD, size=4, run=partial(_calculate, add)),
-        Operation(MULT, size=4, run=partial(_calculate, mul)),
-        Operation(IN, size=2, run=_save_input),
-        Operation(OUT, size=2, run=_output),
-        Operation(JNZ, size=3, run=_jump_if_not_zero),
-        Operation(JZ, size=3, run=lambda _computer, _instruction: None),
-        Operation(LT, size=4, run=partial(_calculate, lt)),
-        Operation(EQ, size=4, run=partial(_calculate, eq)),
-    )
+    ADD: Operation(size=4, run=partial(_calculate, add)),
+    MULT: Operation(size=4, run=partial(_calculate, mul)),
+    IN: Operation(size=2, run=_save_input),
+    OUT: Operation(size=2, run=_output),
+    JNZ: Operation(size=3, run=_jump_if_not_zero),
+    JZ: Operation(size=3, run=lambda _computer, _instruction: None),
+    LT: Operation(size=4, run=partial(_calculate, lt)),
+    EQ: Operation(size=4, run=partial(_calculate, eq)),
 }
