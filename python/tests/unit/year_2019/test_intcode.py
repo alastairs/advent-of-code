@@ -7,6 +7,7 @@ from year_2019.intcode import (
     HALT,
     IN,
     JNZ,
+    JZ,
     LT,
     MULT,
     OUT,
@@ -210,7 +211,7 @@ class TestLessThan:
     "opcode",
     [
         pytest.param(JNZ, id="JNZ"),
-        pytest.param(6, id="opcode 6"),
+        pytest.param(JZ, id="JZ"),
     ],
 )
 def test_the_program_carries_on_after_each_jump_instruction(opcode: int) -> None:

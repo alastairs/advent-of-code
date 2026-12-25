@@ -13,6 +13,7 @@ MULT: Final = 2
 IN: Final = 3
 OUT: Final = 4
 JNZ: Final = 5  # Jump if not zero, which the puzzle calls jump-if-true.
+JZ: Final = 6  # Jump if zero, which the puzzle calls jump-if-false.
 LT: Final = 7
 EQ: Final = 8
 HALT: Final = 99
@@ -113,7 +114,7 @@ INSTRUCTION_SET: Final = {
         Operation(IN, size=2, run=_save_input),
         Operation(OUT, size=2, run=_output),
         Operation(JNZ, size=3, run=_jump_if_not_zero),
-        Operation(6, size=3, run=lambda _computer, _instruction: None),
+        Operation(JZ, size=3, run=lambda _computer, _instruction: None),
         Operation(LT, size=4, run=partial(_calculate, lt)),
         Operation(EQ, size=4, run=partial(_calculate, eq)),
     )
