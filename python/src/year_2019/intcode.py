@@ -106,10 +106,9 @@ def _output(computer: Computer, instruction: Instruction) -> None:
 def _calculate(
     calculation: Callable[[int, int], int], computer: Computer, instruction: Instruction
 ) -> None:
-    first, second, destination = instruction.parameters
-    first_value = computer.value_of(first, instruction.first_mode)
-    second_value = computer.value_of(second, instruction.second_mode)
-    computer.memory[destination] = int(calculation(first_value, second_value))
+    *_, destination = instruction.parameters
+    result = calculation(computer.first_value(instruction), computer.second_value(instruction))
+    computer.memory[destination] = int(result)
 
 
 def _jump_if(test: Callable[[int], bool], computer: Computer, instruction: Instruction) -> None:
