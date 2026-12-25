@@ -1,8 +1,6 @@
 from typing import Final
 lazy from collections.abc import Callable
 
-import pytest
-
 from year_2019 import day_05
 
 COMPARE_INPUT_TO_5: Final = (
@@ -15,10 +13,9 @@ COMPARE_INPUT_TO_5: Final = (
 def test_running_day_5_prints_the_diagnostic_code_for_system_1(
     answers_from: Callable[[str, str], list[str]],
 ) -> None:
-    assert answers_from(day_05.__file__, "3,0,4,0,99\n") == ["1"]
+    assert answers_from(day_05.__file__, "3,0,4,0,99\n")[0] == "1"
 
 
-@pytest.mark.xfail(raises=AssertionError, reason="Day 5 part 2 is not finished")
 def test_running_day_5_then_prints_the_diagnostic_code_for_system_5(
     answers_from: Callable[[str, str], list[str]],
 ) -> None:

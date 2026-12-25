@@ -20,4 +20,6 @@ def diagnostic_code_of(program: Program, program_input: int = AIR_CONDITIONER) -
 
 
 if __name__ == "__main__":
-    print(diagnostic_code_of(program_in(sys.stdin.read())))  # ruff: ignore[print]
+    program = program_in(sys.stdin.read())
+    print(diagnostic_code_of(program))  # ruff: ignore[print]
+    print(diagnostic_code_of(program, program_input=5))  # ruff: ignore[print]

@@ -5,9 +5,7 @@
 Behaviours we know we'll need to test, in order. Take the next one from the top, and add new ones
 wherever they belong.
 
-### 2019 day 5 part 2
-
-- Running day 5 then prints the diagnostic code for system 5. Its acceptance test is waiting.
+Nothing yet.
 
 ## Deferred work
 
