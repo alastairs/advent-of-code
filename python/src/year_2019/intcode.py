@@ -101,9 +101,8 @@ def _calculate(
     calculation: Callable[[int, int], int], computer: Computer, instruction: Instruction
 ) -> None:
     first, second, destination = instruction.parameters
-    second_mode, first_mode = divmod(instruction.modes, 10)
-    first_value = computer.value_of(first, first_mode)
-    second_value = computer.value_of(second, second_mode)
+    first_value = computer.value_of(first, instruction.first_mode)
+    second_value = computer.value_of(second, instruction.second_mode)
     computer.memory[destination] = int(calculation(first_value, second_value))
 
 
