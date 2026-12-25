@@ -18,6 +18,12 @@ def total_number_of_orbits(orbit_map: OrbitMap) -> int:
     return sum(number_of_orbits_by(name, orbit_map) for name in orbit_map)
 
 
+def fewest_transfers_to_santa(
+    orbit_map: OrbitMap,  # ruff: ignore[unused-function-parameter]
+) -> int:
+    return 0
+
+
 def read_orbits(puzzle_input: str) -> OrbitMap:
     orbits = (line.split(")") for line in puzzle_input.splitlines())
     return {orbiting: orbited for orbited, orbiting in orbits}
