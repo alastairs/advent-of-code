@@ -2,10 +2,10 @@ from dataclasses import dataclass, field
 from functools import partial
 from operator import add, eq, lt, mul
 from typing import Final, NewType
-lazy from collections.abc import Callable, Mapping
+lazy from collections.abc import Callable, Mapping, Sequence
 
 type Program = list[int]
-type Inputs = list[int]
+type Inputs = Sequence[int]
 Memory = NewType("Memory", list[int])
 Outputs = NewType("Outputs", list[int])
 
@@ -26,7 +26,7 @@ IMMEDIATE: Final = 1
 class Computer:
     instruction_set: Mapping[int, Operation]
     memory: Memory
-    inputs: Inputs | None
+    inputs: list[int]
     outputs: Outputs = field(default_factory=lambda: Outputs([]))
     program_counter: int = 0
 
@@ -77,17 +77,16 @@ def program_in(puzzle_input: str) -> Program:
     return [int(number) for number in puzzle_input.split(",")]
 
 
-def outputs_of(program: Program, inputs: Inputs | None = None) -> Outputs:
+def outputs_of(program: Program, inputs: Inputs = ()) -> Outputs:
     return _run(program, inputs).outputs
 
 
 def final_state_of(program: Program) -> Memory:
-    return _run(program, inputs=None).memory
+    return _run(program, inputs=()).memory
 
 
-def _run(program: Program, inputs: Inputs | None) -> Computer:
-    own_inputs = inputs.copy() if inputs else None
-    computer = Computer(INSTRUCTION_SET, Memory(program.copy()), own_inputs)
+def _run(program: Program, inputs: Inputs) -> Computer:
+    computer = Computer(INSTRUCTION_SET, Memory(program.copy()), list(inputs))
     computer.run()
     return computer
 
