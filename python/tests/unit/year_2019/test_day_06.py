@@ -75,3 +75,13 @@ def test_moving_to_an_object_that_orbits_yours_is_a_transfer() -> None:
         YOU
     """
     assert fewest_transfers_to_santa({"B": "COM", "YOU": "COM", "SAN": "B"}) == 1
+
+
+def test_santa_can_be_on_another_branch_of_the_map() -> None:
+    """
+            C - YOU
+           /
+    COM - B - D - SAN
+    """
+    orbit_map = {"B": "COM", "C": "B", "D": "B", "YOU": "C", "SAN": "D"}
+    assert fewest_transfers_to_santa(orbit_map) == 2

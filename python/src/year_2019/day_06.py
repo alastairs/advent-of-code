@@ -23,7 +23,9 @@ def total_number_of_orbits(orbit_map: OrbitMap) -> int:
 
 
 def fewest_transfers_to_santa(orbit_map: OrbitMap) -> int:
-    return abs(number_of_orbits_by("YOU", orbit_map) - number_of_orbits_by("SAN", orbit_map))
+    orbited_by_you = set(_objects_orbited_by("YOU", orbit_map))
+    orbited_by_santa = set(_objects_orbited_by("SAN", orbit_map))
+    return len(orbited_by_you ^ orbited_by_santa)
 
 
 def read_orbits(puzzle_input: str) -> OrbitMap:
