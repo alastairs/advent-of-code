@@ -14,7 +14,7 @@ JNZ: Final = 5  # Jump if not zero, which the puzzle calls jump-if-true.
 LT: Final = 7
 EQ: Final = 8
 HALT: Final = 99
-OPERATIONS: Final[dict[int, Callable[[int, int], int]]] = {ADD: add, MULT: mul, LT: lt, EQ: eq}
+CALCULATIONS: Final[dict[int, Callable[[int, int], int]]] = {ADD: add, MULT: mul, LT: lt, EQ: eq}
 
 IMMEDIATE: Final = 1
 
@@ -41,7 +41,7 @@ def _run(program: Program, program_input: int | None) -> tuple[Memory, Outputs]:
         instruction = memory[program_counter]
         opcode = instruction % 100
         parameters = memory[program_counter + 1 : program_counter + 4]
-        if opcode in OPERATIONS:
+        if opcode in CALCULATIONS:
             _, _, destination = parameters
             memory[destination] = _result_of(instruction, parameters, memory)
             program_counter += 4
@@ -71,7 +71,7 @@ def _result_of(instruction: int, parameters: list[int], memory: Memory) -> int:
     second_mode, first_mode = divmod(instruction // 100, 10)
     first_value = _value_of(first, first_mode, memory)
     second_value = _value_of(second, second_mode, memory)
-    return int(OPERATIONS[instruction % 100](first_value, second_value))
+    return int(CALCULATIONS[instruction % 100](first_value, second_value))
 
 
 def _position_after_jump(parameters: list[int], memory: Memory, program_counter: int) -> int:
