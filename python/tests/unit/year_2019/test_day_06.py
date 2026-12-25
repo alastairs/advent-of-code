@@ -7,3 +7,10 @@ def test_com_orbits_nothing() -> None:
 
 def test_an_object_orbiting_com_has_one_orbit() -> None:
     assert number_of_orbits_by("B", {"B": "COM"}) == 1
+
+
+def test_an_object_indirectly_orbits_everything_between_it_and_com() -> None:
+    """
+    COM - B - C - D
+    """
+    assert number_of_orbits_by("D", {"D": "C", "C": "B", "B": "COM"}) == 3
