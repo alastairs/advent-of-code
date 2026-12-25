@@ -1,3 +1,6 @@
+from functools import partial
+from typing import Final
+
 import pytest
 
 from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
@@ -16,6 +19,10 @@ from year_2019.intcode import (
     program_in,
 )
 lazy from year_2019.intcode import Program
+
+FIRST_IMMEDIATE: Final = partial(pytest.param, 100, id="first")
+SECOND_IMMEDIATE: Final = partial(pytest.param, 1000, id="second")
+BOTH_IMMEDIATE: Final = partial(pytest.param, 1100, id="both")
 
 
 def test_a_puzzle_input_of_one_number_is_a_program_of_one_number() -> None:
@@ -104,9 +111,9 @@ def test_the_last_two_digits_of_an_instruction_are_its_opcode() -> None:
     ("modes", "first", "second"),
     [
         # Position 7 holds 8 and position 8 holds 7, so every row uses "7 and 8".
-        pytest.param(100, 7, 7, id="first"),
-        pytest.param(1000, 8, 8, id="second"),
-        pytest.param(1100, 7, 8, id="both"),
+        FIRST_IMMEDIATE(7, 7),
+        SECOND_IMMEDIATE(8, 8),
+        BOTH_IMMEDIATE(7, 8),
     ],
 )
 @pytest.mark.parametrize(
@@ -238,9 +245,9 @@ class TestJumpIfNotZero:
         ("modes", "first", "second"),
         [
             # Position 9 holds 6 and position 11 holds 10, so every row uses "10 and 6".
-            pytest.param(100, 10, 9, id="first"),
-            pytest.param(1000, 11, 6, id="second"),
-            pytest.param(1100, 10, 6, id="both"),
+            FIRST_IMMEDIATE(10, 9),
+            SECOND_IMMEDIATE(11, 6),
+            BOTH_IMMEDIATE(10, 6),
         ],
     )
     def test_uses_a_parameter_in_immediate_mode_as_the_value_itself(
@@ -261,9 +268,9 @@ class TestJumpIfZero:
         ("modes", "first", "second"),
         [
             # Position 9 holds 6 and position 10 holds 0, so every row uses "0 and 6".
-            pytest.param(100, 0, 9, id="first"),
-            pytest.param(1000, 10, 6, id="second"),
-            pytest.param(1100, 0, 6, id="both"),
+            FIRST_IMMEDIATE(0, 9),
+            SECOND_IMMEDIATE(10, 6),
+            BOTH_IMMEDIATE(0, 6),
         ],
     )
     def test_uses_a_parameter_in_immediate_mode_as_the_value_itself(
