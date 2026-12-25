@@ -1,6 +1,6 @@
 import pytest
 
-from year_2019.day_06 import number_of_orbits_by, orbit_map_in, total_number_of_orbits
+from year_2019.day_06 import number_of_orbits_by, read_orbits, total_number_of_orbits
 
 
 def test_com_orbits_nothing() -> None:
@@ -39,12 +39,12 @@ def test_the_total_adds_up_the_orbits_of_every_object_in_the_map() -> None:
 
 
 def test_an_empty_puzzle_input_has_no_orbits() -> None:
-    assert orbit_map_in(puzzle_input="") == {}
+    assert read_orbits(puzzle_input="") == {}
 
 
 def test_the_object_after_the_bracket_orbits_the_one_before_it() -> None:
-    assert orbit_map_in(puzzle_input="AAA)BBB\n") == {"BBB": "AAA"}
+    assert read_orbits(puzzle_input="AAA)BBB\n") == {"BBB": "AAA"}
 
 
 def test_each_line_of_the_puzzle_input_is_an_orbit() -> None:
-    assert orbit_map_in(puzzle_input="COM)B\nB)C\nC)D\n") == {"B": "COM", "C": "B", "D": "C"}
+    assert read_orbits(puzzle_input="COM)B\nB)C\nC)D\n") == {"B": "COM", "C": "B", "D": "C"}

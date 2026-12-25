@@ -18,10 +18,10 @@ def total_number_of_orbits(orbit_map: OrbitMap) -> int:
     return sum(number_of_orbits_by(name, orbit_map) for name in orbit_map)
 
 
-def orbit_map_in(puzzle_input: str) -> OrbitMap:
+def read_orbits(puzzle_input: str) -> OrbitMap:
     orbits = (line.split(")") for line in puzzle_input.splitlines())
     return {orbiting: orbited for orbited, orbiting in orbits}
 
 
 if __name__ == "__main__":
-    print(total_number_of_orbits(orbit_map_in(sys.stdin.read())))  # ruff: ignore[print]
+    print(total_number_of_orbits(read_orbits(sys.stdin.read())))  # ruff: ignore[print]
