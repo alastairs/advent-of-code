@@ -7,8 +7,8 @@ lazy from year_2019.intcode import Program
 AIR_CONDITIONER: Final = 1
 
 
-def diagnostic_code_of(program: Program) -> int:
-    outputs = outputs_of(program, program_input=AIR_CONDITIONER)
+def diagnostic_code_of(program: Program, program_input: int = AIR_CONDITIONER) -> int:
+    outputs = outputs_of(program, program_input)
     if not outputs:
         message = "No diagnostic code"
         raise ValueError(message)

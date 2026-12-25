@@ -22,6 +22,10 @@ def test_the_program_is_given_1_as_its_input() -> None:
     assert diagnostic_code_of([IN, 0, OUT, 0, HALT]) == 1
 
 
+def test_the_program_can_be_given_5_as_its_input() -> None:
+    assert diagnostic_code_of([IN, 0, OUT, 0, HALT], program_input=5) == 5
+
+
 @pytest.mark.parametrize(
     "program",
     [

@@ -7,9 +7,9 @@ wherever they belong.
 
 ### 2019 day 5 part 2
 
-- The diagnostic program can be given 5, the ID of the thermal radiator controller, as its input.
 - Running day 5 then prints the diagnostic code for system 5. Its acceptance test is waiting.
 
 ## Deferred work
 
-Nothing yet.
+- Remove the default input of 1 from `diagnostic_code_of`, so that callers always say which input they
+  want. It's waiting for day 5 to print both answers, which will show whether anything needs it.
