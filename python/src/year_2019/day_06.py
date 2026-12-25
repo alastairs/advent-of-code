@@ -7,11 +7,15 @@ CENTER_OF_MASS: Final = "COM"
 
 
 def number_of_orbits_by(name: str, orbit_map: OrbitMap) -> int:
-    orbits = 0
+    return len(_objects_orbited_by(name, orbit_map))
+
+
+def _objects_orbited_by(name: str, orbit_map: OrbitMap) -> list[str]:
+    orbited: list[str] = []
     while name != CENTER_OF_MASS:
         name = orbit_map[name]
-        orbits += 1
-    return orbits
+        orbited.append(name)
+    return orbited
 
 
 def total_number_of_orbits(orbit_map: OrbitMap) -> int:
