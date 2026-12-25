@@ -39,6 +39,9 @@ class Computer:
             parameters = self.memory[position + 1 : self.program_counter]
             operation.run(self, Instruction(position, modes, parameters))
 
+    def value_of(self, parameter: int, mode: int) -> int:
+        return parameter if mode == IMMEDIATE else self.memory[parameter]
+
 
 @dataclass(frozen=True, slots=True)
 class Instruction:
@@ -82,7 +85,7 @@ def _save_input(computer: Computer, instruction: Instruction) -> None:
 
 def _output(computer: Computer, instruction: Instruction) -> None:
     [parameter] = instruction.parameters
-    computer.outputs.append(_value_of(parameter, instruction.modes, computer.memory))
+    computer.outputs.append(computer.value_of(parameter, instruction.modes))
 
 
 def _calculate(
@@ -90,8 +93,8 @@ def _calculate(
 ) -> None:
     first, second, destination = instruction.parameters
     second_mode, first_mode = divmod(instruction.modes, 10)
-    first_value = _value_of(first, first_mode, computer.memory)
-    second_value = _value_of(second, second_mode, computer.memory)
+    first_value = computer.value_of(first, first_mode)
+    second_value = computer.value_of(second, second_mode)
     computer.memory[destination] = int(calculation(first_value, second_value))
 
 
@@ -99,10 +102,6 @@ def _jump_if_not_zero(computer: Computer, instruction: Instruction) -> None:
     condition, target = instruction.parameters
     if computer.memory[condition] != 0:
         computer.program_counter = computer.memory[target]
-
-
-def _value_of(parameter: int, mode: int, memory: Memory) -> int:
-    return parameter if mode == IMMEDIATE else memory[parameter]
 
 
 OPERATIONS: Final = {
