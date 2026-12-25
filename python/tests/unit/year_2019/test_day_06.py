@@ -57,3 +57,12 @@ def test_each_line_of_the_puzzle_input_is_an_orbit() -> None:
 
 def test_reaching_santa_takes_no_transfers_when_already_orbiting_the_same_object() -> None:
     assert fewest_transfers_to_santa({"YOU": "COM", "SAN": "COM"}) == 0
+
+
+def test_moving_to_the_object_that_yours_orbits_is_a_transfer() -> None:
+    """
+    COM - B - YOU
+       \\
+        SAN
+    """
+    assert fewest_transfers_to_santa({"B": "COM", "YOU": "B", "SAN": "COM"}) == 1
