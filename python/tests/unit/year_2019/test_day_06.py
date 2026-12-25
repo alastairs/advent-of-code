@@ -25,3 +25,7 @@ def test_an_object_whose_orbits_do_not_lead_back_to_com_is_reported() -> None:
 
 def test_a_map_with_no_orbits_has_a_total_of_0() -> None:
     assert total_number_of_orbits({}) == 0
+
+
+def test_a_map_with_one_orbit_has_a_total_of_1() -> None:
+    assert total_number_of_orbits({"B": "COM"}) == 1
