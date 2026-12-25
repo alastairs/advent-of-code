@@ -105,13 +105,18 @@ def _jump_if_not_zero(computer: Computer, instruction: Instruction) -> None:
         computer.program_counter = computer.memory[target]
 
 
+def _jump(computer: Computer, instruction: Instruction) -> None:
+    _, target = instruction.parameters
+    computer.program_counter = computer.memory[target]
+
+
 INSTRUCTION_SET: Final = {
     ADD: Operation(size=4, run=partial(_calculate, add)),
     MULT: Operation(size=4, run=partial(_calculate, mul)),
     IN: Operation(size=2, run=_save_input),
     OUT: Operation(size=2, run=_output),
     JNZ: Operation(size=3, run=_jump_if_not_zero),
-    JZ: Operation(size=3, run=lambda _computer, _instruction: None),
+    JZ: Operation(size=3, run=_jump),
     LT: Operation(size=4, run=partial(_calculate, lt)),
     EQ: Operation(size=4, run=partial(_calculate, eq)),
 }

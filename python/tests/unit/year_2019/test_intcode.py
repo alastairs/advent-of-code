@@ -224,3 +224,7 @@ class TestJumpIfNotZero:
 
     def test_does_nothing_if_its_first_parameter_is_0(self) -> None:
         assert outputs_of([JNZ, 8, 9, OUT, 10, OUT, 11, HALT, 0, 5, 20, 30]) == [20, 30]
+
+
+def test_opcode_6_jumps_to_its_second_parameter_if_its_first_is_0() -> None:
+    assert outputs_of([JZ, 8, 9, OUT, 10, OUT, 11, HALT, 0, 5, 20, 30]) == [30]
