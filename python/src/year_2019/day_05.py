@@ -9,7 +9,7 @@ THERMAL_RADIATOR_CONTROLLER: Final = 5
 
 
 def diagnostic_code_of(program: Program, program_input: int) -> int:
-    outputs = outputs_of(program, program_input)
+    outputs = outputs_of(program, [program_input])
     if not outputs:
         message = "No diagnostic code"
         raise ValueError(message)

@@ -25,7 +25,7 @@ IMMEDIATE: Final = 1
 class Computer:
     instruction_set: Mapping[int, Operation]
     memory: Memory
-    program_input: int | None
+    inputs: list[int] | None
     outputs: Outputs = field(default_factory=lambda: Outputs([]))
     program_counter: int = 0
 
@@ -76,26 +76,26 @@ def program_in(puzzle_input: str) -> Program:
     return [int(number) for number in puzzle_input.split(",")]
 
 
-def outputs_of(program: Program, program_input: int | None = None) -> Outputs:
-    return _run(program, program_input).outputs
+def outputs_of(program: Program, inputs: list[int] | None = None) -> Outputs:
+    return _run(program, inputs).outputs
 
 
 def final_state_of(program: Program) -> Memory:
-    return _run(program, program_input=None).memory
+    return _run(program, inputs=None).memory
 
 
-def _run(program: Program, program_input: int | None) -> Computer:
-    computer = Computer(INSTRUCTION_SET, Memory(program.copy()), program_input)
+def _run(program: Program, inputs: list[int] | None) -> Computer:
+    computer = Computer(INSTRUCTION_SET, Memory(program.copy()), inputs)
     computer.run()
     return computer
 
 
 def _save_input(computer: Computer, instruction: Instruction) -> None:
-    if computer.program_input is None:
+    if computer.inputs is None:
         message = f"No input for opcode 3 at position {instruction.position}"
         raise ValueError(message)
     [destination] = instruction.parameters
-    computer.memory[destination] = computer.program_input
+    computer.memory[destination] = computer.inputs.pop(0)
 
 
 def _output(computer: Computer, instruction: Instruction) -> None:

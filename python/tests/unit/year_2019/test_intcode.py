@@ -68,7 +68,7 @@ def test_the_program_moves_on_by_the_number_of_values_in_each_instruction(opcode
 def test_running_a_program_leaves_the_original_unchanged() -> None:
     program = [IN, 0, HALT]
 
-    _ = outputs_of(program, program_input=1)
+    _ = outputs_of(program, inputs=[1])
 
     assert program == [IN, 0, HALT]
 
@@ -100,7 +100,7 @@ def test_time_to_run_lots_of_instructions_grows_in_step_with_their_number() -> N
 def test_instructions_can_change_the_parameters_of_later_instructions(
     program: list[int], program_input: int, output: int
 ) -> None:
-    assert outputs_of(program, program_input) == [output]
+    assert outputs_of(program, [program_input]) == [output]
 
 
 def test_the_last_two_digits_of_an_instruction_are_its_opcode() -> None:
@@ -163,7 +163,11 @@ class TestArithmetic:
 
 class TestInput:
     def test_saves_the_input_to_an_address(self) -> None:
-        assert outputs_of([IN, 5, OUT, 5, HALT, 0], program_input=50) == [50]
+        assert outputs_of([IN, 5, OUT, 5, HALT, 0], inputs=[50]) == [50]
+
+    def test_many_inputs_are_saved_in_turn(self) -> None:
+        program = [IN, 13, IN, 14, IN, 15, OUT, 13, OUT, 14, OUT, 15, HALT, 0, 0, 0]
+        assert outputs_of(program, [50, 60, 70]) == [50, 60, 70]
 
     def test_a_missing_input_is_reported_with_its_position(self) -> None:
         with pytest.raises(ValueError, match="No input for opcode 3 at position 2"):
@@ -190,7 +194,7 @@ class TestOutput:
 
 class TestEquals:
     def test_stores_1_if_the_first_parameter_is_equal_to_the_second(self) -> None:
-        assert outputs_of([IN, 9, EQ, 9, 10, 9, OUT, 9, HALT, -1, 8], program_input=8) == [1]
+        assert outputs_of([IN, 9, EQ, 9, 10, 9, OUT, 9, HALT, -1, 8], inputs=[8]) == [1]
 
     @pytest.mark.parametrize(
         "program",
@@ -202,12 +206,12 @@ class TestEquals:
     def test_stores_0_if_the_first_parameter_is_not_equal_to_the_second(
         self, program: Program
     ) -> None:
-        assert outputs_of(program, program_input=7) == [0]
+        assert outputs_of(program, inputs=[7]) == [0]
 
 
 class TestLessThan:
     def test_stores_1_if_the_first_parameter_is_less_than_the_second(self) -> None:
-        assert outputs_of([IN, 9, LT, 9, 10, 9, OUT, 9, HALT, -1, 8], program_input=7) == [1]
+        assert outputs_of([IN, 9, LT, 9, 10, 9, OUT, 9, HALT, -1, 8], inputs=[7]) == [1]
 
     @pytest.mark.parametrize(
         "program_input",
@@ -220,7 +224,7 @@ class TestLessThan:
         self, program_input: int
     ) -> None:
         program = [IN, 9, LT, 9, 10, 9, OUT, 9, HALT, -1, 8]
-        assert outputs_of(program, program_input) == [0]
+        assert outputs_of(program, [program_input]) == [0]
 
 
 @pytest.mark.parametrize(
