@@ -105,6 +105,7 @@ def test_the_last_two_digits_of_an_instruction_are_its_opcode() -> None:
     [
         pytest.param([104, 3, HALT, 50], 3, id="OUT"),
         pytest.param([101, 5, 7, 8, OUT, 8, HALT, 30, 0], 5 + 30, id="ADD first"),
+        pytest.param([1001, 7, 5, 8, OUT, 8, HALT, 30, 0], 30 + 5, id="ADD second"),
         pytest.param([1101, 5, 7, 8, OUT, 8, HALT, 30, 0], 5 + 7, id="ADD both"),
         pytest.param([102, 5, 7, 8, OUT, 8, HALT, 30, 0], 5 * 30, id="MULT first"),
         pytest.param([1002, 7, 5, 8, OUT, 8, HALT, 30, 0], 30 * 5, id="MULT second"),

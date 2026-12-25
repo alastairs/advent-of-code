@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 5 part 2
 
-- Opcode 1's second parameter can be in immediate mode.
 - Both of opcode 2's parameters can be in immediate mode at once.
 - Both of opcode 7's parameters can be in immediate mode at once.
 - The diagnostic program can be given 5, the ID of the thermal radiator controller, as its input.
