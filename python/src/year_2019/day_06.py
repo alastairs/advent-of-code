@@ -12,4 +12,4 @@ def number_of_orbits_by(name: str, orbit_map: dict[str, str]) -> int:
 
 
 def total_number_of_orbits(orbit_map: dict[str, str]) -> int:
-    return len(orbit_map)
+    return sum(number_of_orbits_by(name, orbit_map) for name in orbit_map)

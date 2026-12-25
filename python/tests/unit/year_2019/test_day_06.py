@@ -29,3 +29,10 @@ def test_a_map_with_no_orbits_has_a_total_of_0() -> None:
 
 def test_a_map_with_one_orbit_has_a_total_of_1() -> None:
     assert total_number_of_orbits({"B": "COM"}) == 1
+
+
+def test_the_total_adds_up_the_orbits_of_every_object_in_the_map() -> None:
+    """
+    COM - B - C - D
+    """
+    assert total_number_of_orbits({"D": "C", "C": "B", "B": "COM"}) == 1 + 2 + 3
