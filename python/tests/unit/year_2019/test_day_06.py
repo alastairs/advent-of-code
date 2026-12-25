@@ -66,3 +66,12 @@ def test_moving_to_the_object_that_yours_orbits_is_a_transfer() -> None:
         SAN
     """
     assert fewest_transfers_to_santa({"B": "COM", "YOU": "B", "SAN": "COM"}) == 1
+
+
+def test_moving_to_an_object_that_orbits_yours_is_a_transfer() -> None:
+    """
+    COM - B - SAN
+       \\
+        YOU
+    """
+    assert fewest_transfers_to_santa({"B": "COM", "YOU": "COM", "SAN": "B"}) == 1

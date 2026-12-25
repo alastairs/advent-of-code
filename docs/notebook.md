@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 6 part 2
 
-- Moving to an object that orbits yours is a transfer.
 - Santa can be on another branch of the map.
 - Running day 6 then prints the fewest orbital transfers needed to reach Santa.
 
