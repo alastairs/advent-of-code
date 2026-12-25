@@ -8,7 +8,7 @@ AIR_CONDITIONER: Final = 1
 THERMAL_RADIATOR_CONTROLLER: Final = 5
 
 
-def diagnostic_code_of(program: Program, program_input: int = AIR_CONDITIONER) -> int:
+def diagnostic_code_of(program: Program, program_input: int) -> int:
     outputs = outputs_of(program, program_input)
     if not outputs:
         message = "No diagnostic code"
@@ -22,5 +22,5 @@ def diagnostic_code_of(program: Program, program_input: int = AIR_CONDITIONER) -
 
 if __name__ == "__main__":
     program = program_in(sys.stdin.read())
-    print(diagnostic_code_of(program))  # ruff: ignore[print]
+    print(diagnostic_code_of(program, program_input=AIR_CONDITIONER))  # ruff: ignore[print]
     print(diagnostic_code_of(program, program_input=THERMAL_RADIATOR_CONTROLLER))  # ruff: ignore[print]

@@ -9,5 +9,4 @@ Nothing yet.
 
 ## Deferred work
 
-- Remove the default input of 1 from `diagnostic_code_of`, so that callers always say which input they
-  want. It's waiting for day 5 to print both answers, which will show whether anything needs it.
+Nothing yet.
