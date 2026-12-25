@@ -103,7 +103,6 @@ def test_the_last_two_digits_of_an_instruction_are_its_opcode() -> None:
 @pytest.mark.parametrize(
     ("program", "output"),
     [
-        pytest.param([104, 3, HALT, 50], 3, id="OUT"),
         pytest.param([101, 5, 7, 8, OUT, 8, HALT, 30, 0], 5 + 30, id="ADD first"),
         pytest.param([1001, 7, 5, 8, OUT, 8, HALT, 30, 0], 30 + 5, id="ADD second"),
         pytest.param([1101, 5, 7, 8, OUT, 8, HALT, 30, 0], 5 + 7, id="ADD both"),
@@ -176,6 +175,9 @@ class TestOutput:
 
     def test_outputs_the_value_at_an_address(self) -> None:
         assert outputs_of([OUT, 3, HALT, 50]) == [50]
+
+    def test_outputs_a_value_given_in_immediate_mode(self) -> None:
+        assert outputs_of([104, 3, HALT, 50]) == [3]
 
     def test_many_values_are_output_in_turn(self) -> None:
         assert outputs_of([OUT, 7, OUT, 8, OUT, 9, HALT, 50, 60, 70]) == [50, 60, 70]
