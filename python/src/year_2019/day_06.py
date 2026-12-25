@@ -34,4 +34,6 @@ def read_orbits(puzzle_input: str) -> OrbitMap:
 
 
 if __name__ == "__main__":
-    print(total_number_of_orbits(read_orbits(sys.stdin.read())))  # ruff: ignore[print]
+    orbits = read_orbits(sys.stdin.read())
+    print(total_number_of_orbits(orbits))  # ruff: ignore[print]
+    print(fewest_transfers_to_santa(orbits))  # ruff: ignore[print]
