@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 6 part 1
 
-- COM orbits nothing.
 - An object orbiting COM has one orbit.
 - An object also indirectly orbits everything between it and COM.
 - An object whose orbits don't lead back to COM is reported.
