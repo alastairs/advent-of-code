@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 6 part 1
 
-- An empty puzzle input has no orbits.
 - `AAA)BBB` means that BBB is in orbit around AAA.
 - Each line of the puzzle input is an orbit.
 - Running day 6 prints the total number of direct and indirect orbits.

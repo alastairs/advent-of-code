@@ -1,6 +1,6 @@
 import pytest
 
-from year_2019.day_06 import number_of_orbits_by, total_number_of_orbits
+from year_2019.day_06 import number_of_orbits_by, orbit_map_in, total_number_of_orbits
 
 
 def test_com_orbits_nothing() -> None:
@@ -36,3 +36,7 @@ def test_the_total_adds_up_the_orbits_of_every_object_in_the_map() -> None:
     COM - B - C - D
     """
     assert total_number_of_orbits({"D": "C", "C": "B", "B": "COM"}) == 1 + 2 + 3
+
+
+def test_an_empty_puzzle_input_has_no_orbits() -> None:
+    assert orbit_map_in(puzzle_input="") == {}
