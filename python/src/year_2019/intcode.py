@@ -99,16 +99,18 @@ def _calculate(
     computer.memory[destination] = int(calculation(first_value, second_value))
 
 
-def _jump_if_not_zero(computer: Computer, instruction: Instruction) -> None:
+def _jump_if(test: Callable[[int], bool], computer: Computer, instruction: Instruction) -> None:
     condition, target = instruction.parameters
-    if computer.memory[condition] != 0:
+    if test(computer.memory[condition]):
         computer.program_counter = computer.memory[target]
 
 
-def _jump_if_zero(computer: Computer, instruction: Instruction) -> None:
-    condition, target = instruction.parameters
-    if computer.memory[condition] == 0:
-        computer.program_counter = computer.memory[target]
+def _is_not_zero(value: int) -> bool:
+    return value != 0
+
+
+def _is_zero(value: int) -> bool:
+    return value == 0
 
 
 INSTRUCTION_SET: Final = {
@@ -116,8 +118,8 @@ INSTRUCTION_SET: Final = {
     MULT: Operation(size=4, run=partial(_calculate, mul)),
     IN: Operation(size=2, run=_save_input),
     OUT: Operation(size=2, run=_output),
-    JNZ: Operation(size=3, run=_jump_if_not_zero),
-    JZ: Operation(size=3, run=_jump_if_zero),
+    JNZ: Operation(size=3, run=partial(_jump_if, _is_not_zero)),
+    JZ: Operation(size=3, run=partial(_jump_if, _is_zero)),
     LT: Operation(size=4, run=partial(_calculate, lt)),
     EQ: Operation(size=4, run=partial(_calculate, eq)),
 }
