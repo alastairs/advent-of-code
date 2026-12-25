@@ -27,6 +27,18 @@ class Computer:
     outputs: Outputs = field(default_factory=lambda: Outputs([]))
     program_counter: int = 0
 
+    def run(self) -> None:
+        while self.memory[self.program_counter] != HALT:
+            position = self.program_counter
+            modes, opcode = divmod(self.memory[position], 100)
+            if opcode not in OPERATIONS:
+                message = f"Unknown opcode {opcode} at position {position}"
+                raise ValueError(message)
+            operation = OPERATIONS[opcode]
+            self.program_counter += operation.size
+            parameters = self.memory[position + 1 : self.program_counter]
+            operation.run(self, Instruction(position, modes, parameters))
+
 
 @dataclass(frozen=True, slots=True)
 class Instruction:
@@ -56,16 +68,7 @@ def final_state_of(program: Program) -> Memory:
 
 def _run(program: Program, program_input: int | None) -> Computer:
     computer = Computer(Memory(program.copy()), program_input)
-    while computer.memory[computer.program_counter] != HALT:
-        position = computer.program_counter
-        modes, opcode = divmod(computer.memory[position], 100)
-        if opcode not in OPERATIONS:
-            message = f"Unknown opcode {opcode} at position {position}"
-            raise ValueError(message)
-        operation = OPERATIONS[opcode]
-        computer.program_counter += operation.size
-        parameters = computer.memory[position + 1 : computer.program_counter]
-        operation.run(computer, Instruction(position, modes, parameters))
+    computer.run()
     return computer
 
 
