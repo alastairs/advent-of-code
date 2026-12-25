@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 7 part 1
 
-- A program that asks for more inputs than it was given is reported.
 - Running a program leaves the list of inputs it was given unchanged.
 - Time to read lots of inputs grows in step with their number.
 - An amplifier's program is given its phase setting first.

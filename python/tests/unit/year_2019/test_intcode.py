@@ -173,6 +173,10 @@ class TestInput:
         with pytest.raises(ValueError, match="No input for opcode 3 at position 2"):
             _ = outputs_of([OUT, 0, IN, 0, HALT])
 
+    def test_running_out_of_inputs_is_reported_with_its_position(self) -> None:
+        with pytest.raises(ValueError, match="No input for opcode 3 at position 2"):
+            _ = outputs_of([IN, 5, IN, 5, HALT, 0], inputs=[50])
+
     def test_a_missing_input_is_reported_when_asking_for_the_final_state(self) -> None:
         with pytest.raises(ValueError, match="No input for opcode 3 at position 4"):
             _ = final_state_of([ADD, 0, 0, 0, IN, 0, 0, 0, HALT])

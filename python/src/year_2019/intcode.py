@@ -92,7 +92,7 @@ def _run(program: Program, inputs: Inputs | None) -> Computer:
 
 
 def _save_input(computer: Computer, instruction: Instruction) -> None:
-    if computer.inputs is None:
+    if not computer.inputs:
         message = f"No input for opcode 3 at position {instruction.position}"
         raise ValueError(message)
     [destination] = instruction.parameters
