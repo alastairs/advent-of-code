@@ -101,7 +101,7 @@ def _calculate(
 
 def _jump_if(test: Callable[[int], bool], computer: Computer, instruction: Instruction) -> None:
     condition, target = instruction.parameters
-    if test(computer.memory[condition]):
+    if test(computer.value_of(condition, instruction.modes)):
         computer.program_counter = computer.memory[target]
 
 

@@ -7,7 +7,9 @@ wherever they belong.
 
 ### 2019 day 5 part 2
 
-- Opcodes 5 and 6 support both parameter modes.
+- Opcode 5's second parameter can be in immediate mode.
+- Opcode 6's first parameter can be in immediate mode.
+- Opcode 6's second parameter can be in immediate mode.
 - The diagnostic program can be given 5, the ID of the thermal radiator controller, as its input.
 - Running day 5 then prints the diagnostic code for system 5. Its acceptance test is waiting.
 
