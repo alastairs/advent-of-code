@@ -113,6 +113,7 @@ INSTRUCTION_SET: Final = {
         Operation(IN, size=2, run=_save_input),
         Operation(OUT, size=2, run=_output),
         Operation(JNZ, size=3, run=_jump_if_not_zero),
+        Operation(6, size=3, run=lambda _computer, _instruction: None),
         Operation(LT, size=4, run=partial(_calculate, lt)),
         Operation(EQ, size=4, run=partial(_calculate, eq)),
     )

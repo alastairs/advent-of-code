@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 5 part 2
 
-- The program carries on after opcode 6.
 - Opcode 6 jumps to its second parameter if its first is 0.
 - Opcode 6 does nothing if its first parameter isn't 0, and the next instruction runs.
 - Opcodes 5 and 6 support both parameter modes.

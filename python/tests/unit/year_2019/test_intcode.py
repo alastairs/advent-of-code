@@ -206,8 +206,15 @@ class TestLessThan:
         assert outputs_of(program, program_input) == [0]
 
 
-def test_the_program_carries_on_after_opcode_5() -> None:
-    assert outputs_of([JNZ, 0, 7, OUT, 6, HALT, 50, 3]) == [50]
+@pytest.mark.parametrize(
+    "opcode",
+    [
+        pytest.param(JNZ, id="JNZ"),
+        pytest.param(6, id="opcode 6"),
+    ],
+)
+def test_the_program_carries_on_after_each_jump_instruction(opcode: int) -> None:
+    assert outputs_of([opcode, 0, 7, OUT, 6, HALT, 50, 3]) == [50]
 
 
 class TestJumpIfNotZero:
