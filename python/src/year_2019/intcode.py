@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 from functools import partial
 from operator import add, eq, lt, mul
 from typing import Final, NewType
-lazy from collections.abc import Callable
+lazy from collections.abc import Callable, Mapping
 
 type Program = list[int]
 Memory = NewType("Memory", list[int])
@@ -22,6 +22,7 @@ IMMEDIATE: Final = 1
 
 @dataclass(slots=True)
 class Computer:
+    instruction_set: Mapping[int, Operation]
     memory: Memory
     program_input: int | None
     outputs: Outputs = field(default_factory=lambda: Outputs([]))
@@ -31,10 +32,10 @@ class Computer:
         while self.memory[self.program_counter] != HALT:
             position = self.program_counter
             modes, opcode = divmod(self.memory[position], 100)
-            if opcode not in OPERATIONS:
+            if opcode not in self.instruction_set:
                 message = f"Unknown opcode {opcode} at position {position}"
                 raise ValueError(message)
-            operation = OPERATIONS[opcode]
+            operation = self.instruction_set[opcode]
             self.program_counter += operation.size
             parameters = self.memory[position + 1 : self.program_counter]
             operation.run(self, Instruction(position, modes, parameters))
@@ -70,7 +71,7 @@ def final_state_of(program: Program) -> Memory:
 
 
 def _run(program: Program, program_input: int | None) -> Computer:
-    computer = Computer(Memory(program.copy()), program_input)
+    computer = Computer(INSTRUCTION_SET, Memory(program.copy()), program_input)
     computer.run()
     return computer
 
@@ -104,7 +105,7 @@ def _jump_if_not_zero(computer: Computer, instruction: Instruction) -> None:
         computer.program_counter = computer.memory[target]
 
 
-OPERATIONS: Final = {
+INSTRUCTION_SET: Final = {
     operation.opcode: operation
     for operation in (
         Operation(ADD, size=4, run=partial(_calculate, add)),
