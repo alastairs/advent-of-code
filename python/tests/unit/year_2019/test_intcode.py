@@ -103,6 +103,7 @@ def test_the_last_two_digits_of_an_instruction_are_its_opcode() -> None:
 @pytest.mark.parametrize(
     ("modes", "first", "second"),
     [
+        # Position 7 holds 8 and position 8 holds 7, so every row uses "7 and 8".
         pytest.param(100, 7, 7, id="first"),
         pytest.param(1000, 8, 8, id="second"),
         pytest.param(1100, 7, 8, id="both"),
@@ -122,24 +123,6 @@ def test_a_calculation_uses_a_parameter_in_immediate_mode_as_the_value_itself(
 ) -> None:
     program = [modes + opcode, first, second, 9, OUT, 9, HALT, 8, 7, 0]
     assert outputs_of(program) == [output]
-
-
-@pytest.mark.parametrize(
-    ("instruction", "first", "second"),
-    [
-        pytest.param(100 + JNZ, 10, 9, id="JNZ first"),
-        pytest.param(1000 + JNZ, 9, 6, id="JNZ second"),
-        pytest.param(1100 + JNZ, 10, 6, id="JNZ both"),
-        pytest.param(100 + JZ, 0, 9, id="JZ first"),
-        pytest.param(1000 + JZ, 10, 6, id="JZ second"),
-        pytest.param(1100 + JZ, 0, 6, id="JZ both"),
-    ],
-)
-def test_a_jump_uses_a_parameter_in_immediate_mode_as_the_value_itself(
-    instruction: int, first: int, second: int
-) -> None:
-    program = [instruction, first, second, HALT, OUT, 11, OUT, 12, HALT, 6, 0, 20, 30]
-    assert outputs_of(program) == [30]
 
 
 def test_values_can_be_negative() -> None:
@@ -251,6 +234,21 @@ class TestJumpIfNotZero:
     def test_does_nothing_if_its_first_parameter_is_0(self) -> None:
         assert outputs_of([JNZ, 8, 9, OUT, 10, OUT, 11, HALT, 0, 5, 20, 30]) == [20, 30]
 
+    @pytest.mark.parametrize(
+        ("modes", "first", "second"),
+        [
+            # Position 9 holds 6 and position 11 holds 10, so every row uses "10 and 6".
+            pytest.param(100, 10, 9, id="first"),
+            pytest.param(1000, 11, 6, id="second"),
+            pytest.param(1100, 10, 6, id="both"),
+        ],
+    )
+    def test_uses_a_parameter_in_immediate_mode_as_the_value_itself(
+        self, modes: int, first: int, second: int
+    ) -> None:
+        program = [modes + JNZ, first, second, HALT, OUT, 12, OUT, 13, HALT, 6, 0, 10, 20, 30]
+        assert outputs_of(program) == [30]
+
 
 class TestJumpIfZero:
     def test_jumps_to_its_second_parameter_if_its_first_is_0(self) -> None:
@@ -258,3 +256,18 @@ class TestJumpIfZero:
 
     def test_does_nothing_if_its_first_parameter_is_not_0(self) -> None:
         assert outputs_of([JZ, 8, 9, OUT, 10, OUT, 11, HALT, 2, 5, 20, 30]) == [20, 30]
+
+    @pytest.mark.parametrize(
+        ("modes", "first", "second"),
+        [
+            # Position 9 holds 6 and position 10 holds 0, so every row uses "0 and 6".
+            pytest.param(100, 0, 9, id="first"),
+            pytest.param(1000, 10, 6, id="second"),
+            pytest.param(1100, 0, 6, id="both"),
+        ],
+    )
+    def test_uses_a_parameter_in_immediate_mode_as_the_value_itself(
+        self, modes: int, first: int, second: int
+    ) -> None:
+        program = [modes + JZ, first, second, HALT, OUT, 11, OUT, 12, HALT, 6, 0, 20, 30]
+        assert outputs_of(program) == [30]
