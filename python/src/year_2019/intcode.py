@@ -5,6 +5,7 @@ from typing import Final, NewType
 lazy from collections.abc import Callable, Mapping
 
 type Program = list[int]
+type Inputs = list[int]
 Memory = NewType("Memory", list[int])
 Outputs = NewType("Outputs", list[int])
 
@@ -25,7 +26,7 @@ IMMEDIATE: Final = 1
 class Computer:
     instruction_set: Mapping[int, Operation]
     memory: Memory
-    inputs: list[int] | None
+    inputs: Inputs | None
     outputs: Outputs = field(default_factory=lambda: Outputs([]))
     program_counter: int = 0
 
@@ -76,7 +77,7 @@ def program_in(puzzle_input: str) -> Program:
     return [int(number) for number in puzzle_input.split(",")]
 
 
-def outputs_of(program: Program, inputs: list[int] | None = None) -> Outputs:
+def outputs_of(program: Program, inputs: Inputs | None = None) -> Outputs:
     return _run(program, inputs).outputs
 
 
@@ -84,7 +85,7 @@ def final_state_of(program: Program) -> Memory:
     return _run(program, inputs=None).memory
 
 
-def _run(program: Program, inputs: list[int] | None) -> Computer:
+def _run(program: Program, inputs: Inputs | None) -> Computer:
     computer = Computer(INSTRUCTION_SET, Memory(program.copy()), inputs)
     computer.run()
     return computer
