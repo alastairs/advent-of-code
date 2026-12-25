@@ -1,6 +1,6 @@
 import pytest
 
-from year_2019.day_06 import number_of_orbits_by
+from year_2019.day_06 import number_of_orbits_by, total_number_of_orbits
 
 
 def test_com_orbits_nothing() -> None:
@@ -21,3 +21,7 @@ def test_an_object_indirectly_orbits_everything_between_it_and_com() -> None:
 def test_an_object_whose_orbits_do_not_lead_back_to_com_is_reported() -> None:
     with pytest.raises(KeyError, match="C"):
         _ = number_of_orbits_by("D", {"D": "C", "B": "COM"})
+
+
+def test_a_map_with_no_orbits_has_a_total_of_0() -> None:
+    assert total_number_of_orbits({}) == 0

@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 6 part 1
 
-- A map with no orbits has a total of 0.
 - A map with one orbit has a total of 1.
 - The total adds up the orbits of every object in the map.
 - An empty puzzle input has no orbits.

@@ -9,3 +9,9 @@ def number_of_orbits_by(name: str, orbit_map: dict[str, str]) -> int:
         name = orbit_map[name]
         orbits += 1
     return orbits
+
+
+def total_number_of_orbits(
+    orbit_map: dict[str, str],  # ruff: ignore[unused-function-parameter]
+) -> int:
+    return 0
