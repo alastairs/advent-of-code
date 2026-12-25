@@ -28,6 +28,12 @@ class Computer:
     program_counter: int = 0
 
 
+@dataclass(frozen=True, slots=True)
+class Operation:
+    opcode: int
+    size: int
+
+
 def program_in(puzzle_input: str) -> Program:
     return [int(number) for number in puzzle_input.split(",")]
 
@@ -43,30 +49,25 @@ def final_state_of(program: Program) -> Memory:
 def _run(program: Program, program_input: int | None) -> Computer:
     computer = Computer(Memory(program.copy()), program_input)
     while computer.memory[computer.program_counter] != HALT:
-        instruction = computer.memory[computer.program_counter]
+        position = computer.program_counter
+        instruction = computer.memory[position]
         opcode = instruction % 100
-        parameters = computer.memory[computer.program_counter + 1 : computer.program_counter + 4]
+        if opcode not in OPERATIONS:
+            message = f"Unknown opcode {opcode} at position {position}"
+            raise ValueError(message)
+        computer.program_counter += OPERATIONS[opcode].size
+        parameters = computer.memory[position + 1 : computer.program_counter]
         if opcode in CALCULATIONS:
             _, _, destination = parameters
             computer.memory[destination] = _result_of(instruction, parameters, computer.memory)
-            computer.program_counter += 4
         elif opcode == JNZ:
-            computer.program_counter = _position_after_jump(
-                parameters, computer.memory, computer.program_counter
-            )
+            _jump_if_not_zero(computer, parameters)
         elif opcode == IN:
-            computer.memory[parameters[0]] = _required(
-                computer.program_input, computer.program_counter
-            )
-            computer.program_counter += 2
-        elif opcode == OUT:
+            computer.memory[parameters[0]] = _required(computer.program_input, position)
+        else:
             computer.outputs.append(
                 _value_of(parameters[0], mode=instruction // 100, memory=computer.memory)
             )
-            computer.program_counter += 2
-        else:
-            message = f"Unknown opcode {opcode} at position {computer.program_counter}"
-            raise ValueError(message)
     return computer
 
 
@@ -85,10 +86,25 @@ def _result_of(instruction: int, parameters: list[int], memory: Memory) -> int:
     return int(CALCULATIONS[instruction % 100](first_value, second_value))
 
 
-def _position_after_jump(parameters: list[int], memory: Memory, program_counter: int) -> int:
-    condition, target = parameters[:2]
-    return memory[target] if memory[condition] != 0 else program_counter + 3
+def _jump_if_not_zero(computer: Computer, parameters: list[int]) -> None:
+    condition, target = parameters
+    if computer.memory[condition] != 0:
+        computer.program_counter = computer.memory[target]
 
 
 def _value_of(parameter: int, mode: int, memory: Memory) -> int:
     return parameter if mode == IMMEDIATE else memory[parameter]
+
+
+OPERATIONS: Final = {
+    operation.opcode: operation
+    for operation in (
+        Operation(ADD, size=4),
+        Operation(MULT, size=4),
+        Operation(IN, size=2),
+        Operation(OUT, size=2),
+        Operation(JNZ, size=3),
+        Operation(LT, size=4),
+        Operation(EQ, size=4),
+    )
+}
