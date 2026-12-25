@@ -41,6 +41,12 @@ class Computer:
             parameters = self.memory[position + 1 : self.program_counter]
             operation.run(self, Instruction(position, modes, parameters))
 
+    def first_value(self, instruction: Instruction) -> int:
+        return self.value_of(instruction.parameters[0], instruction.first_mode)
+
+    def second_value(self, instruction: Instruction) -> int:
+        return self.value_of(instruction.parameters[1], instruction.second_mode)
+
     def value_of(self, parameter: int, mode: int) -> int:
         return parameter if mode == IMMEDIATE else self.memory[parameter]
 
@@ -107,9 +113,8 @@ def _calculate(
 
 
 def _jump_if(test: Callable[[int], bool], computer: Computer, instruction: Instruction) -> None:
-    condition, target = instruction.parameters
-    if test(computer.value_of(condition, instruction.first_mode)):
-        computer.program_counter = computer.value_of(target, instruction.second_mode)
+    if test(computer.first_value(instruction)):
+        computer.program_counter = computer.second_value(instruction)
 
 
 def _is_not_zero(value: int) -> bool:
