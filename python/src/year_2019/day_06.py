@@ -18,7 +18,5 @@ def total_number_of_orbits(orbit_map: OrbitMap) -> int:
 
 
 def orbit_map_in(puzzle_input: str) -> OrbitMap:
-    if puzzle_input:
-        orbited, orbiting = puzzle_input.strip().split(")")
-        return {orbiting: orbited}
-    return {}
+    orbits = (line.split(")") for line in puzzle_input.splitlines())
+    return {orbiting: orbited for orbited, orbiting in orbits}

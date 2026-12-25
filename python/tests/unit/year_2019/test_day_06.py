@@ -44,3 +44,7 @@ def test_an_empty_puzzle_input_has_no_orbits() -> None:
 
 def test_the_object_after_the_bracket_orbits_the_one_before_it() -> None:
     assert orbit_map_in(puzzle_input="AAA)BBB\n") == {"BBB": "AAA"}
+
+
+def test_each_line_of_the_puzzle_input_is_an_orbit() -> None:
+    assert orbit_map_in(puzzle_input="COM)B\nB)C\nC)D\n") == {"B": "COM", "C": "B", "D": "C"}
