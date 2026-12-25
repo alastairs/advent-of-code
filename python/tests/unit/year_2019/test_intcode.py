@@ -73,6 +73,14 @@ def test_running_a_program_leaves_the_original_unchanged() -> None:
     assert program == [IN, 0, HALT]
 
 
+def test_running_a_program_leaves_its_inputs_unchanged() -> None:
+    inputs = [50]
+
+    _ = outputs_of([IN, 0, HALT], inputs)
+
+    assert inputs == [50]
+
+
 def test_an_unknown_opcode_is_reported_with_its_position() -> None:
     with pytest.raises(ValueError, match="Unknown opcode 98 at position 2"):
         _ = outputs_of([OUT, 0, 98])

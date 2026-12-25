@@ -86,7 +86,8 @@ def final_state_of(program: Program) -> Memory:
 
 
 def _run(program: Program, inputs: Inputs | None) -> Computer:
-    computer = Computer(INSTRUCTION_SET, Memory(program.copy()), inputs)
+    own_inputs = inputs.copy() if inputs else None
+    computer = Computer(INSTRUCTION_SET, Memory(program.copy()), own_inputs)
     computer.run()
     return computer
 
