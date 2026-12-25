@@ -105,9 +105,10 @@ def _jump_if_not_zero(computer: Computer, instruction: Instruction) -> None:
         computer.program_counter = computer.memory[target]
 
 
-def _jump(computer: Computer, instruction: Instruction) -> None:
-    _, target = instruction.parameters
-    computer.program_counter = computer.memory[target]
+def _jump_if_zero(computer: Computer, instruction: Instruction) -> None:
+    condition, target = instruction.parameters
+    if computer.memory[condition] == 0:
+        computer.program_counter = computer.memory[target]
 
 
 INSTRUCTION_SET: Final = {
@@ -116,7 +117,7 @@ INSTRUCTION_SET: Final = {
     IN: Operation(size=2, run=_save_input),
     OUT: Operation(size=2, run=_output),
     JNZ: Operation(size=3, run=_jump_if_not_zero),
-    JZ: Operation(size=3, run=_jump),
+    JZ: Operation(size=3, run=_jump_if_zero),
     LT: Operation(size=4, run=partial(_calculate, lt)),
     EQ: Operation(size=4, run=partial(_calculate, eq)),
 }

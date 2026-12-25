@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 5 part 2
 
-- Opcode 6 does nothing if its first parameter isn't 0, and the next instruction runs.
 - Opcodes 5 and 6 support both parameter modes.
 - The diagnostic program can be given 5, the ID of the thermal radiator controller, as its input.
 - Running day 5 then prints the diagnostic code for system 5. Its acceptance test is waiting.
