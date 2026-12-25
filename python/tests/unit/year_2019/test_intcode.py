@@ -118,6 +118,7 @@ def test_the_last_two_digits_of_an_instruction_are_its_opcode() -> None:
         pytest.param([1105, 8, 5, OUT, 9, OUT, 10, HALT, 0, 20, 30], 30, id="JNZ both"),
         pytest.param([106, 0, 8, OUT, 9, OUT, 10, HALT, 5, 20, 30], 30, id="JZ first"),
         pytest.param([1006, 9, 6, HALT, OUT, 10, OUT, 11, HALT, 0, 20, 30], 30, id="JZ second"),
+        pytest.param([1106, 0, 5, OUT, 8, OUT, 9, HALT, 20, 30], 30, id="JZ both"),
     ],
 )
 def test_a_parameter_in_immediate_mode_is_the_value_itself(program: Program, output: int) -> None:
