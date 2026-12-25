@@ -14,13 +14,13 @@ def answers(answers_from: Callable[[str, str], list[str]]) -> list[str]:
 def test_running_day_6_prints_the_total_number_of_direct_and_indirect_orbits(
     answers: list[str],
 ) -> None:
-    """
+    r"""
                               YOU
                              /
             G - H       J - K - L
            /           /
     COM - B - C - D - E - F
-                   \\
+                   \
                     I - SAN
     """
     assert answers[:1] == ["54"]
