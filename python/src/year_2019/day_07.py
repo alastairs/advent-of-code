@@ -27,10 +27,7 @@ def thruster_signal_from(amplifiers: list[Amplifier]) -> int:
 
 
 def thruster_signal_from_feedback_loop(amplifiers: list[Amplifier]) -> int:
-    signal = 0
-    for amplifier in amplifiers:
-        signal = amplifier.output_signal_for(signal)
-    return signal
+    return thruster_signal_from(amplifiers)
 
 
 def highest_thruster_signal_from(program: Program) -> int:
