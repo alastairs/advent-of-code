@@ -1,3 +1,4 @@
+from collections import deque
 from dataclasses import dataclass, field
 from functools import partial
 from operator import add, eq, lt, mul
@@ -26,7 +27,7 @@ IMMEDIATE: Final = 1
 class Computer:
     instruction_set: Mapping[int, Operation]
     memory: Memory
-    inputs: list[int]
+    inputs: deque[int]
     outputs: Outputs = field(default_factory=lambda: Outputs([]))
     program_counter: int = 0
 
@@ -86,7 +87,7 @@ def final_state_of(program: Program) -> Memory:
 
 
 def _run(program: Program, inputs: Inputs) -> Computer:
-    computer = Computer(INSTRUCTION_SET, Memory(program.copy()), list(inputs))
+    computer = Computer(INSTRUCTION_SET, Memory(program.copy()), deque(inputs))
     computer.run()
     return computer
 
@@ -96,7 +97,7 @@ def _save_input(computer: Computer, instruction: Instruction) -> None:
         message = f"No input for opcode 3 at position {instruction.position}"
         raise ValueError(message)
     [destination] = instruction.parameters
-    computer.memory[destination] = computer.inputs.pop(0)
+    computer.memory[destination] = computer.inputs.popleft()
 
 
 def _output(computer: Computer, instruction: Instruction) -> None:

@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 7 part 1
 
-- Time to read lots of inputs grows in step with their number.
 - An amplifier's program is given its phase setting first.
 - An amplifier's program is given its input signal second.
 - The first amplifier's input signal is 0.

@@ -177,6 +177,12 @@ class TestInput:
         program = [IN, 13, IN, 14, IN, 15, OUT, 13, OUT, 14, OUT, 15, HALT, 0, 0, 0]
         assert outputs_of(program, [50, 60, 70]) == [50, 60, 70]
 
+    def test_time_to_read_lots_of_inputs_grows_in_step_with_their_number(self) -> None:
+        def read_all(inputs: list[int]) -> list[int]:
+            return outputs_of([*[IN, 0] * len(inputs), HALT], inputs)
+
+        assert slowdown_from_tenfold_input(read_all, [50] * 30) < SUPER_LINEAR_SLOWDOWN
+
     def test_running_out_of_inputs_is_reported_with_its_position(self) -> None:
         with pytest.raises(ValueError, match="No input for opcode 3 at position 2"):
             _ = outputs_of([IN, 5, IN, 5, HALT, 0], inputs=[50])
