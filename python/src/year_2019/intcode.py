@@ -38,6 +38,8 @@ class Computer:
             if opcode not in self.instruction_set:
                 message = f"Unknown opcode {opcode} at position {position}"
                 raise ValueError(message)
+            if opcode == IN and not self.inputs:
+                return
             operation = self.instruction_set[opcode]
             self.program_counter += operation.size
             parameters = self.memory[position + 1 : self.program_counter]
@@ -93,9 +95,6 @@ def _run(program: Program, inputs: Inputs) -> Computer:
 
 
 def _save_input(computer: Computer, instruction: Instruction) -> None:
-    if not computer.inputs:
-        message = f"No input for opcode 3 at position {instruction.position}"
-        raise ValueError(message)
     [destination] = instruction.parameters
     computer.memory[destination] = computer.inputs.popleft()
 

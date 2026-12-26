@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 7 part 2
 
-- A program can wait for an input that hasn't arrived, instead of reporting that it's missing.
 - A waiting program has already given the outputs from before it stopped.
 - A waiting program saves its next input when it arrives.
 - A program carries on from the instruction it was waiting at.

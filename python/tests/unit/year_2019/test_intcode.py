@@ -183,13 +183,8 @@ class TestInput:
 
         assert slowdown_from_tenfold_input(read_all, [50] * 30) < SUPER_LINEAR_SLOWDOWN
 
-    def test_running_out_of_inputs_is_reported_with_its_position(self) -> None:
-        with pytest.raises(ValueError, match="No input for opcode 3 at position 2"):
-            _ = outputs_of([IN, 5, IN, 5, HALT, 0], inputs=[50])
-
-    def test_a_missing_input_is_reported_when_asking_for_the_final_state(self) -> None:
-        with pytest.raises(ValueError, match="No input for opcode 3 at position 4"):
-            _ = final_state_of([ADD, 0, 0, 0, IN, 0, 0, 0, HALT])
+    def test_waits_for_an_input_that_has_not_arrived(self) -> None:
+        assert outputs_of([IN, 7, IN, 7, OUT, 7, HALT, 0], inputs=[50]) == []
 
 
 class TestOutput:
