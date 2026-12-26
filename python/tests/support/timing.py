@@ -1,12 +1,16 @@
 from functools import partial
 from timeit import repeat
-from typing import Final
+from typing import Final, Protocol, Self
 lazy from collections.abc import Callable
 
 SUPER_LINEAR_SLOWDOWN: Final = 30
 
 
-def slowdown_from_tenfold_input[Items: (str, list[int])](
+class Repeatable(Protocol):
+    def __mul__(self, count: int, /) -> Self: ...
+
+
+def slowdown_from_tenfold_input[Items: Repeatable](
     process: Callable[[Items], object], items: Items
 ) -> float:
     def fastest_time_for(count: int) -> float:
