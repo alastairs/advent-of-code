@@ -1,7 +1,7 @@
 from typing import Final
 
 from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
-from year_2019.day_07 import Amplifier, thruster_signal_from
+from year_2019.day_07 import Amplifier, highest_thruster_signal_from, thruster_signal_from
 from year_2019.intcode import ADD, HALT, IN, OUT
 
 ECHO_INPUT_SIGNAL: Final = [IN, 0, IN, 0, OUT, 0, HALT]
@@ -51,3 +51,8 @@ def test_each_later_amplifiers_input_signal_is_the_output_signal_of_the_one_befo
 def test_time_to_send_a_signal_through_lots_of_amplifiers_grows_in_step_with_their_number() -> None:
     amplifier = Amplifier(ECHO_INPUT_SIGNAL, phase_setting=2)
     assert slowdown_from_tenfold_input(thruster_signal_from, [amplifier]) < SUPER_LINEAR_SLOWDOWN
+
+
+def test_each_phase_setting_from_0_to_4_is_used_exactly_once() -> None:
+    add_phase_setting_plus_1 = [IN, 0, IN, 1, ADD, 0, 1, 0, 101, 1, 0, 0, OUT, 0, HALT]
+    assert highest_thruster_signal_from(add_phase_setting_plus_1) == 1 + 2 + 3 + 4 + 5
