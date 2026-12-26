@@ -1,8 +1,11 @@
 from dataclasses import dataclass
 from itertools import permutations
+from typing import Final
 
 from year_2019.intcode import outputs_of
 lazy from year_2019.intcode import Program
+
+PHASE_SETTINGS: Final = range(5)
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,5 +30,5 @@ def highest_thruster_signal_from(program: Program) -> int:
         thruster_signal_from([
             Amplifier(program, phase_setting) for phase_setting in phase_settings
         ])
-        for phase_settings in permutations(range(5))
+        for phase_settings in permutations(PHASE_SETTINGS)
     )
