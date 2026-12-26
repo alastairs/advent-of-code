@@ -18,6 +18,10 @@ def test_an_amplifiers_program_is_given_its_input_signal_second() -> None:
     assert amplifier.output_signal_for(input_signal) == input_signal
 
 
+def test_no_amplifiers_send_a_signal_of_0_to_the_thrusters() -> None:
+    assert thruster_signal_from([]) == 0
+
+
 def test_the_first_amplifiers_input_signal_is_0() -> None:
     amplifier = Amplifier(ECHO_INPUT_SIGNAL, phase_setting=2)
     assert thruster_signal_from([amplifier]) == 0
