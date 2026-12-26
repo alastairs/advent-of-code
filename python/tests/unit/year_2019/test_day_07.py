@@ -15,3 +15,13 @@ def test_an_amplifiers_program_is_given_its_input_signal_second() -> None:
 def test_the_first_amplifiers_input_signal_is_0() -> None:
     amplifier = Amplifier([IN, 0, IN, 0, OUT, 0, HALT], phase_setting=2)
     assert thruster_signal_from([amplifier]) == 0
+
+
+def test_the_last_amplifiers_output_signal_is_sent_to_the_thrusters() -> None:
+    last_output = 70
+    amplifiers = [
+        Amplifier([OUT, 3, HALT, 50], phase_setting=0),
+        Amplifier([OUT, 3, HALT, 60], phase_setting=1),
+        Amplifier([OUT, 3, HALT, last_output], phase_setting=2),
+    ]
+    assert thruster_signal_from(amplifiers) == last_output

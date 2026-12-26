@@ -14,5 +14,5 @@ class Amplifier:
         return output_signal
 
 
-def thruster_signal_from(amplifiers: list[Amplifier]) -> int:  # ruff: ignore[unused-function-parameter]
-    return 0
+def thruster_signal_from(amplifiers: list[Amplifier]) -> int:
+    return amplifiers[-1].output_signal_for(input_signal=0)
