@@ -15,4 +15,7 @@ class Amplifier:
 
 
 def thruster_signal_from(amplifiers: list[Amplifier]) -> int:
-    return amplifiers[-1].output_signal_for(input_signal=0)
+    signal = 0
+    for amplifier in amplifiers:
+        signal = amplifier.output_signal_for(signal)
+    return signal

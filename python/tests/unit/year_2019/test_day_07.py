@@ -1,7 +1,7 @@
 from typing import Final
 
 from year_2019.day_07 import Amplifier, thruster_signal_from
-from year_2019.intcode import HALT, IN, OUT
+from year_2019.intcode import ADD, HALT, IN, OUT
 
 ECHO_INPUT_SIGNAL: Final = [IN, 0, IN, 0, OUT, 0, HALT]
 
@@ -31,3 +31,13 @@ def test_the_last_amplifiers_output_signal_is_sent_to_the_thrusters() -> None:
         Amplifier([OUT, 3, HALT, last_output], phase_setting=2),
     ]
     assert thruster_signal_from(amplifiers) == last_output
+
+
+def test_each_later_amplifiers_input_signal_is_the_output_signal_of_the_one_before() -> None:
+    add_phase_setting = [IN, 0, IN, 1, ADD, 0, 1, 0, OUT, 0, HALT]
+    amplifiers = [
+        Amplifier(add_phase_setting, phase_setting=1),
+        Amplifier(add_phase_setting, phase_setting=2),
+        Amplifier(add_phase_setting, phase_setting=4),
+    ]
+    assert thruster_signal_from(amplifiers) == 1 + 2 + 4

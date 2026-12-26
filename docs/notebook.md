@@ -7,7 +7,7 @@ wherever they belong.
 
 ### 2019 day 7 part 1
 
-- Each later amplifier's input signal is the output signal of the one before.
+- Time to send a signal through lots of amplifiers grows in step with their number.
 - Each phase setting from 0 to 4 is used exactly once.
 - The highest signal is the largest from any order of the phase settings.
 - Running day 7 prints the highest signal that can be sent to the thrusters.
