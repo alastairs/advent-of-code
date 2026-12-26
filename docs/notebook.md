@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 7 part 2
 
-- A waiting program has already given the outputs from before it stopped.
 - A waiting program saves its next input when it arrives.
 - A program carries on from the instruction it was waiting at.
 - A program that carries on still has the values it saved before it stopped.

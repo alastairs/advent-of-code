@@ -186,6 +186,9 @@ class TestInput:
     def test_waits_for_an_input_that_has_not_arrived(self) -> None:
         assert outputs_of([IN, 7, IN, 7, OUT, 7, HALT, 0], inputs=[50]) == []
 
+    def test_a_waiting_program_has_already_given_its_earlier_output(self) -> None:
+        assert outputs_of([OUT, 7, IN, 7, OUT, 7, HALT, 50]) == [50]
+
 
 class TestOutput:
     def test_a_program_that_only_halts_outputs_nothing(self) -> None:
