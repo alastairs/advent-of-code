@@ -83,3 +83,12 @@ class TestFeedbackLoop:
         phase_setting = 5
         amplifier = Amplifier(ADD_PHASE_SETTING_TO_INPUT_SIGNAL, phase_setting)
         assert thruster_signal_from_feedback_loop([amplifier]) == input_signal + phase_setting
+
+    def test_each_later_amplifier_is_sent_the_output_signal_of_the_one_before(self) -> None:
+        append_phase_setting = [IN, 0, IN, 1, 1002, 1, 10, 1, ADD, 0, 1, 0, OUT, 0, HALT]
+        amplifiers = [
+            Amplifier(append_phase_setting, phase_setting=5),
+            Amplifier(append_phase_setting, phase_setting=6),
+            Amplifier(append_phase_setting, phase_setting=7),
+        ]
+        assert thruster_signal_from_feedback_loop(amplifiers) == 567
