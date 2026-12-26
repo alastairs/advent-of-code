@@ -74,14 +74,12 @@ def test_the_highest_signal_is_the_largest_from_any_order_of_the_phase_settings(
     assert highest_thruster_signal_from(program) == 65210
 
 
-def test_a_feedback_loop_with_no_amplifiers_sends_a_signal_of_0_to_the_thrusters() -> None:
-    assert thruster_signal_from_feedback_loop([]) == 0
+class TestFeedbackLoop:
+    def test_no_amplifiers_send_a_signal_of_0_to_the_thrusters(self) -> None:
+        assert thruster_signal_from_feedback_loop([]) == 0
 
-
-def test_the_first_amplifier_in_a_feedback_loop_is_sent_a_signal_of_0_to_start_the_process() -> (
-    None
-):
-    input_signal = 0
-    phase_setting = 5
-    amplifier = Amplifier(ADD_PHASE_SETTING_TO_INPUT_SIGNAL, phase_setting)
-    assert thruster_signal_from_feedback_loop([amplifier]) == input_signal + phase_setting
+    def test_the_first_amplifier_is_sent_a_signal_of_0_to_start_the_process(self) -> None:
+        input_signal = 0
+        phase_setting = 5
+        amplifier = Amplifier(ADD_PHASE_SETTING_TO_INPUT_SIGNAL, phase_setting)
+        assert thruster_signal_from_feedback_loop([amplifier]) == input_signal + phase_setting
