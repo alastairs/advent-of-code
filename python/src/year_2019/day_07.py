@@ -26,9 +26,9 @@ def thruster_signal_from(amplifiers: list[Amplifier]) -> int:
     return signal
 
 
-def thruster_signal_from_feedback_loop(
-    amplifiers: list[Amplifier],  # ruff: ignore[unused-function-parameter]
-) -> int:
+def thruster_signal_from_feedback_loop(amplifiers: list[Amplifier]) -> int:
+    if amplifiers:
+        return amplifiers[0].output_signal_for(0)
     return 0
 
 
