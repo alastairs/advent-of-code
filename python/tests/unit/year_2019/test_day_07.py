@@ -1,7 +1,12 @@
 from typing import Final
 
 from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
-from year_2019.day_07 import Amplifier, highest_thruster_signal_from, thruster_signal_from
+from year_2019.day_07 import (
+    Amplifier,
+    highest_thruster_signal_from,
+    thruster_signal_from,
+    thruster_signal_from_feedback_loop,
+)
 from year_2019.intcode import ADD, HALT, IN, OUT, program_in
 
 ECHO_INPUT_SIGNAL: Final = [IN, 0, IN, 0, OUT, 0, HALT]
@@ -64,3 +69,7 @@ def test_the_highest_signal_is_the_largest_from_any_order_of_the_phase_settings(
         1002,33,7,33,1,33,31,31,1,32,31,31,4,31,99,0,0,0
     """)
     assert highest_thruster_signal_from(program) == 65210
+
+
+def test_a_feedback_loop_with_no_amplifiers_sends_a_signal_of_0_to_the_thrusters() -> None:
+    assert thruster_signal_from_feedback_loop([]) == 0

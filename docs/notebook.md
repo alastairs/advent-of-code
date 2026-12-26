@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 7 part 2
 
-- A feedback loop with no amplifiers sends a signal of 0 to the thrusters.
 - The first amplifier in a feedback loop is sent a signal of 0 to start the process.
 - A program can wait for an input that hasn't arrived, instead of reporting that it's missing.
 - A waiting program has already given the outputs from before it stopped.

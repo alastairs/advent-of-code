@@ -26,6 +26,12 @@ def thruster_signal_from(amplifiers: list[Amplifier]) -> int:
     return signal
 
 
+def thruster_signal_from_feedback_loop(
+    amplifiers: list[Amplifier],  # ruff: ignore[unused-function-parameter]
+) -> int:
+    return 0
+
+
 def highest_thruster_signal_from(program: Program) -> int:
     return max(
         thruster_signal_from([
