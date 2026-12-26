@@ -38,7 +38,8 @@ class Computer:
             if opcode not in self.instruction_set:
                 message = f"Unknown opcode {opcode} at position {position}"
                 raise ValueError(message)
-            if opcode == IN and not self.inputs:
+            is_waiting = opcode == IN and not self.inputs
+            if is_waiting:
                 return
             operation = self.instruction_set[opcode]
             self.program_counter += operation.size
