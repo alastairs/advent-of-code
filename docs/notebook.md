@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 7 part 1
 
-- An amplifier's program is given its input signal second.
 - The first amplifier's input signal is 0.
 - Each later amplifier's input signal is the output signal of the one before.
 - Each phase setting from 0 to 4 is used exactly once.
