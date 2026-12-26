@@ -1,8 +1,9 @@
+import sys
 from dataclasses import dataclass
 from itertools import permutations
 from typing import Final
 
-from year_2019.intcode import outputs_of
+from year_2019.intcode import outputs_of, program_in
 lazy from year_2019.intcode import Program
 
 PHASE_SETTINGS: Final = range(5)
@@ -32,3 +33,7 @@ def highest_thruster_signal_from(program: Program) -> int:
         ])
         for phase_settings in permutations(PHASE_SETTINGS)
     )
+
+
+if __name__ == "__main__":
+    print(highest_thruster_signal_from(program_in(sys.stdin.read())))  # ruff: ignore[print]
