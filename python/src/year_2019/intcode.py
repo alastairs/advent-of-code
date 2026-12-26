@@ -43,7 +43,7 @@ class Computer:
             operation = self.instruction_set[opcode]
             self.program_counter += operation.size
             parameters = self.memory[position + 1 : self.program_counter]
-            operation.run(self, Instruction(position, modes, parameters))
+            operation.run(self, Instruction(modes, parameters))
 
     def first_value(self, instruction: Instruction) -> int:
         return self.value_of(instruction.parameters[0], instruction.first_mode)
@@ -57,7 +57,6 @@ class Computer:
 
 @dataclass(frozen=True, slots=True)
 class Instruction:
-    position: int
     modes: int
     parameters: list[int]
 
