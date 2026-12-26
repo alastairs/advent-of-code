@@ -12,3 +12,7 @@ class Amplifier:
     def output_signal_for(self, input_signal: int) -> int:
         [output_signal] = outputs_of(self.program, [self.phase_setting, input_signal])
         return output_signal
+
+
+def thruster_signal_from(amplifiers: list[Amplifier]) -> int:  # ruff: ignore[unused-function-parameter]
+    return 0

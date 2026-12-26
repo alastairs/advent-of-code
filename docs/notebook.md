@@ -7,7 +7,7 @@ wherever they belong.
 
 ### 2019 day 7 part 1
 
-- The first amplifier's input signal is 0.
+- An amplifier's output signal is sent to the thrusters.
 - Each later amplifier's input signal is the output signal of the one before.
 - Each phase setting from 0 to 4 is used exactly once.
 - The highest signal is the largest from any order of the phase settings.
