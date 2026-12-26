@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 7 part 1
 
-- The highest signal is the largest from any order of the phase settings.
 - Running day 7 prints the highest signal that can be sent to the thrusters.
 
 ## Deferred work

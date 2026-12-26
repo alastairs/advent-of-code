@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from itertools import permutations
 
 from year_2019.intcode import outputs_of
 lazy from year_2019.intcode import Program
@@ -21,5 +22,10 @@ def thruster_signal_from(amplifiers: list[Amplifier]) -> int:
     return signal
 
 
-def highest_thruster_signal_from(program: Program) -> int:  # ruff: ignore[unused-function-parameter]
-    return 15
+def highest_thruster_signal_from(program: Program) -> int:
+    return max(
+        thruster_signal_from([
+            Amplifier(program, phase_setting) for phase_setting in phase_settings
+        ])
+        for phase_settings in permutations(range(5))
+    )
