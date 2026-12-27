@@ -202,6 +202,11 @@ class TestWaitingForInput:
         computer.receive(60)
         assert computer.outputs == [50, 60]
 
+    def test_still_has_the_values_it_saved_before_it_stopped(self) -> None:
+        computer = start([ADD, 9, 10, 11, IN, 12, OUT, 11, HALT, 20, 30, 0, 0])
+        computer.receive(60)
+        assert computer.outputs == [20 + 30]
+
 
 class TestOutput:
     def test_a_program_that_only_halts_outputs_nothing(self) -> None:

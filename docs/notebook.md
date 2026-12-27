@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 7 part 2
 
-- A program that carries on still has the values it saved before it stopped.
 - A program can wait more than once.
 - An amplifier's phase setting is only given to its first input instruction.
 - An amplifier that is sent another signal carries on, without restarting its program.
