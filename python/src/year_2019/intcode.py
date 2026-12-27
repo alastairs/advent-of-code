@@ -89,7 +89,7 @@ def outputs_of(program: Program, inputs: Inputs = ()) -> Outputs:
 
 
 def final_state_of(program: Program) -> Memory:
-    return _run(program, inputs=()).memory
+    return start(program).memory
 
 
 def start(program: Program) -> Computer:
