@@ -197,6 +197,11 @@ class TestWaitingForInput:
         computer.receive(50)
         assert computer.outputs == [50]
 
+    def test_carries_on_from_the_instruction_it_was_waiting_at(self) -> None:
+        computer = start([OUT, 7, IN, 8, OUT, 8, HALT, 50, 0])
+        computer.receive(60)
+        assert computer.outputs == [50, 60]
+
 
 class TestOutput:
     def test_a_program_that_only_halts_outputs_nothing(self) -> None:
