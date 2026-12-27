@@ -46,6 +46,10 @@ class Computer:
             parameters = self.memory[position + 1 : self.program_counter]
             operation.run(self, Instruction(modes, parameters))
 
+    def receive(self, program_input: int) -> None:
+        self.inputs.append(program_input)
+        self.run()
+
     def first_value(self, instruction: Instruction) -> int:
         return self.value_of(instruction.parameters[0], instruction.first_mode)
 
@@ -86,6 +90,10 @@ def outputs_of(program: Program, inputs: Inputs = ()) -> Outputs:
 
 def final_state_of(program: Program) -> Memory:
     return _run(program, inputs=()).memory
+
+
+def start(program: Program) -> Computer:
+    return _run(program, inputs=())
 
 
 def _run(program: Program, inputs: Inputs) -> Computer:

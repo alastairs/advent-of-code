@@ -17,6 +17,7 @@ from year_2019.intcode import (
     final_state_of,
     outputs_of,
     program_in,
+    start,
 )
 lazy from year_2019.intcode import Program
 
@@ -188,6 +189,11 @@ class TestInput:
 
     def test_a_waiting_program_has_already_given_its_earlier_output(self) -> None:
         assert outputs_of([OUT, 7, IN, 7, OUT, 7, HALT, 50]) == [50]
+
+    def test_a_waiting_program_saves_its_next_input_when_it_arrives(self) -> None:
+        computer = start([IN, 5, OUT, 5, HALT, 0])
+        computer.receive(50)
+        assert computer.outputs == [50]
 
 
 class TestOutput:
