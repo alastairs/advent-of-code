@@ -184,13 +184,15 @@ class TestInput:
 
         assert slowdown_from_tenfold_input(read_all, [50] * 30) < SUPER_LINEAR_SLOWDOWN
 
+
+class TestWaitingForInput:
     def test_waits_for_an_input_that_has_not_arrived(self) -> None:
         assert outputs_of([IN, 7, IN, 7, OUT, 7, HALT, 0], inputs=[50]) == []
 
-    def test_a_waiting_program_has_already_given_its_earlier_output(self) -> None:
+    def test_has_already_given_its_earlier_output(self) -> None:
         assert outputs_of([OUT, 7, IN, 7, OUT, 7, HALT, 50]) == [50]
 
-    def test_a_waiting_program_saves_its_next_input_when_it_arrives(self) -> None:
+    def test_saves_its_next_input_when_it_arrives(self) -> None:
         computer = start([IN, 5, OUT, 5, HALT, 0])
         computer.receive(50)
         assert computer.outputs == [50]
