@@ -207,6 +207,13 @@ class TestWaitingForInput:
         computer.receive(60)
         assert computer.outputs == [20 + 30]
 
+    def test_can_wait_more_than_once(self) -> None:
+        computer = start([IN, 13, OUT, 13, IN, 13, OUT, 13, IN, 13, OUT, 13, HALT, 0])
+        computer.receive(50)
+        computer.receive(60)
+        computer.receive(70)
+        assert computer.outputs == [50, 60, 70]
+
 
 class TestOutput:
     def test_a_program_that_only_halts_outputs_nothing(self) -> None:
