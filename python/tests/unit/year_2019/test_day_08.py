@@ -35,6 +35,11 @@ def test_an_image_has_the_checksum_of_its_layer_with_the_fewest_0_digits() -> No
     assert image.checksum == fewest_zeros.checksum
 
 
+def test_an_image_with_no_layers_cannot_be_decoded() -> None:
+    with pytest.raises(ValueError, match="No layers"):
+        _ = Image([]).decoded
+
+
 class TestReadingAnImage:
     def test_empty_data_has_no_layers(self) -> None:
         assert read_image("", width=3, height=2) == Image([])

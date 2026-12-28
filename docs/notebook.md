@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 8 part 2
 
-- An image with no layers can't be decoded, which is reported.
 - An image with one layer decodes to that layer.
 - A transparent pixel shows the first pixel behind it that isn't transparent.
 - A pixel that is transparent in every layer stays transparent.
