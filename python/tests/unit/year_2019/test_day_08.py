@@ -32,19 +32,17 @@ def test_the_layer_with_the_fewest_0_digits_can_be_anywhere_in_the_image() -> No
     assert image.layer_with_fewest_zeros == fewest_zeros
 
 
-def test_empty_image_data_has_no_layers() -> None:
-    assert read_image("", width=3, height=2) == Image([])
+class TestReadingAnImage:
+    def test_empty_data_has_no_layers(self) -> None:
+        assert read_image("", width=3, height=2) == Image([])
 
+    def test_data_that_fills_one_layer_has_one_layer(self) -> None:
+        assert read_image("123456", width=3, height=2) == Image([Layer("123456")])
 
-def test_image_data_that_fills_one_layer_has_one_layer() -> None:
-    assert read_image("123456", width=3, height=2) == Image([Layer("123456")])
+    def test_data_that_stops_partway_through_a_layer_is_reported(self) -> None:
+        with pytest.raises(ValueError, match="Incomplete layer"):
+            _ = read_image("123456789", width=3, height=2)
 
-
-def test_image_data_that_stops_partway_through_a_layer_is_reported() -> None:
-    with pytest.raises(ValueError, match="Incomplete layer"):
-        _ = read_image("123456789", width=3, height=2)
-
-
-def test_each_layer_starts_where_the_one_before_it_ended() -> None:
-    layers = [Layer("123456"), Layer("789012"), Layer("345678")]
-    assert read_image("123456789012345678", width=3, height=2) == Image(layers)
+    def test_each_layer_starts_where_the_one_before_it_ended(self) -> None:
+        layers = [Layer("123456"), Layer("789012"), Layer("345678")]
+        assert read_image("123456789012345678", width=3, height=2) == Image(layers)
