@@ -53,6 +53,10 @@ class Computer:
         [destination] = instruction.parameters
         self.save(self.inputs.popleft(), destination)
 
+    def output(self, instruction: Instruction) -> None:
+        [parameter] = instruction.parameters
+        self.outputs.append(self.value_of(parameter, instruction.modes))
+
     def first_value(self, instruction: Instruction) -> int:
         return self.value_of(instruction.parameters[0], instruction.first_mode)
 
@@ -99,11 +103,6 @@ def start(program: Program) -> Computer:
     return computer
 
 
-def _output(computer: Computer, instruction: Instruction) -> None:
-    [parameter] = instruction.parameters
-    computer.outputs.append(computer.value_of(parameter, instruction.modes))
-
-
 def _calculate(
     calculation: Callable[[int, int], int], computer: Computer, instruction: Instruction
 ) -> None:
@@ -129,7 +128,7 @@ INSTRUCTION_SET: Final = {
     ADD: Operation(size=4, run=partial(_calculate, add)),
     MULT: Operation(size=4, run=partial(_calculate, mul)),
     IN: Operation(size=2, run=Computer.save_input),
-    OUT: Operation(size=2, run=_output),
+    OUT: Operation(size=2, run=Computer.output),
     JNZ: Operation(size=3, run=partial(_jump_if, _is_not_zero)),
     JZ: Operation(size=3, run=partial(_jump_if, _is_zero)),
     LT: Operation(size=4, run=partial(_calculate, lt)),
