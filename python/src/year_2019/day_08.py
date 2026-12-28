@@ -32,4 +32,7 @@ def read_image(image_data: str, width: int, height: int) -> Image:
     if len(image_data) % layer_size != 0:
         message = "Incomplete layer"
         raise ValueError(message)
-    return Image([Layer(image_data)])
+    return Image([
+        Layer(image_data[start : start + layer_size])
+        for start in range(0, len(image_data), layer_size)
+    ])
