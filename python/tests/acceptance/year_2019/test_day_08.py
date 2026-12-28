@@ -1,11 +1,8 @@
 lazy from collections.abc import Callable
 
-import pytest
-
 from year_2019 import day_08
 
 
-@pytest.mark.xfail(raises=AssertionError, reason="Day 8 part 1 is not finished")
 def test_running_day_8_prints_the_1_digits_times_the_2_digits_on_the_layer_with_fewest_0_digits(
     answers_from: Callable[[str, str], list[str]],
 ) -> None:

@@ -1,3 +1,4 @@
+import sys
 from dataclasses import dataclass
 
 
@@ -34,3 +35,8 @@ def read_image(image_data: str, width: int, height: int) -> Image:
     return Image([
         Layer(digits[start : start + layer_size]) for start in range(0, len(digits), layer_size)
     ])
+
+
+if __name__ == "__main__":
+    image = read_image(sys.stdin.read(), width=25, height=6)
+    print(image.layer_with_fewest_zeros.checksum)  # ruff: ignore[print]
