@@ -1,5 +1,8 @@
 import sys
 from dataclasses import dataclass
+from typing import Final
+
+TRANSPARENT: Final = "2"
 
 
 @dataclass(frozen=True, slots=True)
@@ -25,7 +28,7 @@ class Image:
     @property
     def decoded(self) -> Layer:
         self._require_layers()
-        return next(layer for layer in self.layers if layer.digits != "2")
+        return next(layer for layer in self.layers if layer.digits != TRANSPARENT)
 
     @property
     def _layer_with_fewest_zeros(self) -> Layer:
