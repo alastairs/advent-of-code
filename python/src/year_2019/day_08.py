@@ -23,3 +23,11 @@ class Image:
             message = "No layers"
             raise ValueError(message)
         return min(self.layers, key=lambda layer: layer.number_of("0"))
+
+
+def read_image(
+    image_data: str,  # ruff: ignore[unused-function-parameter]
+    width: int,  # ruff: ignore[unused-function-parameter]
+    height: int,  # ruff: ignore[unused-function-parameter]
+) -> Image:
+    return Image([])

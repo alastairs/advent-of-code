@@ -1,6 +1,6 @@
 import pytest
 
-from year_2019.day_08 import Image, Layer
+from year_2019.day_08 import Image, Layer, read_image
 
 
 @pytest.mark.parametrize(
@@ -30,3 +30,7 @@ def test_the_layer_with_the_fewest_0_digits_can_be_anywhere_in_the_image() -> No
     fewest_zeros = Layer("012234")
     image = Image([Layer("001122"), fewest_zeros, Layer("000111")])
     assert image.layer_with_fewest_zeros == fewest_zeros
+
+
+def test_empty_image_data_has_no_layers() -> None:
+    assert read_image("", width=3, height=2) == Image([])
