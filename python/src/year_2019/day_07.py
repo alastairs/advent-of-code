@@ -15,6 +15,9 @@ class Amplifier:
 
     def output_signal_for(self, input_signal: int) -> int:
         self.computer.receive(input_signal)
+        if not self.computer.outputs:
+            message = "No output signal"
+            raise ValueError(message)
         return self.computer.outputs[-1]
 
 

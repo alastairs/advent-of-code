@@ -1,5 +1,7 @@
 from typing import Final
 
+import pytest
+
 from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
 from year_2019.day_07 import (
     Amplifier,
@@ -30,6 +32,12 @@ def test_an_amplifier_that_is_sent_another_signal_carries_on_without_restarting(
     amplifier = Amplifier(add_signals, phase_setting=5)
     _ = amplifier.output_signal_for(input_signal=50)
     assert amplifier.output_signal_for(input_signal=60) == 50 + 60
+
+
+def test_an_amplifier_whose_program_gives_no_output_signal_is_reported() -> None:
+    amplifier = Amplifier([HALT], phase_setting=5)
+    with pytest.raises(ValueError, match="No output signal"):
+        _ = amplifier.output_signal_for(input_signal=50)
 
 
 class TestAmplifiersInSeries:
