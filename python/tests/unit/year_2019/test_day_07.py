@@ -93,18 +93,16 @@ class TestAmplifiersInSeries:
             slowdown_from_tenfold_input(thruster_signal_from, [amplifier]) < SUPER_LINEAR_SLOWDOWN
         )
 
+    def test_each_phase_setting_from_0_to_4_is_used_exactly_once(self) -> None:
+        add_phase_setting_plus_1 = [IN, 0, IN, 1, ADD, 0, 1, 0, 101, 1, 0, 0, OUT, 0, HALT]
+        assert highest_thruster_signal_from(add_phase_setting_plus_1) == 1 + 2 + 3 + 4 + 5
 
-def test_each_phase_setting_from_0_to_4_is_used_exactly_once() -> None:
-    add_phase_setting_plus_1 = [IN, 0, IN, 1, ADD, 0, 1, 0, 101, 1, 0, 0, OUT, 0, HALT]
-    assert highest_thruster_signal_from(add_phase_setting_plus_1) == 1 + 2 + 3 + 4 + 5
-
-
-def test_the_highest_signal_is_the_largest_from_any_order_of_the_phase_settings() -> None:
-    program = read_program("""
-        3,31,3,32,1002,32,10,32,1001,31,-2,31,1007,31,0,33,
-        1002,33,7,33,1,33,31,31,1,32,31,31,4,31,99,0,0,0
-    """)
-    assert highest_thruster_signal_from(program) == 65210
+    def test_the_highest_signal_is_the_largest_from_any_order_of_the_phase_settings(self) -> None:
+        program = read_program("""
+            3,31,3,32,1002,32,10,32,1001,31,-2,31,1007,31,0,33,
+            1002,33,7,33,1,33,31,31,1,32,31,31,4,31,99,0,0,0
+        """)
+        assert highest_thruster_signal_from(program) == 65210
 
 
 class TestFeedbackLoop:
