@@ -51,15 +51,20 @@ class Computer:
     def has_halted(self) -> bool:
         return self._memory.value_at(self.program_counter) == HALT
 
+    @property
+    def is_waiting(self) -> bool:
+        opcode = self._memory.value_at(self.program_counter) % 100
+        return opcode == IN and not self.inputs
+
     def run(self) -> None:
-        while not self.has_halted:
-            instruction = self._decode_instruction()
-            is_waiting = instruction.opcode == IN and not self.inputs
-            if is_waiting:
-                return
-            operation = INSTRUCTION_SET[instruction.opcode]
-            self.program_counter += operation.size
-            operation.run(self, instruction)
+        while not (self.has_halted or self.is_waiting):
+            self._run_next_instruction()
+
+    def _run_next_instruction(self) -> None:
+        instruction = self._decode_instruction()
+        operation = INSTRUCTION_SET[instruction.opcode]
+        self.program_counter += operation.size
+        operation.run(self, instruction)
 
     def _decode_instruction(self) -> Instruction:
         position = self.program_counter
