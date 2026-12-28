@@ -5,7 +5,6 @@ from typing import Final, Self
 lazy from collections.abc import Callable
 
 type Program = list[int]
-type Memory = list[int]
 type Outputs = list[int]
 
 ADD: Final = 1
@@ -21,6 +20,20 @@ HALT: Final = 99
 IMMEDIATE: Final = 1
 
 
+class Memory:
+    def __init__(self, program: Program) -> None:
+        self._values: Final = program.copy()
+
+    def value_at(self, position: int) -> int:
+        return self._values[position]
+
+    def values_between(self, start: int, end: int) -> list[int]:
+        return self._values[start:end]
+
+    def save(self, value: int, position: int) -> None:
+        self._values[position] = value
+
+
 @dataclass(slots=True)
 class Computer:
     _memory: Memory
@@ -30,14 +43,14 @@ class Computer:
 
     @classmethod
     def start(cls, program: Program) -> Self:
-        computer = cls(program.copy())
+        computer = cls(Memory(program))
         computer.run()
         return computer
 
     def run(self) -> None:
-        while self._memory[self.program_counter] != HALT:
+        while self._memory.value_at(self.program_counter) != HALT:
             position = self.program_counter
-            modes, opcode = divmod(self._memory[position], 100)
+            modes, opcode = divmod(self._memory.value_at(position), 100)
             if opcode not in INSTRUCTION_SET:
                 message = f"Unknown opcode {opcode} at position {position}"
                 raise ValueError(message)
@@ -46,7 +59,7 @@ class Computer:
                 return
             operation = INSTRUCTION_SET[opcode]
             self.program_counter += operation.size
-            parameters = self._memory[position + 1 : self.program_counter]
+            parameters = self._memory.values_between(position + 1, self.program_counter)
             operation.run(self, Instruction(modes, parameters))
 
     def receive(self, program_input: int) -> None:
@@ -55,7 +68,7 @@ class Computer:
 
     def save_input(self, instruction: Instruction) -> None:
         [destination] = instruction.parameters
-        self._memory[destination] = self.inputs.popleft()
+        self._memory.save(self.inputs.popleft(), destination)
 
     def output(self, instruction: Instruction) -> None:
         [parameter] = instruction.parameters
@@ -76,7 +89,7 @@ class Computer:
     def _calculate(self, calculation: Callable[[int, int], int], instruction: Instruction) -> None:
         *_, destination = instruction.parameters
         result = calculation(self.first_value(instruction), self.second_value(instruction))
-        self._memory[destination] = int(result)
+        self._memory.save(int(result), destination)
 
     def jump_if_not_zero(self, instruction: Instruction) -> None:
         if self.first_value(instruction) != 0:
@@ -96,7 +109,7 @@ class Computer:
         return parameter if mode == IMMEDIATE else self.value_at(parameter)
 
     def value_at(self, position: int) -> int:
-        return self._memory[position]
+        return self._memory.value_at(position)
 
 
 @dataclass(frozen=True, slots=True)
