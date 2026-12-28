@@ -37,37 +37,37 @@ class Memory:
 @dataclass(slots=True)
 class Computer:
     _memory: Memory
-    inputs: deque[int] = field(default_factory=deque)
+    _inputs: deque[int] = field(default_factory=deque)
     outputs: Outputs = field(default_factory=list)
-    program_counter: int = 0
+    _program_counter: int = 0
 
     @classmethod
     def start(cls, program: Program) -> Self:
         computer = cls(Memory(program))
-        computer.run()
+        computer._run()
         return computer
 
     @property
     def has_halted(self) -> bool:
-        return self._memory.value_at(self.program_counter) == HALT
+        return self._memory.value_at(self._program_counter) == HALT
 
     @property
-    def is_waiting(self) -> bool:
-        opcode = self._memory.value_at(self.program_counter) % 100
-        return opcode == IN and not self.inputs
+    def _is_waiting(self) -> bool:
+        opcode = self._memory.value_at(self._program_counter) % 100
+        return opcode == IN and not self._inputs
 
-    def run(self) -> None:
-        while not (self.has_halted or self.is_waiting):
+    def _run(self) -> None:
+        while not (self.has_halted or self._is_waiting):
             self._run_next_instruction()
 
     def _run_next_instruction(self) -> None:
         instruction = self._decode_instruction()
         operation = INSTRUCTION_SET[instruction.opcode]
-        self.program_counter += operation.size
+        self._program_counter += operation.size
         operation.run(self, instruction)
 
     def _decode_instruction(self) -> Instruction:
-        position = self.program_counter
+        position = self._program_counter
         modes, opcode = divmod(self._memory.value_at(position), 100)
         if opcode not in INSTRUCTION_SET:
             message = f"Unknown opcode {opcode} at position {position}"
@@ -77,11 +77,11 @@ class Computer:
         return Instruction(self._memory, opcode, modes, parameters)
 
     def receive(self, program_input: int) -> None:
-        self.inputs.append(program_input)
-        self.run()
+        self._inputs.append(program_input)
+        self._run()
 
     def save_input(self, instruction: Instruction) -> None:
-        self._memory.save(self.inputs.popleft(), instruction.destination)
+        self._memory.save(self._inputs.popleft(), instruction.destination)
 
     def output(self, instruction: Instruction) -> None:
         self.outputs.append(instruction.first_value)
@@ -93,11 +93,11 @@ class Computer:
 
     def jump_if_not_zero(self, instruction: Instruction) -> None:
         if instruction.first_value != 0:
-            self.program_counter = instruction.second_value
+            self._program_counter = instruction.second_value
 
     def jump_if_zero(self, instruction: Instruction) -> None:
         if instruction.first_value == 0:
-            self.program_counter = instruction.second_value
+            self._program_counter = instruction.second_value
 
     def value_at(self, position: int) -> int:
         return self._memory.value_at(position)
