@@ -1,7 +1,7 @@
 from collections import deque
 from dataclasses import dataclass, field
 from operator import add, eq, lt, mul
-from typing import Final, NewType
+from typing import Final, NewType, Self
 lazy from collections.abc import Callable, Mapping
 
 type Program = list[int]
@@ -28,6 +28,12 @@ class Computer:
     inputs: deque[int] = field(default_factory=deque)
     outputs: Outputs = field(default_factory=lambda: Outputs([]))
     program_counter: int = 0
+
+    @classmethod
+    def start(cls, program: Program) -> Self:
+        computer = cls(INSTRUCTION_SET, Memory(program.copy()))
+        computer.run()
+        return computer
 
     def run(self) -> None:
         while self._memory[self.program_counter] != HALT:
@@ -116,12 +122,6 @@ class Operation:
 
 def read_program(puzzle_input: str) -> Program:
     return [int(number) for number in puzzle_input.split(",")]
-
-
-def start(program: Program) -> Computer:
-    computer = Computer(INSTRUCTION_SET, Memory(program.copy()))
-    computer.run()
-    return computer
 
 
 INSTRUCTION_SET: Final = {

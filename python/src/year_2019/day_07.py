@@ -2,7 +2,7 @@ import sys
 from itertools import permutations
 from typing import Final
 
-from year_2019.intcode import read_program, start
+from year_2019.intcode import Computer, read_program
 lazy from year_2019.intcode import Program
 
 PHASE_SETTINGS: Final = range(5)
@@ -10,7 +10,7 @@ PHASE_SETTINGS: Final = range(5)
 
 class Amplifier:
     def __init__(self, program: Program, phase_setting: int) -> None:
-        self.computer: Final = start(program)
+        self.computer: Final = Computer.start(program)
         self.computer.receive(phase_setting)
 
     def output_signal_for(self, input_signal: int) -> int:

@@ -1,7 +1,7 @@
 import sys
 from typing import Final
 
-from year_2019.intcode import read_program, start
+from year_2019.intcode import Computer, read_program
 lazy from year_2019.intcode import Program
 
 AIR_CONDITIONER: Final = 1
@@ -9,7 +9,7 @@ THERMAL_RADIATOR_CONTROLLER: Final = 5
 
 
 def diagnostic_code_of(program: Program, program_input: int) -> int:
-    computer = start(program)
+    computer = Computer.start(program)
     computer.receive(program_input)
     if not computer.outputs:
         message = "No diagnostic code"

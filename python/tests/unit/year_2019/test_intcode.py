@@ -15,8 +15,8 @@ from year_2019.intcode import (
     LT,
     MULT,
     OUT,
+    Computer,
     read_program,
-    start,
 )
 lazy from year_2019.intcode import Program
 
@@ -192,22 +192,22 @@ class TestWaitingForInput:
         assert outputs_of([OUT, 7, IN, 7, OUT, 7, HALT, 50]) == [50]
 
     def test_saves_its_next_input_when_it_arrives(self) -> None:
-        computer = start([IN, 5, OUT, 5, HALT, 0])
+        computer = Computer.start([IN, 5, OUT, 5, HALT, 0])
         computer.receive(50)
         assert computer.outputs == [50]
 
     def test_carries_on_from_the_instruction_it_was_waiting_at(self) -> None:
-        computer = start([OUT, 7, IN, 8, OUT, 8, HALT, 50, 0])
+        computer = Computer.start([OUT, 7, IN, 8, OUT, 8, HALT, 50, 0])
         computer.receive(60)
         assert computer.outputs == [50, 60]
 
     def test_still_has_the_values_it_saved_before_it_stopped(self) -> None:
-        computer = start([ADD, 9, 10, 11, IN, 12, OUT, 11, HALT, 20, 30, 0, 0])
+        computer = Computer.start([ADD, 9, 10, 11, IN, 12, OUT, 11, HALT, 20, 30, 0, 0])
         computer.receive(60)
         assert computer.outputs == [20 + 30]
 
     def test_can_wait_more_than_once(self) -> None:
-        computer = start([IN, 13, OUT, 13, IN, 13, OUT, 13, IN, 13, OUT, 13, HALT, 0])
+        computer = Computer.start([IN, 13, OUT, 13, IN, 13, OUT, 13, IN, 13, OUT, 13, HALT, 0])
         computer.receive(50)
         computer.receive(60)
         computer.receive(70)
