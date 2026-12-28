@@ -25,7 +25,7 @@ class Image:
     @property
     def decoded(self) -> Layer:
         self._require_layers()
-        return self.layers[0]
+        return next(layer for layer in self.layers if layer.digits != "2")
 
     @property
     def _layer_with_fewest_zeros(self) -> Layer:

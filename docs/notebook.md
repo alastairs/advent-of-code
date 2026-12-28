@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 8 part 2
 
-- A transparent pixel shows the first pixel behind it that isn't transparent.
 - A pixel that is transparent in every layer stays transparent.
 - Each position in the image is decoded separately.
 - Decoding ten times as many layers takes about ten times as long.
