@@ -1,16 +1,16 @@
 import pytest
 
-from year_2019.day_08 import ones_times_twos
+from year_2019.day_08 import checksum_of
 
 
 @pytest.mark.parametrize(
-    ("layer", "check"),
+    ("layer", "checksum"),
     [
         ("112223", 2 * 3),
         ("210111", 4 * 1),
     ],
 )
-def test_a_layers_check_is_its_number_of_1_digits_times_its_number_of_2_digits(
-    layer: str, check: int
+def test_a_layers_checksum_is_its_number_of_1_digits_times_its_number_of_2_digits(
+    layer: str, checksum: int
 ) -> None:
-    assert ones_times_twos(layer) == check
+    assert checksum_of(layer) == checksum
