@@ -221,6 +221,11 @@ class TestHalting:
     def test_has_not_halted_while_it_is_waiting_for_an_input(self) -> None:
         assert not Computer.start([IN, 3, HALT, 0]).has_halted
 
+    def test_ignores_any_more_inputs_once_it_has_halted(self) -> None:
+        computer = Computer.start([OUT, 6, HALT, OUT, 6, HALT, 50])
+        computer.receive(60)
+        assert computer.outputs == [50]
+
 
 class TestOutput:
     def test_a_program_that_only_halts_outputs_nothing(self) -> None:
