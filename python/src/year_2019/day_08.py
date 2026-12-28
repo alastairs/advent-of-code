@@ -16,6 +16,14 @@ class Layer:
     def number_of(self, digit: str) -> int:
         return self.digits.count(digit)
 
+    def stacked_on(self, behind: Layer) -> Layer:
+        return Layer(
+            "".join(
+                hidden if pixel == TRANSPARENT else pixel
+                for pixel, hidden in zip(self.digits, behind.digits, strict=True)
+            )
+        )
+
 
 @dataclass(frozen=True, slots=True)
 class Image:
@@ -28,13 +36,10 @@ class Image:
     @property
     def decoded(self) -> Layer:
         self._require_layers()
-        digits = self.layers[0].digits
+        decoded = self.layers[0]
         for layer in self.layers[1:]:
-            digits = "".join(
-                behind if front == TRANSPARENT else front
-                for front, behind in zip(digits, layer.digits, strict=True)
-            )
-        return Layer(digits)
+            decoded = decoded.stacked_on(layer)
+        return decoded
 
     @property
     def _layer_with_fewest_zeros(self) -> Layer:
