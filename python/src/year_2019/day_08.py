@@ -7,7 +7,10 @@ class Layer:
 
     @property
     def checksum(self) -> int:
-        return self.digits.count("1") * self.digits.count("2")
+        return self.number_of("1") * self.number_of("2")
+
+    def number_of(self, digit: str) -> int:
+        return self.digits.count(digit)
 
 
 def layer_with_fewest_zeros(layers: list[Layer]) -> Layer:
