@@ -60,19 +60,17 @@ class Computer:
             operation = INSTRUCTION_SET[opcode]
             self.program_counter += operation.size
             parameters = self._memory.values_between(position + 1, self.program_counter)
-            operation.run(self, Instruction(modes, parameters))
+            operation.run(self, Instruction(self._memory, modes, parameters))
 
     def receive(self, program_input: int) -> None:
         self.inputs.append(program_input)
         self.run()
 
     def save_input(self, instruction: Instruction) -> None:
-        [destination] = instruction.parameters
-        self._memory.save(self.inputs.popleft(), destination)
+        self._memory.save(self.inputs.popleft(), instruction.destination)
 
     def output(self, instruction: Instruction) -> None:
-        [parameter] = instruction.parameters
-        self.outputs.append(self.value_of(parameter, instruction.modes))
+        self.outputs.append(instruction.first_value)
 
     def add(self, instruction: Instruction) -> None:
         self._calculate(add, instruction)
@@ -87,26 +85,16 @@ class Computer:
         self._calculate(eq, instruction)
 
     def _calculate(self, calculation: Callable[[int, int], int], instruction: Instruction) -> None:
-        *_, destination = instruction.parameters
-        result = calculation(self.first_value(instruction), self.second_value(instruction))
-        self._memory.save(int(result), destination)
+        result = calculation(instruction.first_value, instruction.second_value)
+        self._memory.save(int(result), instruction.destination)
 
     def jump_if_not_zero(self, instruction: Instruction) -> None:
-        if self.first_value(instruction) != 0:
-            self.program_counter = self.second_value(instruction)
+        if instruction.first_value != 0:
+            self.program_counter = instruction.second_value
 
     def jump_if_zero(self, instruction: Instruction) -> None:
-        if self.first_value(instruction) == 0:
-            self.program_counter = self.second_value(instruction)
-
-    def first_value(self, instruction: Instruction) -> int:
-        return self.value_of(instruction.parameters[0], instruction.first_mode)
-
-    def second_value(self, instruction: Instruction) -> int:
-        return self.value_of(instruction.parameters[1], instruction.second_mode)
-
-    def value_of(self, parameter: int, mode: int) -> int:
-        return parameter if mode == IMMEDIATE else self.value_at(parameter)
+        if instruction.first_value == 0:
+            self.program_counter = instruction.second_value
 
     def value_at(self, position: int) -> int:
         return self._memory.value_at(position)
@@ -114,6 +102,7 @@ class Computer:
 
 @dataclass(frozen=True, slots=True)
 class Instruction:
+    memory: Memory
     modes: int
     parameters: list[int]
 
@@ -124,6 +113,21 @@ class Instruction:
     @property
     def second_mode(self) -> int:
         return self.modes // 10
+
+    @property
+    def first_value(self) -> int:
+        return self._value_of(self.parameters[0], self.first_mode)
+
+    @property
+    def second_value(self) -> int:
+        return self._value_of(self.parameters[1], self.second_mode)
+
+    @property
+    def destination(self) -> int:
+        return self.parameters[-1]
+
+    def _value_of(self, parameter: int, mode: int) -> int:
+        return parameter if mode == IMMEDIATE else self.memory.value_at(parameter)
 
 
 @dataclass(frozen=True, slots=True)
