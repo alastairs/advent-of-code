@@ -14,7 +14,6 @@ from year_2019.intcode import (
     LT,
     MULT,
     OUT,
-    final_state_of,
     outputs_of,
     program_in,
     start,
@@ -88,12 +87,12 @@ def test_an_unknown_opcode_is_reported_with_its_position() -> None:
 
 
 def test_many_instructions_run_in_turn_including_ones_changed_by_earlier_instructions() -> None:
-    assert final_state_of([ADD, 1, 1, 4, HALT, 5, 6, 0, HALT]) == [30, 1, 1, 4, MULT, 5, 6, 0, HALT]
+    assert outputs_of([ADD, 1, 1, 4, HALT, 5, 6, 0, OUT, 0, HALT]) == [5 * 6]
 
 
 def test_time_to_run_lots_of_instructions_grows_in_step_with_their_number() -> None:
     def run_then_halt(instructions: list[int]) -> list[int]:
-        return final_state_of([*instructions, HALT])
+        return outputs_of([*instructions, HALT])
 
     assert slowdown_from_tenfold_input(run_then_halt, [ADD, 2, 2, 0]) < SUPER_LINEAR_SLOWDOWN
 
@@ -142,7 +141,7 @@ def test_a_calculation_uses_a_parameter_in_immediate_mode_as_the_value_itself(
 
 
 def test_values_can_be_negative() -> None:
-    assert final_state_of([1101, 100, -1, 4, 0]) == [1101, 100, -1, 4, 100 + -1]
+    assert outputs_of([1101, 100, -1, 7, OUT, 7, HALT, 0]) == [100 + -1]
 
 
 @pytest.mark.parametrize(
