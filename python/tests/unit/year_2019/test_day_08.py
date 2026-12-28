@@ -19,20 +19,19 @@ def test_a_layers_checksum_is_its_number_of_1_digits_times_its_number_of_2_digit
     assert Layer(digits).checksum == checksum
 
 
-def test_an_image_with_no_layers_is_reported() -> None:
-    with pytest.raises(ValueError, match="No layers"):
-        _ = Image([]).checksum
+class TestChecksumOfAnImage:
+    def test_no_layers_are_reported(self) -> None:
+        with pytest.raises(ValueError, match="No layers"):
+            _ = Image([]).checksum
 
+    def test_one_layer_gives_its_own_checksum(self) -> None:
+        only_layer = Layer("012234")
+        assert Image([only_layer]).checksum == only_layer.checksum
 
-def test_an_image_with_one_layer_has_the_checksum_of_that_layer() -> None:
-    only_layer = Layer("012234")
-    assert Image([only_layer]).checksum == only_layer.checksum
-
-
-def test_an_image_has_the_checksum_of_its_layer_with_the_fewest_0_digits() -> None:
-    fewest_zeros = Layer("012234")
-    image = Image([Layer("001122"), fewest_zeros, Layer("000111")])
-    assert image.checksum == fewest_zeros.checksum
+    def test_the_layer_with_the_fewest_0_digits_gives_its_checksum(self) -> None:
+        fewest_zeros = Layer("012234")
+        image = Image([Layer("001122"), fewest_zeros, Layer("000111")])
+        assert image.checksum == fewest_zeros.checksum
 
 
 def test_an_image_with_no_layers_cannot_be_decoded() -> None:
