@@ -24,17 +24,18 @@ class Image:
 
     @property
     def decoded(self) -> Layer:
-        if not self.layers:
-            message = "No layers"
-            raise ValueError(message)
+        self._require_layers()
         return self.layers[0]
 
     @property
     def _layer_with_fewest_zeros(self) -> Layer:
+        self._require_layers()
+        return min(self.layers, key=lambda layer: layer.number_of("0"))
+
+    def _require_layers(self) -> None:
         if not self.layers:
             message = "No layers"
             raise ValueError(message)
-        return min(self.layers, key=lambda layer: layer.number_of("0"))
 
 
 def read_image(image_data: str, width: int, height: int) -> Image:
