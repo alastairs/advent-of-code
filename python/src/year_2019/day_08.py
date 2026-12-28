@@ -26,11 +26,11 @@ class Image:
 
 
 def read_image(image_data: str, width: int, height: int) -> Image:
+    digits = image_data.removesuffix("\n")
     layer_size = width * height
-    if len(image_data) % layer_size != 0:
+    if len(digits) % layer_size != 0:
         message = "Incomplete layer"
         raise ValueError(message)
     return Image([
-        Layer(image_data[start : start + layer_size])
-        for start in range(0, len(image_data), layer_size)
+        Layer(digits[start : start + layer_size]) for start in range(0, len(digits), layer_size)
     ])

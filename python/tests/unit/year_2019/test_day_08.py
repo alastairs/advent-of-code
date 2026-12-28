@@ -50,6 +50,9 @@ class TestReadingAnImage:
         layers = [Layer("123456"), Layer("789012"), Layer("345678")]
         assert read_image("123456789012345678", width=3, height=2) == Image(layers)
 
+    def test_the_line_break_at_the_end_is_not_a_pixel(self) -> None:
+        assert read_image("123456\n", width=3, height=2) == Image([Layer("123456")])
+
     def test_time_for_lots_of_layers_grows_in_step_with_their_number(self) -> None:
         read = partial(read_image, width=3, height=2)
         assert slowdown_from_tenfold_input(read, "123456") < SUPER_LINEAR_SLOWDOWN

@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 8 part 1
 
-- The line break at the end of the puzzle input isn't a pixel.
 - Running day 8 prints the number of 1 digits multiplied by the number of 2 digits, on the layer with
   the fewest 0 digits.
 
