@@ -49,6 +49,12 @@ class TestAmplifier:
         with pytest.raises(ValueError, match="No output signal"):
             _ = amplifier.output_signal_for(input_signal=50)
 
+    def test_the_last_of_many_outputs_for_an_input_signal_is_its_output_signal(self) -> None:
+        last_output = 70
+        output_three_times = [IN, 0, IN, 0, OUT, 11, OUT, 12, OUT, 13, HALT, 50, 60, last_output]
+        amplifier = Amplifier(output_three_times, phase_setting=5)
+        assert amplifier.output_signal_for(input_signal=40) == last_output
+
 
 class TestAmplifiersInSeries:
     def test_no_amplifiers_send_a_signal_of_0_to_the_thrusters(self) -> None:
