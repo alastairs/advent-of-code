@@ -23,6 +23,9 @@ class TestRowsOfALayer:
     def test_no_pixels_make_no_rows(self) -> None:
         assert Layer("").rows(width=2) == []
 
+    def test_pixels_that_fill_one_row_make_one_row(self) -> None:
+        assert Layer("01").rows(width=2) == ["01"]
+
 
 class TestChecksumOfAnImage:
     def test_no_layers_are_reported(self) -> None:

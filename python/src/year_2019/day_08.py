@@ -25,8 +25,10 @@ class Layer:
             )
         )
 
-    def rows(self, width: int) -> list[str]:  # ruff: ignore[unused-self, unused-method-parameter]
-        return []
+    def rows(self, width: int) -> list[str]:  # ruff: ignore[unused-method-parameter]
+        if not self.digits:
+            return []
+        return [self.digits]
 
 
 @dataclass(frozen=True, slots=True)
