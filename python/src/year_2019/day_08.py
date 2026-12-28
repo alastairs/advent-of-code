@@ -25,11 +25,10 @@ class Image:
         return min(self.layers, key=lambda layer: layer.number_of("0"))
 
 
-def read_image(
-    image_data: str,
-    width: int,  # ruff: ignore[unused-function-parameter]
-    height: int,  # ruff: ignore[unused-function-parameter]
-) -> Image:
+def read_image(image_data: str, width: int, height: int) -> Image:
     if not image_data:
         return Image([])
+    if len(image_data) % (width * height) != 0:
+        message = "Incomplete layer"
+        raise ValueError(message)
     return Image([Layer(image_data)])

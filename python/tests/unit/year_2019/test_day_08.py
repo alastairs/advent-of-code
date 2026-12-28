@@ -38,3 +38,8 @@ def test_empty_image_data_has_no_layers() -> None:
 
 def test_image_data_that_fills_one_layer_has_one_layer() -> None:
     assert read_image("123456", width=3, height=2) == Image([Layer("123456")])
+
+
+def test_image_data_that_stops_partway_through_a_layer_is_reported() -> None:
+    with pytest.raises(ValueError, match="Incomplete layer"):
+        _ = read_image("123456789", width=3, height=2)

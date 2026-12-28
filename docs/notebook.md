@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 8 part 1
 
-- Image data that stops partway through a layer is reported.
 - Each layer starts where the one before it ended.
 - Splitting ten times as many layers takes about ten times as long.
 - The line break at the end of the puzzle input isn't a pixel.
