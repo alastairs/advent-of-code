@@ -52,7 +52,7 @@ class Computer:
         return self._memory.value_at(self.program_counter) == HALT
 
     def run(self) -> None:
-        while self._memory.value_at(self.program_counter) != HALT:
+        while not self.has_halted:
             instruction = self._decode_instruction()
             is_waiting = instruction.opcode == IN and not self.inputs
             if is_waiting:
