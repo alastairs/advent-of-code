@@ -139,3 +139,12 @@ class TestFeedbackLoop:
         amplifier = Amplifier([IN, 0, HALT], phase_setting=5)
         with pytest.raises(ValueError, match="No output signal"):
             _ = thruster_signal_from_feedback_loop([amplifier])
+
+    def test_time_to_send_a_signal_round_lots_of_times_grows_in_step_with_their_number(
+        self,
+    ) -> None:
+        def send_round(trips: list[int]) -> int:
+            amplifier = Amplifier([IN, 0, *trips, HALT], phase_setting=5)
+            return thruster_signal_from_feedback_loop([amplifier])
+
+        assert slowdown_from_tenfold_input(send_round, [IN, 1, OUT, 1]) < SUPER_LINEAR_SLOWDOWN

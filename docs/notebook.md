@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 7 part 2
 
-- Time to send a signal round a feedback loop lots of times grows in step with their number.
 - Each phase setting from 5 to 9 is used exactly once in a feedback loop.
 - The highest signal from a feedback loop is the largest from any order of the phase settings.
 - Running day 7 then prints the highest signal from a feedback loop.
