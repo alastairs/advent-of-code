@@ -2,7 +2,7 @@ import sys
 lazy from collections.abc import Callable
 
 
-def masses_in(puzzle_input: str) -> list[int]:
+def read_masses(puzzle_input: str) -> list[int]:
     return [int(line) for line in puzzle_input.splitlines()]
 
 
@@ -28,6 +28,6 @@ def _total(fuel_rule: Callable[[int], int], masses: list[int]) -> int:
 
 
 if __name__ == "__main__":
-    module_masses = masses_in(sys.stdin.read())
+    module_masses = read_masses(sys.stdin.read())
     print(total_fuel_for_modules(module_masses))  # ruff: ignore[print]
     print(total_fuel_to_launch(module_masses))  # ruff: ignore[print]

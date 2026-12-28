@@ -4,7 +4,7 @@ import pytest
 
 from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
 from year_2019.day_01 import (
-    masses_in,
+    read_masses,
     total_fuel_for_modules,
     total_fuel_to_launch,
 )
@@ -14,24 +14,24 @@ EXAMPLE_MASSES: Final = [12, 1969, 100756]
 
 
 def test_an_empty_puzzle_input_has_no_masses() -> None:
-    assert masses_in(puzzle_input="") == []
+    assert read_masses(puzzle_input="") == []
 
 
 def test_a_puzzle_input_of_one_line_has_one_mass() -> None:
-    assert masses_in(puzzle_input="1969\n") == [1969]
+    assert read_masses(puzzle_input="1969\n") == [1969]
 
 
 def test_a_puzzle_input_of_many_lines_has_a_mass_for_each_in_order() -> None:
-    assert masses_in(EXAMPLE_INPUT) == EXAMPLE_MASSES
+    assert read_masses(EXAMPLE_INPUT) == EXAMPLE_MASSES
 
 
 def test_a_line_that_is_not_a_number_is_reported() -> None:
     with pytest.raises(ValueError, match="twelve"):
-        _ = masses_in(puzzle_input="1969\ntwelve\n100756\n")
+        _ = read_masses(puzzle_input="1969\ntwelve\n100756\n")
 
 
 def test_time_to_read_lots_of_lines_grows_in_step_with_their_number() -> None:
-    assert slowdown_from_tenfold_input(masses_in, "1969\n") < SUPER_LINEAR_SLOWDOWN
+    assert slowdown_from_tenfold_input(read_masses, "1969\n") < SUPER_LINEAR_SLOWDOWN
 
 
 def test_no_modules_require_no_fuel() -> None:
