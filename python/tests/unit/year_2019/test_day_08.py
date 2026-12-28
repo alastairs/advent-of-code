@@ -55,6 +55,12 @@ class TestDecodingAnImage:
         image = Image([Layer("0222"), Layer("1122"), Layer("2212"), Layer("0000")])
         assert image.decoded == Layer("0110")
 
+    def test_time_for_lots_of_layers_grows_in_step_with_their_number(self) -> None:
+        def decode(layers: list[Layer]) -> Layer:
+            return Image(layers).decoded
+
+        assert slowdown_from_tenfold_input(decode, [Layer("2")]) < SUPER_LINEAR_SLOWDOWN
+
 
 class TestReadingAnImage:
     def test_empty_data_has_no_layers(self) -> None:

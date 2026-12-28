@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 8 part 2
 
-- Decoding ten times as many layers takes about ten times as long.
 - A white pixel is shown as `#` and a black one as a space.
 - A pixel that is neither black nor white can't be shown, which is reported.
 - Each row of the image is shown on its own line.
