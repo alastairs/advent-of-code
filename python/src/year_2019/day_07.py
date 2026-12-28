@@ -5,7 +5,8 @@ from typing import Final
 from year_2019.intcode import Computer, read_program
 lazy from year_2019.intcode import Program
 
-PHASE_SETTINGS: Final = range(5)
+SERIES_PHASE_SETTINGS: Final = range(5)
+FEEDBACK_LOOP_PHASE_SETTINGS: Final = range(5, 10)
 
 
 class Amplifier:
@@ -48,7 +49,7 @@ def highest_thruster_signal_from(program: Program) -> int:
         thruster_signal_from([
             Amplifier(program, phase_setting) for phase_setting in phase_settings
         ])
-        for phase_settings in permutations(PHASE_SETTINGS)
+        for phase_settings in permutations(SERIES_PHASE_SETTINGS)
     )
 
 
@@ -57,7 +58,7 @@ def highest_thruster_signal_from_feedback_loop(program: Program) -> int:
         thruster_signal_from_feedback_loop([
             Amplifier(program, phase_setting) for phase_setting in phase_settings
         ])
-        for phase_settings in permutations(range(5, 10))
+        for phase_settings in permutations(FEEDBACK_LOOP_PHASE_SETTINGS)
     )
 
 
