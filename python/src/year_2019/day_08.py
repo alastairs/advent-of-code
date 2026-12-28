@@ -66,6 +66,10 @@ def split_every(size: int, digits: str) -> list[str]:
     return [digits[start : start + size] for start in range(0, len(digits), size)]
 
 
+def shown(pixel: str) -> str:  # ruff: ignore[unused-function-parameter]
+    return "#"
+
+
 if __name__ == "__main__":
     image = read_image(sys.stdin.read(), width=25, height=6)
     print(image.checksum)  # ruff: ignore[print]

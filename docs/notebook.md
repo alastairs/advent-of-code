@@ -7,7 +7,7 @@ wherever they belong.
 
 ### 2019 day 8 part 2
 
-- A white pixel is shown as `#` and a black one as a space.
+- A black pixel is shown as a space.
 - A pixel that is neither black nor white can't be shown, which is reported.
 - Running day 8 then prints the decoded image.
 
