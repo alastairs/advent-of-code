@@ -61,6 +61,9 @@ class Computer:
     def value_at(self, position: int) -> int:
         return self.memory[position]
 
+    def save(self, value: int, position: int) -> None:
+        self.memory[position] = value
+
 
 @dataclass(frozen=True, slots=True)
 class Instruction:
@@ -94,7 +97,7 @@ def start(program: Program) -> Computer:
 
 def _save_input(computer: Computer, instruction: Instruction) -> None:
     [destination] = instruction.parameters
-    computer.memory[destination] = computer.inputs.popleft()
+    computer.save(computer.inputs.popleft(), destination)
 
 
 def _output(computer: Computer, instruction: Instruction) -> None:
@@ -107,7 +110,7 @@ def _calculate(
 ) -> None:
     *_, destination = instruction.parameters
     result = calculation(computer.first_value(instruction), computer.second_value(instruction))
-    computer.memory[destination] = int(result)
+    computer.save(int(result), destination)
 
 
 def _jump_if(test: Callable[[int], bool], computer: Computer, instruction: Instruction) -> None:
