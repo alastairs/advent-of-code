@@ -21,18 +21,18 @@ def test_a_layers_checksum_is_its_number_of_1_digits_times_its_number_of_2_digit
 
 def test_an_image_with_no_layers_is_reported() -> None:
     with pytest.raises(ValueError, match="No layers"):
-        _ = Image([]).layer_with_fewest_zeros
+        _ = Image([]).checksum
 
 
-def test_the_only_layer_of_an_image_has_the_fewest_0_digits() -> None:
+def test_an_image_with_one_layer_has_the_checksum_of_that_layer() -> None:
     only_layer = Layer("012234")
-    assert Image([only_layer]).layer_with_fewest_zeros == only_layer
+    assert Image([only_layer]).checksum == only_layer.checksum
 
 
-def test_the_layer_with_the_fewest_0_digits_can_be_anywhere_in_the_image() -> None:
+def test_an_image_has_the_checksum_of_its_layer_with_the_fewest_0_digits() -> None:
     fewest_zeros = Layer("012234")
     image = Image([Layer("001122"), fewest_zeros, Layer("000111")])
-    assert image.layer_with_fewest_zeros == fewest_zeros
+    assert image.checksum == fewest_zeros.checksum
 
 
 class TestReadingAnImage:

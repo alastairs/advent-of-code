@@ -20,10 +20,10 @@ class Image:
 
     @property
     def checksum(self) -> int:
-        return self.layer_with_fewest_zeros.checksum
+        return self._layer_with_fewest_zeros.checksum
 
     @property
-    def layer_with_fewest_zeros(self) -> Layer:
+    def _layer_with_fewest_zeros(self) -> Layer:
         if not self.layers:
             message = "No layers"
             raise ValueError(message)
