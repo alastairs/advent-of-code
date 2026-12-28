@@ -25,6 +25,9 @@ class Layer:
             )
         )
 
+    def rows(self, width: int) -> list[str]:  # ruff: ignore[unused-self, unused-method-parameter]
+        return []
+
 
 @dataclass(frozen=True, slots=True)
 class Image:

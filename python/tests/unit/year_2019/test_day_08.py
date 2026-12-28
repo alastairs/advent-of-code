@@ -19,6 +19,11 @@ def test_a_layers_checksum_is_its_number_of_1_digits_times_its_number_of_2_digit
     assert Layer(digits).checksum == checksum
 
 
+class TestRowsOfALayer:
+    def test_no_pixels_make_no_rows(self) -> None:
+        assert Layer("").rows(width=2) == []
+
+
 class TestChecksumOfAnImage:
     def test_no_layers_are_reported(self) -> None:
         with pytest.raises(ValueError, match="No layers"):

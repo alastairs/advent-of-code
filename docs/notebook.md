@@ -7,9 +7,10 @@ wherever they belong.
 
 ### 2019 day 8 part 2
 
+- Pixels that fill one row make one row.
+- Each row starts where the one before it ended.
 - A white pixel is shown as `#` and a black one as a space.
 - A pixel that is neither black nor white can't be shown, which is reported.
-- Each row of the image is shown on its own line.
 - Running day 8 then prints the decoded image.
 
 ## Deferred work
