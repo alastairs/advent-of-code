@@ -18,7 +18,7 @@ ADD_PHASE_SETTING_TO_INPUT_SIGNAL: Final = [IN, 0, IN, 1, ADD, 0, 1, 0, OUT, 0, 
 class TestAmplifier:
     def test_gives_its_program_the_phase_setting_first(self) -> None:
         phase_setting = 2
-        amplifier = Amplifier([IN, 0, OUT, 0, HALT], phase_setting)
+        amplifier = Amplifier([IN, 0, IN, 1, OUT, 0, HALT], phase_setting)
         assert amplifier.output_signal_for(input_signal=50) == phase_setting
 
     def test_gives_its_program_the_input_signal_second(self) -> None:
@@ -43,6 +43,12 @@ class TestAmplifier:
         with pytest.raises(ValueError, match="No output signal"):
             _ = amplifier.output_signal_for(input_signal=60)
 
+    def test_an_output_given_before_an_input_signal_arrives_is_not_an_answer_to_it(self) -> None:
+        output_phase_setting_then_read_signal = [IN, 0, OUT, 0, IN, 0, HALT]
+        amplifier = Amplifier(output_phase_setting_then_read_signal, phase_setting=5)
+        with pytest.raises(ValueError, match="No output signal"):
+            _ = amplifier.output_signal_for(input_signal=50)
+
 
 class TestAmplifiersInSeries:
     def test_no_amplifiers_send_a_signal_of_0_to_the_thrusters(self) -> None:
@@ -55,9 +61,9 @@ class TestAmplifiersInSeries:
     def test_the_last_amplifiers_output_signal_is_sent_to_the_thrusters(self) -> None:
         last_output = 70
         amplifiers = [
-            Amplifier([OUT, 3, HALT, 50], phase_setting=0),
-            Amplifier([OUT, 3, HALT, 60], phase_setting=1),
-            Amplifier([OUT, 3, HALT, last_output], phase_setting=2),
+            Amplifier([IN, 0, IN, 0, OUT, 7, HALT, 50], phase_setting=0),
+            Amplifier([IN, 0, IN, 0, OUT, 7, HALT, 60], phase_setting=1),
+            Amplifier([IN, 0, IN, 0, OUT, 7, HALT, last_output], phase_setting=2),
         ]
         assert thruster_signal_from(amplifiers) == last_output
 

@@ -18,6 +18,7 @@ class Amplifier:
         return self._computer.has_halted
 
     def output_signal_for(self, input_signal: int) -> int:
+        self._computer.outputs.clear()
         self._computer.receive(input_signal)
         if not self._computer.outputs:
             message = "No output signal"

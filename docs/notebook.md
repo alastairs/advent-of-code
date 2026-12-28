@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 7 part 2
 
-- An output given before an input signal arrives isn't an answer to it.
 - A feedback loop whose amplifiers halt before a signal arrives is reported, instead of sending 0.
 - The last of many output signals for one input signal is the amplifier's output signal.
 - Time to send a signal round a feedback loop lots of times grows in step with their number.
