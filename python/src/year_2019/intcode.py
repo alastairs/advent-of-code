@@ -27,7 +27,7 @@ IMMEDIATE: Final = 1
 class Computer:
     instruction_set: Mapping[int, Operation]
     memory: Memory
-    inputs: deque[int]
+    inputs: deque[int] = field(default_factory=deque)
     outputs: Outputs = field(default_factory=lambda: Outputs([]))
     program_counter: int = 0
 
@@ -96,11 +96,7 @@ def final_state_of(program: Program) -> Memory:
 
 
 def start(program: Program) -> Computer:
-    return _run(program, inputs=())
-
-
-def _run(program: Program, inputs: Inputs) -> Computer:
-    computer = Computer(INSTRUCTION_SET, Memory(program.copy()), deque(inputs))
+    computer = Computer(INSTRUCTION_SET, Memory(program.copy()))
     computer.run()
     return computer
 
