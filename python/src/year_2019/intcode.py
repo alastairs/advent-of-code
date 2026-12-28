@@ -49,7 +49,7 @@ class Computer:
 
     @property
     def has_halted(self) -> bool:
-        return True
+        return self._memory.value_at(self.program_counter) == HALT
 
     def run(self) -> None:
         while self._memory.value_at(self.program_counter) != HALT:

@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 7 part 2
 
-- A program that is waiting for an input hasn't halted.
 - The last amplifier's output signal is sent back to the first amplifier.
 - A program that has halted ignores any more inputs.
 - The last output signal from the last amplifier is sent to the thrusters once the amplifiers halt.

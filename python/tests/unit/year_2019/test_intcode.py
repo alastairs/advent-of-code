@@ -218,6 +218,10 @@ def test_a_program_that_reaches_its_halt_instruction_has_halted() -> None:
     assert Computer.start([HALT]).has_halted
 
 
+def test_a_program_that_is_waiting_for_an_input_has_not_halted() -> None:
+    assert not Computer.start([IN, 3, HALT, 0]).has_halted
+
+
 class TestOutput:
     def test_a_program_that_only_halts_outputs_nothing(self) -> None:
         assert outputs_of([HALT]) == []
