@@ -57,6 +57,23 @@ class Computer:
         [parameter] = instruction.parameters
         self.outputs.append(self.value_of(parameter, instruction.modes))
 
+    def add(self, instruction: Instruction) -> None:
+        self._calculate(add, instruction)
+
+    def multiply(self, instruction: Instruction) -> None:
+        self._calculate(mul, instruction)
+
+    def less_than(self, instruction: Instruction) -> None:
+        self._calculate(lt, instruction)
+
+    def equals(self, instruction: Instruction) -> None:
+        self._calculate(eq, instruction)
+
+    def _calculate(self, calculation: Callable[[int, int], int], instruction: Instruction) -> None:
+        *_, destination = instruction.parameters
+        result = calculation(self.first_value(instruction), self.second_value(instruction))
+        self.save(int(result), destination)
+
     def first_value(self, instruction: Instruction) -> int:
         return self.value_of(instruction.parameters[0], instruction.first_mode)
 
@@ -103,14 +120,6 @@ def start(program: Program) -> Computer:
     return computer
 
 
-def _calculate(
-    calculation: Callable[[int, int], int], computer: Computer, instruction: Instruction
-) -> None:
-    *_, destination = instruction.parameters
-    result = calculation(computer.first_value(instruction), computer.second_value(instruction))
-    computer.save(int(result), destination)
-
-
 def _jump_if(test: Callable[[int], bool], computer: Computer, instruction: Instruction) -> None:
     if test(computer.first_value(instruction)):
         computer.program_counter = computer.second_value(instruction)
@@ -125,12 +134,12 @@ def _is_zero(value: int) -> bool:
 
 
 INSTRUCTION_SET: Final = {
-    ADD: Operation(size=4, run=partial(_calculate, add)),
-    MULT: Operation(size=4, run=partial(_calculate, mul)),
+    ADD: Operation(size=4, run=Computer.add),
+    MULT: Operation(size=4, run=Computer.multiply),
     IN: Operation(size=2, run=Computer.save_input),
     OUT: Operation(size=2, run=Computer.output),
     JNZ: Operation(size=3, run=partial(_jump_if, _is_not_zero)),
     JZ: Operation(size=3, run=partial(_jump_if, _is_zero)),
-    LT: Operation(size=4, run=partial(_calculate, lt)),
-    EQ: Operation(size=4, run=partial(_calculate, eq)),
+    LT: Operation(size=4, run=Computer.less_than),
+    EQ: Operation(size=4, run=Computer.equals),
 }
