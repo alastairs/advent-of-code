@@ -85,7 +85,10 @@ def program_in(puzzle_input: str) -> Program:
 
 
 def outputs_of(program: Program, inputs: Inputs = ()) -> Outputs:
-    return _run(program, inputs).outputs
+    computer = start(program)
+    for program_input in inputs:
+        computer.receive(program_input)
+    return computer.outputs
 
 
 def final_state_of(program: Program) -> Memory:

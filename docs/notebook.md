@@ -20,6 +20,4 @@ wherever they belong.
 
 ## Deferred work
 
-- Give a program all of its inputs through `Computer.receive`, including the ones it has from the start,
-  so that there's one way in. Deferred until the tests for carrying on and waiting more than once pass,
-  as every program with inputs would then depend on both.
+Nothing yet.
