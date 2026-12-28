@@ -26,7 +26,7 @@ class Layer:
         )
 
     def rows(self, width: int) -> list[str]:
-        return [self.digits[start : start + width] for start in range(0, len(self.digits), width)]
+        return split_every(width, self.digits)
 
 
 @dataclass(frozen=True, slots=True)
@@ -59,9 +59,11 @@ def read_image(image_data: str, width: int, height: int) -> Image:
     if len(digits) % layer_size != 0:
         message = "Incomplete layer"
         raise ValueError(message)
-    return Image([
-        Layer(digits[start : start + layer_size]) for start in range(0, len(digits), layer_size)
-    ])
+    return Image([Layer(pixels) for pixels in split_every(layer_size, digits)])
+
+
+def split_every(size: int, digits: str) -> list[str]:
+    return [digits[start : start + size] for start in range(0, len(digits), size)]
 
 
 if __name__ == "__main__":
