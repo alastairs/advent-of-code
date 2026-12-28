@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 8 part 2
 
-- A pixel that is transparent in every layer stays transparent.
 - Each position in the image is decoded separately.
 - Decoding ten times as many layers takes about ten times as long.
 - A white pixel is shown as `#` and a black one as a space.

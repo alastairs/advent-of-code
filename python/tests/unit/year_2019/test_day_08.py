@@ -47,6 +47,10 @@ class TestDecodingAnImage:
         image = Image([Layer("2"), Layer("2"), Layer("0"), Layer("1")])
         assert image.decoded == Layer("0")
 
+    def test_a_pixel_that_is_transparent_in_every_layer_stays_transparent(self) -> None:
+        image = Image([Layer("2"), Layer("2"), Layer("2")])
+        assert image.decoded == Layer("2")
+
 
 class TestReadingAnImage:
     def test_empty_data_has_no_layers(self) -> None:
