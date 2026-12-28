@@ -19,6 +19,10 @@ class Image:
     layers: list[Layer]
 
     @property
+    def checksum(self) -> int:
+        return self.layer_with_fewest_zeros.checksum
+
+    @property
     def layer_with_fewest_zeros(self) -> Layer:
         if not self.layers:
             message = "No layers"
@@ -39,4 +43,4 @@ def read_image(image_data: str, width: int, height: int) -> Image:
 
 if __name__ == "__main__":
     image = read_image(sys.stdin.read(), width=25, height=6)
-    print(image.layer_with_fewest_zeros.checksum)  # ruff: ignore[print]
+    print(image.checksum)  # ruff: ignore[print]
