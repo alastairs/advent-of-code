@@ -26,8 +26,6 @@ class Layer:
         )
 
     def rows(self, width: int) -> list[str]:
-        if not self.digits:
-            return []
         return [self.digits[start : start + width] for start in range(0, len(self.digits), width)]
 
 
