@@ -15,29 +15,27 @@ ECHO_INPUT_SIGNAL: Final = [IN, 0, IN, 0, OUT, 0, HALT]
 ADD_PHASE_SETTING_TO_INPUT_SIGNAL: Final = [IN, 0, IN, 1, ADD, 0, 1, 0, OUT, 0, HALT]
 
 
-def test_an_amplifiers_program_is_given_its_phase_setting_first() -> None:
-    phase_setting = 2
-    amplifier = Amplifier([IN, 0, OUT, 0, HALT], phase_setting)
-    assert amplifier.output_signal_for(input_signal=50) == phase_setting
+class TestAmplifier:
+    def test_gives_its_program_the_phase_setting_first(self) -> None:
+        phase_setting = 2
+        amplifier = Amplifier([IN, 0, OUT, 0, HALT], phase_setting)
+        assert amplifier.output_signal_for(input_signal=50) == phase_setting
 
+    def test_gives_its_program_the_input_signal_second(self) -> None:
+        input_signal = 50
+        amplifier = Amplifier(ECHO_INPUT_SIGNAL, phase_setting=2)
+        assert amplifier.output_signal_for(input_signal) == input_signal
 
-def test_an_amplifiers_program_is_given_its_input_signal_second() -> None:
-    input_signal = 50
-    amplifier = Amplifier(ECHO_INPUT_SIGNAL, phase_setting=2)
-    assert amplifier.output_signal_for(input_signal) == input_signal
-
-
-def test_an_amplifier_that_is_sent_another_signal_carries_on_without_restarting() -> None:
-    add_signals = [IN, 15, IN, 15, OUT, 15, IN, 16, ADD, 15, 16, 15, OUT, 15, HALT, 0, 0]
-    amplifier = Amplifier(add_signals, phase_setting=5)
-    _ = amplifier.output_signal_for(input_signal=50)
-    assert amplifier.output_signal_for(input_signal=60) == 50 + 60
-
-
-def test_an_amplifier_whose_program_gives_no_output_signal_is_reported() -> None:
-    amplifier = Amplifier([HALT], phase_setting=5)
-    with pytest.raises(ValueError, match="No output signal"):
+    def test_carries_on_without_restarting_when_it_is_sent_another_signal(self) -> None:
+        add_signals = [IN, 15, IN, 15, OUT, 15, IN, 16, ADD, 15, 16, 15, OUT, 15, HALT, 0, 0]
+        amplifier = Amplifier(add_signals, phase_setting=5)
         _ = amplifier.output_signal_for(input_signal=50)
+        assert amplifier.output_signal_for(input_signal=60) == 50 + 60
+
+    def test_reports_a_program_that_gives_no_output_signal(self) -> None:
+        amplifier = Amplifier([HALT], phase_setting=5)
+        with pytest.raises(ValueError, match="No output signal"):
+            _ = amplifier.output_signal_for(input_signal=50)
 
 
 class TestAmplifiersInSeries:
