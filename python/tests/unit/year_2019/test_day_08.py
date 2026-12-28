@@ -1,16 +1,16 @@
 import pytest
 
-from year_2019.day_08 import checksum_of
+from year_2019.day_08 import Layer
 
 
 @pytest.mark.parametrize(
-    ("layer", "checksum"),
+    ("digits", "checksum"),
     [
         ("112223", 2 * 3),
         ("210111", 4 * 1),
     ],
 )
 def test_a_layers_checksum_is_its_number_of_1_digits_times_its_number_of_2_digits(
-    layer: str, checksum: int
+    digits: str, checksum: int
 ) -> None:
-    assert checksum_of(layer) == checksum
+    assert Layer(digits).checksum == checksum
