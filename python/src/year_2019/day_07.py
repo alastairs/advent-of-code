@@ -13,6 +13,10 @@ class Amplifier:
         self.computer: Final = Computer.start(program)
         self.computer.receive(phase_setting)
 
+    @property
+    def has_halted(self) -> bool:
+        return self.computer.has_halted
+
     def output_signal_for(self, input_signal: int) -> int:
         self.computer.receive(input_signal)
         if not self.computer.outputs:
@@ -29,7 +33,7 @@ def thruster_signal_from(amplifiers: list[Amplifier], signal: int = 0) -> int:
 
 def thruster_signal_from_feedback_loop(amplifiers: list[Amplifier]) -> int:
     signal = 0
-    while not all(amplifier.computer.has_halted for amplifier in amplifiers):
+    while not all(amplifier.has_halted for amplifier in amplifiers):
         signal = thruster_signal_from(amplifiers, signal)
     return signal
 
