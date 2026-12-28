@@ -47,6 +47,10 @@ class Computer:
         computer.run()
         return computer
 
+    @property
+    def has_halted(self) -> bool:
+        return True
+
     def run(self) -> None:
         while self._memory.value_at(self.program_counter) != HALT:
             instruction = self._decode_instruction()

@@ -214,6 +214,10 @@ class TestWaitingForInput:
         assert computer.outputs == [50, 60, 70]
 
 
+def test_a_program_that_reaches_its_halt_instruction_has_halted() -> None:
+    assert Computer.start([HALT]).has_halted
+
+
 class TestOutput:
     def test_a_program_that_only_halts_outputs_nothing(self) -> None:
         assert outputs_of([HALT]) == []
