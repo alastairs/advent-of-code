@@ -1,5 +1,8 @@
+from functools import partial
+
 import pytest
 
+from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
 from year_2019.day_08 import Image, Layer, read_image
 
 
@@ -46,3 +49,7 @@ class TestReadingAnImage:
     def test_each_layer_starts_where_the_one_before_it_ended(self) -> None:
         layers = [Layer("123456"), Layer("789012"), Layer("345678")]
         assert read_image("123456789012345678", width=3, height=2) == Image(layers)
+
+    def test_time_for_lots_of_layers_grows_in_step_with_their_number(self) -> None:
+        read = partial(read_image, width=3, height=2)
+        assert slowdown_from_tenfold_input(read, "123456") < SUPER_LINEAR_SLOWDOWN
