@@ -25,15 +25,15 @@ IMMEDIATE: Final = 1
 @dataclass(slots=True)
 class Computer:
     instruction_set: Mapping[int, Operation]
-    memory: Memory
+    _memory: Memory
     inputs: deque[int] = field(default_factory=deque)
     outputs: Outputs = field(default_factory=lambda: Outputs([]))
     program_counter: int = 0
 
     def run(self) -> None:
-        while self.memory[self.program_counter] != HALT:
+        while self._memory[self.program_counter] != HALT:
             position = self.program_counter
-            modes, opcode = divmod(self.memory[position], 100)
+            modes, opcode = divmod(self._memory[position], 100)
             if opcode not in self.instruction_set:
                 message = f"Unknown opcode {opcode} at position {position}"
                 raise ValueError(message)
@@ -42,7 +42,7 @@ class Computer:
                 return
             operation = self.instruction_set[opcode]
             self.program_counter += operation.size
-            parameters = self.memory[position + 1 : self.program_counter]
+            parameters = self._memory[position + 1 : self.program_counter]
             operation.run(self, Instruction(modes, parameters))
 
     def receive(self, program_input: int) -> None:
@@ -59,10 +59,10 @@ class Computer:
         return parameter if mode == IMMEDIATE else self.value_at(parameter)
 
     def value_at(self, position: int) -> int:
-        return self.memory[position]
+        return self._memory[position]
 
     def save(self, value: int, position: int) -> None:
-        self.memory[position] = value
+        self._memory[position] = value
 
 
 @dataclass(frozen=True, slots=True)
