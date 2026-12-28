@@ -60,7 +60,7 @@ class Computer:
             operation = INSTRUCTION_SET[opcode]
             self.program_counter += operation.size
             parameters = self._memory.values_between(position + 1, self.program_counter)
-            operation.run(self, Instruction(self._memory, modes, parameters))
+            operation.run(self, Instruction(self._memory, opcode, modes, parameters))
 
     def receive(self, program_input: int) -> None:
         self.inputs.append(program_input)
@@ -72,19 +72,8 @@ class Computer:
     def output(self, instruction: Instruction) -> None:
         self.outputs.append(instruction.first_value)
 
-    def add(self, instruction: Instruction) -> None:
-        self._calculate(add, instruction)
-
-    def multiply(self, instruction: Instruction) -> None:
-        self._calculate(mul, instruction)
-
-    def less_than(self, instruction: Instruction) -> None:
-        self._calculate(lt, instruction)
-
-    def equals(self, instruction: Instruction) -> None:
-        self._calculate(eq, instruction)
-
-    def _calculate(self, calculation: Callable[[int, int], int], instruction: Instruction) -> None:
+    def calculate(self, instruction: Instruction) -> None:
+        calculation = ARITHMETIC_LOGIC_UNIT[instruction.opcode]
         result = calculation(instruction.first_value, instruction.second_value)
         self._memory.save(int(result), instruction.destination)
 
@@ -103,6 +92,7 @@ class Computer:
 @dataclass(frozen=True, slots=True)
 class Instruction:
     memory: Memory
+    opcode: int
     modes: int
     parameters: list[int]
 
@@ -140,13 +130,20 @@ def read_program(puzzle_input: str) -> Program:
     return [int(number) for number in puzzle_input.split(",")]
 
 
+ARITHMETIC_LOGIC_UNIT: Final = {
+    ADD: add,
+    MULT: mul,
+    LT: lt,
+    EQ: eq,
+}
+
 INSTRUCTION_SET: Final = {
-    ADD: Operation(size=4, run=Computer.add),
-    MULT: Operation(size=4, run=Computer.multiply),
+    ADD: Operation(size=4, run=Computer.calculate),
+    MULT: Operation(size=4, run=Computer.calculate),
     IN: Operation(size=2, run=Computer.save_input),
     OUT: Operation(size=2, run=Computer.output),
     JNZ: Operation(size=3, run=Computer.jump_if_not_zero),
     JZ: Operation(size=3, run=Computer.jump_if_zero),
-    LT: Operation(size=4, run=Computer.less_than),
-    EQ: Operation(size=4, run=Computer.equals),
+    LT: Operation(size=4, run=Computer.calculate),
+    EQ: Operation(size=4, run=Computer.calculate),
 }
