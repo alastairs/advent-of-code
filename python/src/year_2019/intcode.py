@@ -40,6 +40,7 @@ class Computer:
     _inputs: deque[int] = field(default_factory=deque)
     outputs: Outputs = field(default_factory=list)
     _program_counter: int = 0
+    _outputs_before_last_input: int = 0
 
     @classmethod
     def start(cls, program: Program) -> Self:
@@ -77,8 +78,13 @@ class Computer:
         return Instruction(self._memory, opcode, modes, parameters)
 
     def receive(self, program_input: int) -> None:
+        self._outputs_before_last_input = len(self.outputs)
         self._inputs.append(program_input)
         self._run()
+
+    @property
+    def outputs_since_last_input(self) -> Outputs:
+        return self.outputs[self._outputs_before_last_input :]
 
     def save_input(self, instruction: Instruction) -> None:
         self._memory.save(self._inputs.popleft(), instruction.destination)

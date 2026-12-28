@@ -18,12 +18,12 @@ class Amplifier:
         return self._computer.has_halted
 
     def output_signal_for(self, input_signal: int) -> int:
-        self._computer.outputs.clear()
         self._computer.receive(input_signal)
-        if not self._computer.outputs:
+        output_signals = self._computer.outputs_since_last_input
+        if not output_signals:
             message = "No output signal"
             raise ValueError(message)
-        return self._computer.outputs.pop()
+        return output_signals[-1]
 
 
 def thruster_signal_from(amplifiers: list[Amplifier]) -> int:
