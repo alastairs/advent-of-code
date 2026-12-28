@@ -34,14 +34,14 @@ class TestChecksumOfAnImage:
         assert image.checksum == fewest_zeros.checksum
 
 
-def test_an_image_with_no_layers_cannot_be_decoded() -> None:
-    with pytest.raises(ValueError, match="No layers"):
-        _ = Image([]).decoded
+class TestDecodingAnImage:
+    def test_no_layers_are_reported(self) -> None:
+        with pytest.raises(ValueError, match="No layers"):
+            _ = Image([]).decoded
 
-
-def test_an_image_with_one_layer_decodes_to_that_layer() -> None:
-    only_layer = Layer("0110")
-    assert Image([only_layer]).decoded == only_layer
+    def test_one_layer_decodes_to_itself(self) -> None:
+        only_layer = Layer("0110")
+        assert Image([only_layer]).decoded == only_layer
 
 
 class TestReadingAnImage:
