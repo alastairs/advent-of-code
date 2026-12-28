@@ -40,6 +40,11 @@ def test_an_image_with_no_layers_cannot_be_decoded() -> None:
         _ = Image([]).decoded
 
 
+def test_an_image_with_one_layer_decodes_to_that_layer() -> None:
+    only_layer = Layer("0110")
+    assert Image([only_layer]).decoded == only_layer
+
+
 class TestReadingAnImage:
     def test_empty_data_has_no_layers(self) -> None:
         assert read_image("", width=3, height=2) == Image([])

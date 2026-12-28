@@ -24,8 +24,10 @@ class Image:
 
     @property
     def decoded(self) -> Layer:
-        message = "No layers"
-        raise ValueError(message)
+        if not self.layers:
+            message = "No layers"
+            raise ValueError(message)
+        return self.layers[0]
 
     @property
     def _layer_with_fewest_zeros(self) -> Layer:
