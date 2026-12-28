@@ -1,6 +1,7 @@
 import sys
 from itertools import permutations
 from typing import Final
+lazy from collections.abc import Iterable, Iterator
 
 from year_2019.intcode import Computer, read_program
 lazy from year_2019.intcode import Program
@@ -46,20 +47,23 @@ def thruster_signal_from_feedback_loop(amplifiers: list[Amplifier]) -> int:
 
 def highest_thruster_signal_from(program: Program) -> int:
     return max(
-        thruster_signal_from([
-            Amplifier(program, phase_setting) for phase_setting in phase_settings
-        ])
-        for phase_settings in permutations(SERIES_PHASE_SETTINGS)
+        thruster_signal_from(amplifiers)
+        for amplifiers in amplifiers_in_every_order(program, SERIES_PHASE_SETTINGS)
     )
 
 
 def highest_thruster_signal_from_feedback_loop(program: Program) -> int:
     return max(
-        thruster_signal_from_feedback_loop([
-            Amplifier(program, phase_setting) for phase_setting in phase_settings
-        ])
-        for phase_settings in permutations(FEEDBACK_LOOP_PHASE_SETTINGS)
+        thruster_signal_from_feedback_loop(amplifiers)
+        for amplifiers in amplifiers_in_every_order(program, FEEDBACK_LOOP_PHASE_SETTINGS)
     )
+
+
+def amplifiers_in_every_order(
+    program: Program, phase_settings: Iterable[int]
+) -> Iterator[list[Amplifier]]:
+    for order in permutations(phase_settings):
+        yield [Amplifier(program, phase_setting) for phase_setting in order]
 
 
 if __name__ == "__main__":
