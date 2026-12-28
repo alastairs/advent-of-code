@@ -1,6 +1,5 @@
 from collections import deque
 from dataclasses import dataclass, field
-from functools import partial
 from operator import add, eq, lt, mul
 from typing import Final, NewType
 lazy from collections.abc import Callable, Mapping
@@ -74,6 +73,14 @@ class Computer:
         result = calculation(self.first_value(instruction), self.second_value(instruction))
         self.save(int(result), destination)
 
+    def jump_if_not_zero(self, instruction: Instruction) -> None:
+        if self.first_value(instruction) != 0:
+            self.program_counter = self.second_value(instruction)
+
+    def jump_if_zero(self, instruction: Instruction) -> None:
+        if self.first_value(instruction) == 0:
+            self.program_counter = self.second_value(instruction)
+
     def first_value(self, instruction: Instruction) -> int:
         return self.value_of(instruction.parameters[0], instruction.first_mode)
 
@@ -120,26 +127,13 @@ def start(program: Program) -> Computer:
     return computer
 
 
-def _jump_if(test: Callable[[int], bool], computer: Computer, instruction: Instruction) -> None:
-    if test(computer.first_value(instruction)):
-        computer.program_counter = computer.second_value(instruction)
-
-
-def _is_not_zero(value: int) -> bool:
-    return value != 0
-
-
-def _is_zero(value: int) -> bool:
-    return value == 0
-
-
 INSTRUCTION_SET: Final = {
     ADD: Operation(size=4, run=Computer.add),
     MULT: Operation(size=4, run=Computer.multiply),
     IN: Operation(size=2, run=Computer.save_input),
     OUT: Operation(size=2, run=Computer.output),
-    JNZ: Operation(size=3, run=partial(_jump_if, _is_not_zero)),
-    JZ: Operation(size=3, run=partial(_jump_if, _is_zero)),
+    JNZ: Operation(size=3, run=Computer.jump_if_not_zero),
+    JZ: Operation(size=3, run=Computer.jump_if_zero),
     LT: Operation(size=4, run=Computer.less_than),
     EQ: Operation(size=4, run=Computer.equals),
 }
