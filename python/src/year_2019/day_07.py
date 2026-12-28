@@ -10,19 +10,19 @@ PHASE_SETTINGS: Final = range(5)
 
 class Amplifier:
     def __init__(self, program: Program, phase_setting: int) -> None:
-        self.computer: Final = Computer.start(program)
-        self.computer.receive(phase_setting)
+        self._computer: Final = Computer.start(program)
+        self._computer.receive(phase_setting)
 
     @property
     def has_halted(self) -> bool:
-        return self.computer.has_halted
+        return self._computer.has_halted
 
     def output_signal_for(self, input_signal: int) -> int:
-        self.computer.receive(input_signal)
-        if not self.computer.outputs:
+        self._computer.receive(input_signal)
+        if not self._computer.outputs:
             message = "No output signal"
             raise ValueError(message)
-        return self.computer.outputs.pop()
+        return self._computer.outputs.pop()
 
 
 def thruster_signal_from(amplifiers: list[Amplifier], signal: int = 0) -> int:
