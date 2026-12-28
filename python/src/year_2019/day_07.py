@@ -2,7 +2,7 @@ import sys
 from itertools import permutations
 from typing import Final
 
-from year_2019.intcode import program_in, start
+from year_2019.intcode import read_program, start
 lazy from year_2019.intcode import Program
 
 PHASE_SETTINGS: Final = range(5)
@@ -39,4 +39,4 @@ def highest_thruster_signal_from(program: Program) -> int:
 
 
 if __name__ == "__main__":
-    print(highest_thruster_signal_from(program_in(sys.stdin.read())))  # ruff: ignore[print]
+    print(highest_thruster_signal_from(read_program(sys.stdin.read())))  # ruff: ignore[print]

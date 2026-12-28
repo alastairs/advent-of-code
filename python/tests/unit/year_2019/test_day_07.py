@@ -7,7 +7,7 @@ from year_2019.day_07 import (
     thruster_signal_from,
     thruster_signal_from_feedback_loop,
 )
-from year_2019.intcode import ADD, HALT, IN, OUT, program_in
+from year_2019.intcode import ADD, HALT, IN, OUT, read_program
 
 ECHO_INPUT_SIGNAL: Final = [IN, 0, IN, 0, OUT, 0, HALT]
 ADD_PHASE_SETTING_TO_INPUT_SIGNAL: Final = [IN, 0, IN, 1, ADD, 0, 1, 0, OUT, 0, HALT]
@@ -74,7 +74,7 @@ def test_each_phase_setting_from_0_to_4_is_used_exactly_once() -> None:
 
 
 def test_the_highest_signal_is_the_largest_from_any_order_of_the_phase_settings() -> None:
-    program = program_in("""
+    program = read_program("""
         3,31,3,32,1002,32,10,32,1001,31,-2,31,1007,31,0,33,
         1002,33,7,33,1,33,31,31,1,32,31,31,4,31,99,0,0,0
     """)

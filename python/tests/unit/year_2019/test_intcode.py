@@ -15,7 +15,7 @@ from year_2019.intcode import (
     LT,
     MULT,
     OUT,
-    program_in,
+    read_program,
     start,
 )
 lazy from year_2019.intcode import Program
@@ -26,11 +26,11 @@ BOTH_IMMEDIATE: Final = partial(pytest.param, 1100, id="both")
 
 
 def test_a_puzzle_input_of_one_number_is_a_program_of_one_number() -> None:
-    assert program_in(puzzle_input="99\n") == [99]
+    assert read_program(puzzle_input="99\n") == [99]
 
 
 def test_a_puzzle_input_of_many_numbers_is_read_in_order() -> None:
-    assert program_in(puzzle_input="1,0,99\n") == [1, 0, 99]
+    assert read_program(puzzle_input="1,0,99\n") == [1, 0, 99]
 
 
 @pytest.mark.parametrize(
@@ -42,12 +42,12 @@ def test_a_puzzle_input_of_many_numbers_is_read_in_order() -> None:
 )
 def test_missing_or_bad_numbers_are_reported(puzzle_input: str, bad_text: str) -> None:
     with pytest.raises(ValueError, match=bad_text):
-        _ = program_in(puzzle_input)
+        _ = read_program(puzzle_input)
 
 
 def test_time_to_read_lots_of_numbers_grows_in_step_with_their_number() -> None:
     def read_then_halt(numbers: str) -> list[int]:
-        return program_in(f"{numbers}99\n")
+        return read_program(f"{numbers}99\n")
 
     assert slowdown_from_tenfold_input(read_then_halt, "1,") < SUPER_LINEAR_SLOWDOWN
 

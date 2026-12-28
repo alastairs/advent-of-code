@@ -85,7 +85,7 @@ class Operation:
     run: Callable[[Computer, Instruction], None]
 
 
-def program_in(puzzle_input: str) -> Program:
+def read_program(puzzle_input: str) -> Program:
     return [int(number) for number in puzzle_input.split(",")]
 
 

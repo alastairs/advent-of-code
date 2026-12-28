@@ -1,7 +1,7 @@
 import sys
 from typing import Final
 
-from year_2019.intcode import program_in, start
+from year_2019.intcode import read_program, start
 lazy from year_2019.intcode import Program
 
 AIR_CONDITIONER: Final = 1
@@ -22,6 +22,6 @@ def diagnostic_code_of(program: Program, program_input: int) -> int:
 
 
 if __name__ == "__main__":
-    program = program_in(sys.stdin.read())
+    program = read_program(sys.stdin.read())
     print(diagnostic_code_of(program, program_input=AIR_CONDITIONER))  # ruff: ignore[print]
     print(diagnostic_code_of(program, program_input=THERMAL_RADIATOR_CONTROLLER))  # ruff: ignore[print]
