@@ -10,6 +10,8 @@ class Layer:
         return self.digits.count("1") * self.digits.count("2")
 
 
-def layer_with_fewest_zeros(layers: list[Layer]) -> Layer:  # ruff: ignore[unused-function-parameter]
-    message = "No layers"
-    raise ValueError(message)
+def layer_with_fewest_zeros(layers: list[Layer]) -> Layer:
+    if not layers:
+        message = "No layers"
+        raise ValueError(message)
+    return layers[0]

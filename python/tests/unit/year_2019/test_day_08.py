@@ -19,3 +19,8 @@ def test_a_layers_checksum_is_its_number_of_1_digits_times_its_number_of_2_digit
 def test_an_image_with_no_layers_is_reported() -> None:
     with pytest.raises(ValueError, match="No layers"):
         _ = layer_with_fewest_zeros([])
+
+
+def test_the_only_layer_of_an_image_has_the_fewest_0_digits() -> None:
+    only_layer = Layer("012234")
+    assert layer_with_fewest_zeros([only_layer]) == only_layer
