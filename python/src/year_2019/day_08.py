@@ -8,3 +8,8 @@ class Layer:
     @property
     def checksum(self) -> int:
         return self.digits.count("1") * self.digits.count("2")
+
+
+def layer_with_fewest_zeros(layers: list[Layer]) -> Layer:  # ruff: ignore[unused-function-parameter]
+    message = "No layers"
+    raise ValueError(message)

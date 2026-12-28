@@ -1,6 +1,6 @@
 import pytest
 
-from year_2019.day_08 import Layer
+from year_2019.day_08 import Layer, layer_with_fewest_zeros
 
 
 @pytest.mark.parametrize(
@@ -14,3 +14,8 @@ def test_a_layers_checksum_is_its_number_of_1_digits_times_its_number_of_2_digit
     digits: str, checksum: int
 ) -> None:
     assert Layer(digits).checksum == checksum
+
+
+def test_an_image_with_no_layers_is_reported() -> None:
+    with pytest.raises(ValueError, match="No layers"):
+        _ = layer_with_fewest_zeros([])
