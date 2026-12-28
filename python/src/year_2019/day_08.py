@@ -66,7 +66,9 @@ def split_every(size: int, digits: str) -> list[str]:
     return [digits[start : start + size] for start in range(0, len(digits), size)]
 
 
-def shown(pixel: str) -> str:  # ruff: ignore[unused-function-parameter]
+def shown(pixel: str) -> str:
+    if pixel == "0":
+        return " "
     return "#"
 
 

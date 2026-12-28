@@ -98,3 +98,7 @@ class TestReadingAnImage:
 
 def test_a_white_pixel_is_shown_as_a_hash() -> None:
     assert shown("1") == "#"
+
+
+def test_a_black_pixel_is_shown_as_a_space() -> None:
+    assert shown("0") == " "
