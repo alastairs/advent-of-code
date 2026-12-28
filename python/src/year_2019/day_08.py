@@ -28,9 +28,13 @@ class Image:
     @property
     def decoded(self) -> Layer:
         self._require_layers()
-        return next(
-            (layer for layer in self.layers if layer.digits != TRANSPARENT), Layer(TRANSPARENT)
-        )
+        digits = self.layers[0].digits
+        for layer in self.layers[1:]:
+            digits = "".join(
+                behind if front == TRANSPARENT else front
+                for front, behind in zip(digits, layer.digits, strict=True)
+            )
+        return Layer(digits)
 
     @property
     def _layer_with_fewest_zeros(self) -> Layer:

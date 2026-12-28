@@ -51,6 +51,10 @@ class TestDecodingAnImage:
         image = Image([Layer("2"), Layer("2"), Layer("2")])
         assert image.decoded == Layer("2")
 
+    def test_each_position_is_decoded_separately(self) -> None:
+        image = Image([Layer("0222"), Layer("1122"), Layer("2212"), Layer("0000")])
+        assert image.decoded == Layer("0110")
+
 
 class TestReadingAnImage:
     def test_empty_data_has_no_layers(self) -> None:
