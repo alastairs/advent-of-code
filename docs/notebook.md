@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 8 part 1
 
-- A layer's check is its number of 1 digits multiplied by its number of 2 digits.
 - An image with no layers has no layer to check, which is reported.
 - An image with one layer is checked using that layer.
 - An image with many layers is checked using the one with the fewest 0 digits.
