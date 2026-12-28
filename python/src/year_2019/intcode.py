@@ -3,10 +3,9 @@ from dataclasses import dataclass, field
 from functools import partial
 from operator import add, eq, lt, mul
 from typing import Final, NewType
-lazy from collections.abc import Callable, Mapping, Sequence
+lazy from collections.abc import Callable, Mapping
 
 type Program = list[int]
-type Inputs = Sequence[int]
 Memory = NewType("Memory", list[int])
 Outputs = NewType("Outputs", list[int])
 
@@ -85,13 +84,6 @@ class Operation:
 
 def program_in(puzzle_input: str) -> Program:
     return [int(number) for number in puzzle_input.split(",")]
-
-
-def outputs_of(program: Program, inputs: Inputs = ()) -> Outputs:
-    computer = start(program)
-    for program_input in inputs:
-        computer.receive(program_input)
-    return computer.outputs
 
 
 def start(program: Program) -> Computer:

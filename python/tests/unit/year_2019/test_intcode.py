@@ -3,6 +3,7 @@ from typing import Final
 
 import pytest
 
+from support.intcode import outputs_of
 from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
 from year_2019.intcode import (
     ADD,
@@ -14,7 +15,6 @@ from year_2019.intcode import (
     LT,
     MULT,
     OUT,
-    outputs_of,
     program_in,
     start,
 )
