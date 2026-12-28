@@ -49,18 +49,23 @@ class Computer:
 
     def run(self) -> None:
         while self._memory.value_at(self.program_counter) != HALT:
-            position = self.program_counter
-            modes, opcode = divmod(self._memory.value_at(position), 100)
-            if opcode not in INSTRUCTION_SET:
-                message = f"Unknown opcode {opcode} at position {position}"
-                raise ValueError(message)
-            is_waiting = opcode == IN and not self.inputs
+            instruction = self._decode_instruction()
+            is_waiting = instruction.opcode == IN and not self.inputs
             if is_waiting:
                 return
-            operation = INSTRUCTION_SET[opcode]
+            operation = INSTRUCTION_SET[instruction.opcode]
             self.program_counter += operation.size
-            parameters = self._memory.values_between(position + 1, self.program_counter)
-            operation.run(self, Instruction(self._memory, opcode, modes, parameters))
+            operation.run(self, instruction)
+
+    def _decode_instruction(self) -> Instruction:
+        position = self.program_counter
+        modes, opcode = divmod(self._memory.value_at(position), 100)
+        if opcode not in INSTRUCTION_SET:
+            message = f"Unknown opcode {opcode} at position {position}"
+            raise ValueError(message)
+        end = position + INSTRUCTION_SET[opcode].size
+        parameters = self._memory.values_between(position + 1, end)
+        return Instruction(self._memory, opcode, modes, parameters)
 
     def receive(self, program_input: int) -> None:
         self.inputs.append(program_input)
