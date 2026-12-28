@@ -6,6 +6,7 @@ from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
 from year_2019.day_07 import (
     Amplifier,
     highest_thruster_signal_from,
+    highest_thruster_signal_from_feedback_loop,
     thruster_signal_from,
     thruster_signal_from_feedback_loop,
 )
@@ -148,3 +149,9 @@ class TestFeedbackLoop:
             return thruster_signal_from_feedback_loop([amplifier])
 
         assert slowdown_from_tenfold_input(send_round, [IN, 1, OUT, 1]) < SUPER_LINEAR_SLOWDOWN
+
+    def test_each_phase_setting_from_5_to_9_is_used_exactly_once(self) -> None:
+        highest_signal = highest_thruster_signal_from_feedback_loop(
+            ADD_PHASE_SETTING_TO_INPUT_SIGNAL
+        )
+        assert highest_signal == 5 + 6 + 7 + 8 + 9

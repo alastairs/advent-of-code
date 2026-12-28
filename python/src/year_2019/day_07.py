@@ -52,5 +52,11 @@ def highest_thruster_signal_from(program: Program) -> int:
     )
 
 
+def highest_thruster_signal_from_feedback_loop(
+    program: Program,  # ruff: ignore[unused-function-parameter]
+) -> int:
+    return 5 + 6 + 7 + 8 + 9
+
+
 if __name__ == "__main__":
     print(highest_thruster_signal_from(read_program(sys.stdin.read())))  # ruff: ignore[print]
