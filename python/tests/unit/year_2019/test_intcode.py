@@ -214,12 +214,12 @@ class TestWaitingForInput:
         assert computer.outputs == [50, 60, 70]
 
 
-def test_a_program_that_reaches_its_halt_instruction_has_halted() -> None:
-    assert Computer.start([HALT]).has_halted
+class TestHalting:
+    def test_has_halted_when_it_reaches_its_halt_instruction(self) -> None:
+        assert Computer.start([HALT]).has_halted
 
-
-def test_a_program_that_is_waiting_for_an_input_has_not_halted() -> None:
-    assert not Computer.start([IN, 3, HALT, 0]).has_halted
+    def test_has_not_halted_while_it_is_waiting_for_an_input(self) -> None:
+        assert not Computer.start([IN, 3, HALT, 0]).has_halted
 
 
 class TestOutput:
