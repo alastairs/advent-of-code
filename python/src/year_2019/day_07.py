@@ -21,15 +21,17 @@ class Amplifier:
         return self.computer.outputs.pop()
 
 
-def thruster_signal_from(amplifiers: list[Amplifier]) -> int:
-    signal = 0
+def thruster_signal_from(amplifiers: list[Amplifier], signal: int = 0) -> int:
     for amplifier in amplifiers:
         signal = amplifier.output_signal_for(signal)
     return signal
 
 
 def thruster_signal_from_feedback_loop(amplifiers: list[Amplifier]) -> int:
-    return thruster_signal_from(amplifiers)
+    signal = 0
+    while not all(amplifier.computer.has_halted for amplifier in amplifiers):
+        signal = thruster_signal_from(amplifiers, signal)
+    return signal
 
 
 def highest_thruster_signal_from(program: Program) -> int:

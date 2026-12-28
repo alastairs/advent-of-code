@@ -112,3 +112,13 @@ class TestFeedbackLoop:
             Amplifier(append_phase_setting, phase_setting=7),
         ]
         assert thruster_signal_from_feedback_loop(amplifiers) == 567
+
+    def test_the_last_amplifiers_output_signal_is_sent_back_to_the_first(self) -> None:
+        append_phase_setting = [IN, 28, 1002, 28, 10, 28, ADD, 27, 28, 28, OUT, 28]
+        append_twice = [IN, 27, *append_phase_setting, *append_phase_setting, HALT, 0, 0]
+        amplifiers = [
+            Amplifier(append_twice, phase_setting=5),
+            Amplifier(append_twice, phase_setting=6),
+            Amplifier(append_twice, phase_setting=7),
+        ]
+        assert thruster_signal_from_feedback_loop(amplifiers) == 567567
