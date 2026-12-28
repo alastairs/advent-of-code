@@ -26,6 +26,9 @@ class TestRowsOfALayer:
     def test_pixels_that_fill_one_row_make_one_row(self) -> None:
         assert Layer("01").rows(width=2) == ["01"]
 
+    def test_each_row_starts_where_the_one_before_it_ended(self) -> None:
+        assert Layer("011000").rows(width=2) == ["01", "10", "00"]
+
 
 class TestChecksumOfAnImage:
     def test_no_layers_are_reported(self) -> None:
