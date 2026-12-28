@@ -7,7 +7,7 @@ wherever they belong.
 
 ### 2019 day 7 part 2
 
-- An amplifier that gives no new output signal is reported, instead of repeating its last one.
+- An output given before an input signal arrives isn't an answer to it.
 - The last of many output signals for one input signal is the amplifier's output signal.
 - The last amplifier's output signal is sent back to the first amplifier.
 - A program that has halted ignores any more inputs.

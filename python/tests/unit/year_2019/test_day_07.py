@@ -37,6 +37,12 @@ class TestAmplifier:
         with pytest.raises(ValueError, match="No output signal"):
             _ = amplifier.output_signal_for(input_signal=50)
 
+    def test_reports_a_later_input_signal_that_gets_no_output_signal(self) -> None:
+        amplifier = Amplifier(ECHO_INPUT_SIGNAL, phase_setting=5)
+        _ = amplifier.output_signal_for(input_signal=50)
+        with pytest.raises(ValueError, match="No output signal"):
+            _ = amplifier.output_signal_for(input_signal=60)
+
 
 class TestAmplifiersInSeries:
     def test_no_amplifiers_send_a_signal_of_0_to_the_thrusters(self) -> None:
@@ -68,7 +74,8 @@ class TestAmplifiersInSeries:
     def test_time_to_send_a_signal_through_lots_of_amplifiers_grows_in_step_with_their_number(
         self,
     ) -> None:
-        amplifier = Amplifier(ECHO_INPUT_SIGNAL, phase_setting=2)
+        echo_every_signal = [IN, 0, IN, 0, OUT, 0, 1106, 0, 2]
+        amplifier = Amplifier(echo_every_signal, phase_setting=2)
         assert (
             slowdown_from_tenfold_input(thruster_signal_from, [amplifier]) < SUPER_LINEAR_SLOWDOWN
         )

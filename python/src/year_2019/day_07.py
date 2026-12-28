@@ -18,7 +18,7 @@ class Amplifier:
         if not self.computer.outputs:
             message = "No output signal"
             raise ValueError(message)
-        return self.computer.outputs[-1]
+        return self.computer.outputs.pop()
 
 
 def thruster_signal_from(amplifiers: list[Amplifier]) -> int:
