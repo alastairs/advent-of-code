@@ -2,7 +2,7 @@ from collections import deque
 from dataclasses import dataclass, field
 from operator import add, eq, lt, mul
 from typing import Final, Self
-lazy from collections.abc import Callable, Mapping
+lazy from collections.abc import Callable
 
 type Program = list[int]
 type Memory = list[int]
@@ -23,7 +23,6 @@ IMMEDIATE: Final = 1
 
 @dataclass(slots=True)
 class Computer:
-    instruction_set: Mapping[int, Operation]
     _memory: Memory
     inputs: deque[int] = field(default_factory=deque)
     outputs: Outputs = field(default_factory=list)
@@ -31,7 +30,7 @@ class Computer:
 
     @classmethod
     def start(cls, program: Program) -> Self:
-        computer = cls(INSTRUCTION_SET, program.copy())
+        computer = cls(program.copy())
         computer.run()
         return computer
 
@@ -39,13 +38,13 @@ class Computer:
         while self._memory[self.program_counter] != HALT:
             position = self.program_counter
             modes, opcode = divmod(self._memory[position], 100)
-            if opcode not in self.instruction_set:
+            if opcode not in INSTRUCTION_SET:
                 message = f"Unknown opcode {opcode} at position {position}"
                 raise ValueError(message)
             is_waiting = opcode == IN and not self.inputs
             if is_waiting:
                 return
-            operation = self.instruction_set[opcode]
+            operation = INSTRUCTION_SET[opcode]
             self.program_counter += operation.size
             parameters = self._memory[position + 1 : self.program_counter]
             operation.run(self, Instruction(modes, parameters))
