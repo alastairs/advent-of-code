@@ -7,12 +7,13 @@ wherever they belong.
 
 ### 2019 day 7 part 2
 
-- An output given before an input signal arrives isn't an answer to it.
-- The last of many output signals for one input signal is the amplifier's output signal.
+- A program that reaches its halt instruction has halted.
+- A program that is waiting for an input hasn't halted.
 - The last amplifier's output signal is sent back to the first amplifier.
 - A program that has halted ignores any more inputs.
-- A program that has halted can be told apart from one that is waiting.
 - The last output signal from the last amplifier is sent to the thrusters once the amplifiers halt.
+- An output given before an input signal arrives isn't an answer to it.
+- The last of many output signals for one input signal is the amplifier's output signal.
 - Time to send a signal round a feedback loop lots of times grows in step with their number.
 - Each phase setting from 5 to 9 is used exactly once in a feedback loop.
 - The highest signal from a feedback loop is the largest from any order of the phase settings.
