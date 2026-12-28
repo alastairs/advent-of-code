@@ -57,7 +57,10 @@ class Computer:
         return self.value_of(instruction.parameters[1], instruction.second_mode)
 
     def value_of(self, parameter: int, mode: int) -> int:
-        return parameter if mode == IMMEDIATE else self.memory[parameter]
+        return parameter if mode == IMMEDIATE else self.value_at(parameter)
+
+    def value_at(self, position: int) -> int:
+        return self.memory[position]
 
 
 @dataclass(frozen=True, slots=True)
@@ -89,10 +92,6 @@ def outputs_of(program: Program, inputs: Inputs = ()) -> Outputs:
     for program_input in inputs:
         computer.receive(program_input)
     return computer.outputs
-
-
-def final_state_of(program: Program) -> Memory:
-    return start(program).memory
 
 
 def start(program: Program) -> Computer:

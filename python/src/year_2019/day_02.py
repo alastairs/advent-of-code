@@ -2,14 +2,14 @@ import sys
 from itertools import product
 from typing import Final
 
-from year_2019.intcode import final_state_of, program_in
+from year_2019.intcode import program_in, start
 
 POSSIBLE_INPUTS: Final = range(100)
 
 
 def output_of(program: list[int], noun: int, verb: int) -> int:
     opcode, _, _, *rest = program
-    return final_state_of([opcode, noun, verb, *rest])[0]
+    return start([opcode, noun, verb, *rest]).value_at(0)
 
 
 def noun_and_verb_for(program: list[int], output: int) -> tuple[int, int]:
