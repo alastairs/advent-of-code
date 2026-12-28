@@ -50,7 +50,7 @@ class Computer:
 
     def save_input(self, instruction: Instruction) -> None:
         [destination] = instruction.parameters
-        self.save(self.inputs.popleft(), destination)
+        self._memory[destination] = self.inputs.popleft()
 
     def output(self, instruction: Instruction) -> None:
         [parameter] = instruction.parameters
@@ -71,7 +71,7 @@ class Computer:
     def _calculate(self, calculation: Callable[[int, int], int], instruction: Instruction) -> None:
         *_, destination = instruction.parameters
         result = calculation(self.first_value(instruction), self.second_value(instruction))
-        self.save(int(result), destination)
+        self._memory[destination] = int(result)
 
     def jump_if_not_zero(self, instruction: Instruction) -> None:
         if self.first_value(instruction) != 0:
@@ -92,9 +92,6 @@ class Computer:
 
     def value_at(self, position: int) -> int:
         return self._memory[position]
-
-    def save(self, value: int, position: int) -> None:
-        self._memory[position] = value
 
 
 @dataclass(frozen=True, slots=True)
