@@ -1,5 +1,6 @@
 import sys
 from dataclasses import dataclass
+from functools import reduce
 from typing import Final
 
 TRANSPARENT: Final = "2"
@@ -36,10 +37,7 @@ class Image:
     @property
     def decoded(self) -> Layer:
         self._require_layers()
-        decoded = self.layers[0]
-        for layer in self.layers[1:]:
-            decoded = decoded.stacked_on(layer)
-        return decoded
+        return reduce(Layer.stacked_on, self.layers)
 
     @property
     def _layer_with_fewest_zeros(self) -> Layer:
