@@ -7,8 +7,9 @@ wherever they belong.
 
 ### 2019 day 7 part 2
 
-- An amplifier's phase setting is only given to its first input instruction.
-- An amplifier that is sent another signal carries on, without restarting its program.
+- An amplifier whose program gives no output signal is reported.
+- An amplifier that gives no new output signal is reported, instead of repeating its last one.
+- The last of many output signals for one input signal is the amplifier's output signal.
 - The last amplifier's output signal is sent back to the first amplifier.
 - A program that has halted ignores any more inputs.
 - A program that has halted can be told apart from one that is waiting.

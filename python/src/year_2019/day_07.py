@@ -1,22 +1,27 @@
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import permutations
 from typing import Final
 
-from year_2019.intcode import outputs_of, program_in
-lazy from year_2019.intcode import Program
+from year_2019.intcode import program_in, start
+lazy from year_2019.intcode import Computer, Program
 
 PHASE_SETTINGS: Final = range(5)
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(slots=True)
 class Amplifier:
     program: Program
     phase_setting: int
+    computer: Computer = field(init=False)
+
+    def __post_init__(self) -> None:
+        self.computer = start(self.program)
+        self.computer.receive(self.phase_setting)
 
     def output_signal_for(self, input_signal: int) -> int:
-        [output_signal] = outputs_of(self.program, [self.phase_setting, input_signal])
-        return output_signal
+        self.computer.receive(input_signal)
+        return self.computer.outputs[-1]
 
 
 def thruster_signal_from(amplifiers: list[Amplifier]) -> int:

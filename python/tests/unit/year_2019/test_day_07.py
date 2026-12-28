@@ -25,6 +25,13 @@ def test_an_amplifiers_program_is_given_its_input_signal_second() -> None:
     assert amplifier.output_signal_for(input_signal) == input_signal
 
 
+def test_an_amplifier_that_is_sent_another_signal_carries_on_without_restarting() -> None:
+    add_signals = [IN, 15, IN, 15, OUT, 15, IN, 16, ADD, 15, 16, 15, OUT, 15, HALT, 0, 0]
+    amplifier = Amplifier(add_signals, phase_setting=5)
+    _ = amplifier.output_signal_for(input_signal=50)
+    assert amplifier.output_signal_for(input_signal=60) == 50 + 60
+
+
 class TestAmplifiersInSeries:
     def test_no_amplifiers_send_a_signal_of_0_to_the_thrusters(self) -> None:
         assert thruster_signal_from([]) == 0
