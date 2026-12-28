@@ -34,3 +34,7 @@ def test_the_layer_with_the_fewest_0_digits_can_be_anywhere_in_the_image() -> No
 
 def test_empty_image_data_has_no_layers() -> None:
     assert read_image("", width=3, height=2) == Image([])
+
+
+def test_image_data_that_fills_one_layer_has_one_layer() -> None:
+    assert read_image("123456", width=3, height=2) == Image([Layer("123456")])

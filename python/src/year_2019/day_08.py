@@ -26,8 +26,10 @@ class Image:
 
 
 def read_image(
-    image_data: str,  # ruff: ignore[unused-function-parameter]
+    image_data: str,
     width: int,  # ruff: ignore[unused-function-parameter]
     height: int,  # ruff: ignore[unused-function-parameter]
 ) -> Image:
-    return Image([])
+    if not image_data:
+        return Image([])
+    return Image([Layer(image_data)])

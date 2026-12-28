@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 8 part 1
 
-- Image data that fills one layer has one layer.
 - Image data that stops partway through a layer is reported.
 - Each layer starts where the one before it ended.
 - Splitting ten times as many layers takes about ten times as long.
