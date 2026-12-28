@@ -52,10 +52,13 @@ def highest_thruster_signal_from(program: Program) -> int:
     )
 
 
-def highest_thruster_signal_from_feedback_loop(
-    program: Program,  # ruff: ignore[unused-function-parameter]
-) -> int:
-    return 5 + 6 + 7 + 8 + 9
+def highest_thruster_signal_from_feedback_loop(program: Program) -> int:
+    return max(
+        thruster_signal_from_feedback_loop([
+            Amplifier(program, phase_setting) for phase_setting in phase_settings
+        ])
+        for phase_settings in permutations(range(5, 10))
+    )
 
 
 if __name__ == "__main__":
