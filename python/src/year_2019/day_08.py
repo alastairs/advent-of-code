@@ -28,7 +28,8 @@ class Image:
 def read_image(image_data: str, width: int, height: int) -> Image:
     if not image_data:
         return Image([])
-    if len(image_data) % (width * height) != 0:
+    layer_size = width * height
+    if len(image_data) % layer_size != 0:
         message = "Incomplete layer"
         raise ValueError(message)
     return Image([Layer(image_data)])
