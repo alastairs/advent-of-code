@@ -13,8 +13,13 @@ class Layer:
         return self.digits.count(digit)
 
 
-def layer_with_fewest_zeros(layers: list[Layer]) -> Layer:
-    if not layers:
-        message = "No layers"
-        raise ValueError(message)
-    return min(layers, key=lambda layer: layer.number_of("0"))
+@dataclass(frozen=True, slots=True)
+class Image:
+    layers: list[Layer]
+
+    @property
+    def layer_with_fewest_zeros(self) -> Layer:
+        if not self.layers:
+            message = "No layers"
+            raise ValueError(message)
+        return min(self.layers, key=lambda layer: layer.number_of("0"))
