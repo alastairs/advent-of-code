@@ -128,3 +128,8 @@ class TestFeedbackLoop:
             Amplifier(append_twice, phase_setting=7),
         ]
         assert thruster_signal_from_feedback_loop(amplifiers) == 567567
+
+    def test_reports_an_amplifier_that_halts_before_a_signal_arrives(self) -> None:
+        amplifier = Amplifier([IN, 0, HALT], phase_setting=5)
+        with pytest.raises(ValueError, match="No output signal"):
+            _ = thruster_signal_from_feedback_loop([amplifier])

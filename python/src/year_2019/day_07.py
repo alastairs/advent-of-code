@@ -37,7 +37,7 @@ def send_through(amplifiers: list[Amplifier], signal: int) -> int:
 
 
 def thruster_signal_from_feedback_loop(amplifiers: list[Amplifier]) -> int:
-    signal = 0
+    signal = thruster_signal_from(amplifiers)
     while not all(amplifier.has_halted for amplifier in amplifiers):
         signal = send_through(amplifiers, signal)
     return signal
