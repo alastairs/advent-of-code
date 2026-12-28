@@ -1,23 +1,17 @@
 import sys
-from dataclasses import dataclass, field
 from itertools import permutations
 from typing import Final
 
 from year_2019.intcode import program_in, start
-lazy from year_2019.intcode import Computer, Program
+lazy from year_2019.intcode import Program
 
 PHASE_SETTINGS: Final = range(5)
 
 
-@dataclass(slots=True)
 class Amplifier:
-    program: Program
-    phase_setting: int
-    computer: Computer = field(init=False)
-
-    def __post_init__(self) -> None:
-        self.computer = start(self.program)
-        self.computer.receive(self.phase_setting)
+    def __init__(self, program: Program, phase_setting: int) -> None:
+        self.computer: Final = start(program)
+        self.computer.receive(phase_setting)
 
     def output_signal_for(self, input_signal: int) -> int:
         self.computer.receive(input_signal)
