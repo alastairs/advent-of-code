@@ -14,4 +14,4 @@ def layer_with_fewest_zeros(layers: list[Layer]) -> Layer:
     if not layers:
         message = "No layers"
         raise ValueError(message)
-    return layers[0]
+    return min(layers, key=lambda layer: layer.digits.count("0"))

@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 8 part 1
 
-- The layer with the fewest 0 digits can be anywhere in the image.
 - Empty image data has no layers.
 - Image data that fills one layer has one layer.
 - Image data that stops partway through a layer is reported.

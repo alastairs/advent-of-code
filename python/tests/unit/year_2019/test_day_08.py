@@ -24,3 +24,9 @@ def test_an_image_with_no_layers_is_reported() -> None:
 def test_the_only_layer_of_an_image_has_the_fewest_0_digits() -> None:
     only_layer = Layer("012234")
     assert layer_with_fewest_zeros([only_layer]) == only_layer
+
+
+def test_the_layer_with_the_fewest_0_digits_can_be_anywhere_in_the_image() -> None:
+    fewest_zeros = Layer("012234")
+    layers = [Layer("001122"), fewest_zeros, Layer("000111")]
+    assert layer_with_fewest_zeros(layers) == fewest_zeros
