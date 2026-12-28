@@ -49,6 +49,10 @@ class Computer:
         self.inputs.append(program_input)
         self.run()
 
+    def save_input(self, instruction: Instruction) -> None:
+        [destination] = instruction.parameters
+        self.save(self.inputs.popleft(), destination)
+
     def first_value(self, instruction: Instruction) -> int:
         return self.value_of(instruction.parameters[0], instruction.first_mode)
 
@@ -95,11 +99,6 @@ def start(program: Program) -> Computer:
     return computer
 
 
-def _save_input(computer: Computer, instruction: Instruction) -> None:
-    [destination] = instruction.parameters
-    computer.save(computer.inputs.popleft(), destination)
-
-
 def _output(computer: Computer, instruction: Instruction) -> None:
     [parameter] = instruction.parameters
     computer.outputs.append(computer.value_of(parameter, instruction.modes))
@@ -129,7 +128,7 @@ def _is_zero(value: int) -> bool:
 INSTRUCTION_SET: Final = {
     ADD: Operation(size=4, run=partial(_calculate, add)),
     MULT: Operation(size=4, run=partial(_calculate, mul)),
-    IN: Operation(size=2, run=_save_input),
+    IN: Operation(size=2, run=Computer.save_input),
     OUT: Operation(size=2, run=_output),
     JNZ: Operation(size=3, run=partial(_jump_if, _is_not_zero)),
     JZ: Operation(size=3, run=partial(_jump_if, _is_zero)),
