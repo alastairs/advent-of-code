@@ -25,7 +25,11 @@ class Amplifier:
         return self._computer.outputs.pop()
 
 
-def thruster_signal_from(amplifiers: list[Amplifier], signal: int = 0) -> int:
+def thruster_signal_from(amplifiers: list[Amplifier]) -> int:
+    return send_through(amplifiers, signal=0)
+
+
+def send_through(amplifiers: list[Amplifier], signal: int) -> int:
     for amplifier in amplifiers:
         signal = amplifier.output_signal_for(signal)
     return signal
@@ -34,7 +38,7 @@ def thruster_signal_from(amplifiers: list[Amplifier], signal: int = 0) -> int:
 def thruster_signal_from_feedback_loop(amplifiers: list[Amplifier]) -> int:
     signal = 0
     while not all(amplifier.has_halted for amplifier in amplifiers):
-        signal = thruster_signal_from(amplifiers, signal)
+        signal = send_through(amplifiers, signal)
     return signal
 
 
