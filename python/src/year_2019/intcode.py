@@ -1,12 +1,12 @@
 from collections import deque
 from dataclasses import dataclass, field
 from operator import add, eq, lt, mul
-from typing import Final, NewType, Self
+from typing import Final, Self
 lazy from collections.abc import Callable, Mapping
 
 type Program = list[int]
-Memory = NewType("Memory", list[int])
-Outputs = NewType("Outputs", list[int])
+type Memory = list[int]
+type Outputs = list[int]
 
 ADD: Final = 1
 MULT: Final = 2
@@ -26,12 +26,12 @@ class Computer:
     instruction_set: Mapping[int, Operation]
     _memory: Memory
     inputs: deque[int] = field(default_factory=deque)
-    outputs: Outputs = field(default_factory=lambda: Outputs([]))
+    outputs: Outputs = field(default_factory=list)
     program_counter: int = 0
 
     @classmethod
     def start(cls, program: Program) -> Self:
-        computer = cls(INSTRUCTION_SET, Memory(program.copy()))
+        computer = cls(INSTRUCTION_SET, program.copy())
         computer.run()
         return computer
 
