@@ -67,4 +67,6 @@ def amplifiers_in_every_order(
 
 
 if __name__ == "__main__":
-    print(highest_thruster_signal_from(read_program(sys.stdin.read())))  # ruff: ignore[print]
+    program = read_program(sys.stdin.read())
+    print(highest_thruster_signal_from(program))  # ruff: ignore[print]
+    print(highest_thruster_signal_from_feedback_loop(program))  # ruff: ignore[print]
