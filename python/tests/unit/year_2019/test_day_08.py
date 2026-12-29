@@ -3,7 +3,7 @@ from functools import partial
 import pytest
 
 from support.timing import SUPER_LINEAR_SLOWDOWN, slowdown_from_tenfold_input
-from year_2019.day_08 import Image, Layer, read_image, shown
+from year_2019.day_08 import BLACK, TRANSPARENT, WHITE, Image, Layer, read_image, shown
 
 
 @pytest.mark.parametrize(
@@ -97,13 +97,13 @@ class TestReadingAnImage:
 
 
 def test_a_white_pixel_is_shown_as_a_hash() -> None:
-    assert shown("1") == "#"
+    assert shown(WHITE) == "#"
 
 
 def test_a_black_pixel_is_shown_as_a_space() -> None:
-    assert shown("0") == " "
+    assert shown(BLACK) == " "
 
 
 def test_a_pixel_that_is_neither_black_nor_white_cannot_be_shown() -> None:
     with pytest.raises(ValueError, match="No colour for pixel 2"):
-        _ = shown("2")
+        _ = shown(TRANSPARENT)
