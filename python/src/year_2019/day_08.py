@@ -7,6 +7,9 @@ BLACK: Final = "0"
 WHITE: Final = "1"
 TRANSPARENT: Final = "2"
 
+IMAGE_WIDTH: Final = 25
+IMAGE_HEIGHT: Final = 6
+
 
 @dataclass(frozen=True, slots=True)
 class Layer:
@@ -78,7 +81,7 @@ def shown(pixel: str) -> str:
 
 
 if __name__ == "__main__":
-    image = read_image(sys.stdin.read(), width=25, height=6)
+    image = read_image(sys.stdin.read(), width=IMAGE_WIDTH, height=IMAGE_HEIGHT)
     print(image.checksum)  # ruff: ignore[print]
-    for row in image.decoded.rows(width=25):
+    for row in image.decoded.rows(width=IMAGE_WIDTH):
         print("".join(shown(pixel) for pixel in row))  # ruff: ignore[print]
