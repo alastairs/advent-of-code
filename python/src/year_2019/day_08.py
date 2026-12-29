@@ -80,3 +80,5 @@ def shown(pixel: str) -> str:
 if __name__ == "__main__":
     image = read_image(sys.stdin.read(), width=25, height=6)
     print(image.checksum)  # ruff: ignore[print]
+    for row in image.decoded.rows(width=25):
+        print("".join(shown(pixel) for pixel in row))  # ruff: ignore[print]

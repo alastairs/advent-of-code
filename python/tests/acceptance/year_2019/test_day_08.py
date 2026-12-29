@@ -43,7 +43,6 @@ def test_running_day_8_prints_the_1_digits_times_the_2_digits_on_the_layer_with_
     assert answers[:1] == ["5625"]
 
 
-@pytest.mark.xfail(raises=AssertionError, reason="Day 8 part 2 is not finished")
 def test_running_day_8_then_prints_the_decoded_image(answers: list[str]) -> None:
     assert answers[1:] == [
         "            #############",
