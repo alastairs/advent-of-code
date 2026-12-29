@@ -4,6 +4,7 @@ from functools import reduce
 from typing import Final
 
 BLACK: Final = "0"
+WHITE: Final = "1"
 TRANSPARENT: Final = "2"
 
 
@@ -70,7 +71,7 @@ def split_every(size: int, digits: str) -> list[str]:
 def shown(pixel: str) -> str:
     if pixel == BLACK:
         return " "
-    if pixel == "1":
+    if pixel == WHITE:
         return "#"
     message = f"No colour for pixel {pixel}"
     raise ValueError(message)
