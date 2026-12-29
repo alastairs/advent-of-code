@@ -70,7 +70,10 @@ def split_every(size: int, digits: str) -> list[str]:
 def shown(pixel: str) -> str:
     if pixel == BLACK:
         return " "
-    return "#"
+    if pixel == "1":
+        return "#"
+    message = f"No colour for pixel {pixel}"
+    raise ValueError(message)
 
 
 if __name__ == "__main__":

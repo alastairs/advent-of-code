@@ -102,3 +102,8 @@ def test_a_white_pixel_is_shown_as_a_hash() -> None:
 
 def test_a_black_pixel_is_shown_as_a_space() -> None:
     assert shown("0") == " "
+
+
+def test_a_pixel_that_is_neither_black_nor_white_cannot_be_shown() -> None:
+    with pytest.raises(ValueError, match="No colour for pixel 2"):
+        _ = shown("2")

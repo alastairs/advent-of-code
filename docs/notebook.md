@@ -7,7 +7,6 @@ wherever they belong.
 
 ### 2019 day 8 part 2
 
-- A pixel that is neither black nor white can't be shown, which is reported.
 - Running day 8 then prints the decoded image.
 
 ## Deferred work
