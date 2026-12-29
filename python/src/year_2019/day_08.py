@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from functools import reduce
 from typing import Final
 
+BLACK: Final = "0"
 TRANSPARENT: Final = "2"
 
 
@@ -67,7 +68,7 @@ def split_every(size: int, digits: str) -> list[str]:
 
 
 def shown(pixel: str) -> str:
-    if pixel == "0":
+    if pixel == BLACK:
         return " "
     return "#"
 
